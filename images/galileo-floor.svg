@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="490" viewBox="117 15 400 280" role="img" aria-labelledby="name description">
+  <title id="name">MI.RA.CH. на третьем этаже Galileo</title>
+  <desc id="description">Бутик между «Бульваром» и Pole Kvetak, напротив КРАВТ. Пунктир показывает направление от эскалатора.</desc>
+  <!-- Schematic of the gallery. Official Galileo map, floor 3, zone mi-ra-ch-f3. -->
+  <defs>
+    <g id="lift" fill="none" stroke="#805849" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+      <rect x="-9" y="-8" width="18" height="18" rx="2"/>
+      <path d="M0 -8V10M-8 -12l3 -3 3 3M2 -15l3 3 3 -3"/>
+    </g>
+    <g id="stairs" fill="none" stroke="#896657" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-9 7h4V3h4v-4h4v-4h4v-4h3M-9 -1l7 -7m-5 0h5v5"/>
+    </g>
+  </defs>
+  <path fill="#f3e7dd" d="M117 15h400v280H117z"/>
+  <path fill="#fffaf4" stroke="#d7bbab" stroke-width="1.25" d="M113 53Q167 17 264 22L313 25L523 52V268H499l-14 16h-51l-13-10h-88l-11 10h-27l-17-17H171l-28-30H113Z"/>
+  <g fill="#efdfd2" stroke="#fffaf4" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M141 42l31-10v49h-31Z"/>
+    <path d="M172 32Q202 19 254 22V72H285V24L305 26V94L184 95l-12-15Z"/>
+    <path d="M305 26l128 15v82.4H306Z"/>
+    <path d="M433 41l63 10 3 8v26h-29v38h-37Z"/>
+    <path d="M470 85h28v38h-28ZM499 85h36v38h-36Z"/>
+    <path d="M148 165H179V201H148Z"/>
+    <path d="M186 156v-18h49v18h98v87l-12-11-16-4-26 39H171v-61h15Z"/>
+    <path d="M369.6 156H431V244H369.6ZM431 156H492V244H431ZM492 156H536V244H492Z"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="13.5" fill="#62473c" text-anchor="middle">
+    <text x="216" y="64">Бульвар</text>
+    <text x="369" y="83" font-weight="600" letter-spacing="1.2">КРАВТ</text>
+    <text x="249" y="204">Бульвар</text>
+    <text x="400" y="182"><tspan x="400">Pole</tspan><tspan x="400" dy="15">Kvetak</tspan></text>
+    <text x="462" y="182"><tspan x="462">Mark</tspan><tspan x="462" dy="15">Formelle</tspan></text>
+    <text transform="translate(137 130) rotate(-90)" font-size="12">Лифты</text>
+    <text x="163.5" y="187" font-size="11.5">WC</text>
+  </g>
+  <use href="#stairs" x="269" y="52"/>
+  <use href="#stairs" x="311.8" y="263"/>
+  <use href="#stairs" x="470.6" y="263"/>
+  <use href="#lift" x="157" y="112"/>
+  <use href="#lift" x="166" y="150"/>
+  <g transform="translate(225 110)" fill="none" stroke="#590e24" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+    <path d="M-12 5h4L5-7h6a3 3 0 0 1 0 6H7L-6 11h-6a3 3 0 0 1 0-6ZM-3 0v-5"/>
+    <circle cx="-3" cy="-8" r="1.1"/>
+  </g>
+  <text x="244" y="115" fill="#590e24" font-size="12" font-family="Arial, sans-serif">Эскалатор</text>
+  <path d="M236 120l16 16q4 4 11 4h80q8 0 8 8v5" fill="none" stroke="#a9575b" stroke-width="1.7" stroke-dasharray="3 4.5" stroke-linecap="round"/>
+  <path d="M333.2 156H369.6V244H333.2Z" fill="#8b2940"/>
+  <path d="M351.4 205c-2-3-12.5-13-12.5-21a12.5 12.5 0 0 1 25 0c0 8-10.5 18-12.5 21Z" fill="#fffaf4"/>
+  <circle cx="351.4" cy="184" r="5" fill="#8b2940"/>
+  <rect x="295" y="215" width="113" height="32" rx="16" fill="#590e24"/>
+  <text x="351.5" y="236.5" font-size="15" font-weight="700" letter-spacing=".8" fill="#fffaf4" text-anchor="middle" font-family="Arial, sans-serif">MI.RA.CH.</text>
+</svg>
