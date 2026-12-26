@@ -1,0 +1,18 @@
+/* Keep all three request modes visible on small phones. */
+.orderChoice[role=group]{gap:3px;border-radius:26px;margin-bottom:14px}
+.orderChoice button[data-intent]{min-width:0;min-height:48px;font-size:clamp(12px,3.35vw,14px);line-height:1.22;border-radius:23px}
+.homeFitting .homeSelection{
+ display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;
+ padding:10px 0;margin:0 0 16px;border-block:1px solid var(--line);font-size:13px;font-weight:650
+}
+.homeSelection span{display:flex;flex:none}
+.homeSelection img{width:30px;height:40px;object-fit:cover;border-radius:5px;border:1px solid var(--cream)}
+.homeSelection img+img{margin-left:-9px}
+.homeSelection u{margin-left:auto;font-size:12px;font-weight:550;text-underline-offset:4px}
+.homeWhen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.homeFitting .homeWhen+.note{margin:0 0 16px}
+@media(max-width:409px){
+ .homeWhen{grid-template-columns:1fr;gap:0}
+ .homeFitting .homeSelection{gap:8px;font-size:12px}
+ .homeSelection img{width:27px;height:36px}
+}

@@ -1,0 +1,42 @@
+.tryon{color:var(--ink);font-size:13px}
+.tryNav,.tryItem,.tryAdjust{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tryNav{margin-bottom:10px;font-weight:650}
+.tryNav>div{background:#713a3410;border-radius:22px;display:flex;padding:3px}
+.tryNav button{min-height:36px;padding:0 12px;border-radius:22px}
+.tryNav [data-pick]{padding-inline:6px}
+.tryNav button[aria-pressed=true]{color:var(--cream);background:var(--ink)}
+.tryNav button:disabled{opacity:.5}
+.tryFrame{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;background:#efe6dc;border-radius:13px;overflow:hidden;isolation:isolate;gap:2px;aspect-ratio:3/2;max-height:43svh}
+.tryFrame>.trySelf,.tryFrame>.tryLook{width:100%;height:100%;min-height:0;object-fit:contain;background:#f6eee6}
+.tryPick{flex-direction:column;gap:4px;padding:10px;border:1px dashed #713a345c;border-radius:13px 0 0 13px;background:#fcf3ea}
+.tryPick svg{margin-bottom:6px}
+.tryPick span{font-size:11.5px;line-height:1.35;color:var(--muted)}
+.tryon[data-view=layer] .tryFrame{grid-template-columns:1fr;aspect-ratio:auto;height:min(42svh,425px)}
+.tryMove{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.tryMove:focus-visible{outline-offset:-3px}
+.tryMove:active{cursor:grabbing}
+.tryMove img{position:absolute;width:200px;max-width:none;height:267px;object-fit:fill;transform-origin:0 0;pointer-events:none;mask-size:100% 100%;-webkit-mask-size:100% 100%}
+.tryon:not([data-view=start]) .tryPick,.tryon[data-view=start] :is(.tryNav,.trySelf),.tryon:not([data-view=layer]) :is(.tryMove,.tryAdjust),.tryon[data-view=layer] .tryLook{display:none}
+.tryAdjust{gap:0;border-bottom:1px solid var(--line);margin:2px auto}
+.tryAdjust button{width:40px;height:42px;flex-shrink:0}
+.tryAdjust .tryReset{width:auto;padding:0 6px 0 15px;font-size:12px;font-weight:650}
+.tryAdjust input[type=range]{accent-color:var(--ink);padding:0;background:transparent;height:36px;margin:0;flex:1;min-width:40px}
+.tryItem{padding:5px 0}
+.tryItem a{font-size:15px;font-weight:650;min-height:42px}
+.tryItem [aria-pressed=true] svg{fill:currentColor}
+.tryRail{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;position:relative}
+.tryRail button{flex:0 0 auto;padding:2px;border-radius:9px;border:1.5px solid transparent;width:50px}
+.tryRail button:focus-visible{outline-offset:-2px}
+.tryRail img{height:56px;width:100%;object-fit:cover;border-radius:6px}
+.tryRail [aria-pressed=true]{border-color:var(--ink)}
+.tryon p.tryTip,.tryon p.tryPrivacy{font-size:12px;line-height:1.4;margin-top:8px;color:var(--muted)}
+.tryon p.tryTip{color:var(--ink);font-weight:600}
+@media (max-width:359px){
+ .tryNav button{padding-inline:8px;font-size:12px}
+ .tryItem a{font-size:14px}
+ .tryRail button{width:46px}
+ .tryRail img{height:51px}
+}
+@media (max-height:740px){
+ .tryon[data-view=layer] .tryFrame{height:max(214px,36svh)}
+}

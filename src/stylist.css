@@ -1,0 +1,43 @@
+.stylistForm{display:grid;gap:15px}
+.stylistForm label,.stylistForm legend{font-size:13px;font-weight:650}
+.stylistForm label[for]{margin-bottom:-7px}
+.stylistForm textarea,.stylistForm input{margin:0;padding:12px 14px;font-size:16px;line-height:1.4;border-radius:13px}
+.stylistForm textarea::placeholder,.stylistForm input::placeholder{color:var(--muted);opacity:.85}
+.stylistHint{font-size:13px;color:var(--muted);margin-top:-9px}
+.stylistHint:empty{display:none}
+.stylistGroup{margin:0;padding:0;min-width:0;border:none}
+.stylistGroup legend{padding:0 0 7px}
+.stylistGroup div{display:flex;flex-wrap:wrap;gap:7px}
+.stylistForm>.stylistGroup button{flex:1 0 auto}
+.stylistGroup button{border:1px solid var(--line);border-radius:30px;font-size:13px;min-height:42px;padding:8px 13px;gap:7px}
+.stylistGroup i{width:13px;height:13px;border-radius:50%;border:1px solid #73535529}
+.stylistGroup button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.stylistGroup button[aria-pressed=true] i{border-color:#fff9}
+.stylistPair{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.stylistPair input{height:44px;margin-top:7px;font-weight:500;min-width:0}
+.stylistPair input::placeholder{font-size:13px}
+.stylistPair button{min-height:44px;flex:1;padding:0;border-radius:12px;font-weight:600}
+.stylistActions,.stylistSummary{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.stylistActions{position:sticky;bottom:-3px;background:var(--cream);padding:3px 0}
+.stylistActions [disabled]{opacity:.5}
+.stylistActions [data-reset],.stylistSummary button,.stylistMore{min-height:44px;font-weight:600;font-size:13px}
+.stylistSummary{font-size:13px;color:var(--muted);padding-bottom:8px}
+.stylistSummary button{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.stylistPick{display:grid;grid-template-columns:30% 1fr;gap:15px;align-items:start;border-top:1px solid var(--line);padding:14px 0}
+.stylistPick img{aspect-ratio:3/4;border-radius:5px}
+.stylistPick div>a,.stylistPick b{font-weight:700;font-size:14px}
+.stylistPick b{display:block;font-size:13px;margin:2px 0 6px}
+.stylistPick p{font-size:13px;line-height:1.45}
+.stylistPick button{min-height:40px;border-radius:30px;background:var(--ink);color:var(--cream);padding:7px 15px;font-size:13px;font-weight:600;margin-top:10px}
+.stylistMore{width:100%;border:1px solid var(--line);border-radius:30px}
+@media(max-width:429px){
+ .stylistForm>.stylistGroup div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:369px){
+ dialog:has(.stylistForm) .panelHead h2{font-size:27px}
+ .stylistGroup button{font-size:12px}
+ .stylistPair{gap:9px}
+ .stylistPair input{padding:10px}
+ .stylistPair input::placeholder{font-size:12px}
+ .stylistPick{gap:10px}
+}

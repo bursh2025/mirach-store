@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro'
+import {categories, type Category} from '../data/discovery'
+interface Props {base:string; active?:Category}
+const {base,active}=Astro.props
+---
+<nav class="sections" aria-labelledby="sections-title">
+  <h2 id="sections-title">{active?'Другие категории':'По категориям'}</h2>
+  <div>
+    {categories.filter(c=>c!==active).map(c=><a href={base+c.url}>{c.name}<Icon name="next" size={18}/></a>)}
+    {active&&<a href={base+'catalog/'}>Вся коллекция<Icon name="next" size={18}/></a>}
+  </div>
+</nav>
+<style is:inline>
+ .sections{margin-top:clamp(42px,8vw,95px)}
+ .sections h2{margin-bottom:20px}
+ .sections>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:30px}
+ .sections a{border-top:1px solid var(--line);min-height:54px;justify-content:space-between;font-weight:600}
+ .sections a:hover{text-decoration:underline;text-underline-offset:4px}
+</style>

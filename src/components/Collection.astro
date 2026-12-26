@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro'
+import Card from './Card.astro'
+import {products} from '../data/catalog'
+interface Props {base:string}
+const {base}=Astro.props
+const evening=['bronze-suit','noir-glow','cappuccino-jumpsuit','ivory-mesh']
+const categories=['Все',...new Set(products.map(p=>p.category))]
+---
+<div class="filters" role="group" aria-label="Категории">
+  {categories.map((c,i)=><button data-cat={c} aria-pressed={i===0}>{c}</button>)}
+  <button data-cat="На вечер" data-items={evening.join(' ')} aria-pressed="false">На вечер</button>
+</div>
+<p class="clipHint"><Icon name="play" size={13}/> Удерживайте фото для видео во весь экран</p>
+<div class:list={['grid',base==='./'&&'tone']} data-collection>
+  {products.map((p,i)=><Card product={p} base={base} eager={i<4}/>)}
+</div>

@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro'
+import {brand} from '../data/catalog'
+---
+<section class="findShop" id="boutique" aria-labelledby="boutiqueTitle">
+  <div class="boutiqueScene">
+    <img src="./images/boutique-03.webp" loading="lazy" alt="Большой цветок из органзы в бутике MI.RA.CH." width="1280" height="960"/>
+    <div class="storeCaption">
+      <h2 id="boutiqueTitle">Бутик <i>в Galileo</i></h2>
+      <p>{brand.address}</p>
+    </div>
+  </div>
+  <div class="floorPanel">
+    <div class="floorMeta">
+      <strong><Icon name="location" size={18}/>{brand.floor}-й этаж</strong>
+      <span>Ежедневно {brand.hours}</span>
+    </div>
+    <a class="floorPlan" href={brand.map} target="_blank" rel="noopener noreferrer" aria-label="Открыть полный план 3-го этажа Galileo с отметкой MI.RA.CH.">
+      <img src="./images/galileo-floor.svg" loading="lazy" width="700" height="490" alt="От эскалатора к бутику MI.RA.CH. между «Бульваром» и Pole Kvetak, напротив КРАВТ"/>
+    </a>
+    <p>Мы напротив КРАВТ, между «Бульваром» и Pole Kvetak. В бутике можно подогнать вещи по фигуре.</p>
+    <div class="floorLinks">
+      <a class="cta" href={brand.cityMap} target="_blank" rel="noopener noreferrer">Яндекс Карты <Icon name="ne" size={16}/></a>
+      <a class="line" href={brand.map} target="_blank" rel="noopener noreferrer">План ТРЦ <Icon name="ne" size={15}/></a>
+    </div>
+  </div>
+</section>

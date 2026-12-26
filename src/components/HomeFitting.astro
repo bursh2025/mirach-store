@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro'
+---
+<section id="delivery" class="homeDelivery" aria-labelledby="deliveryTitle">
+  <div class="deliveryVisual">
+    <img src="./images/home-fitting.webp" alt="Водитель передаёт несколько вещей на вешалках у двери квартиры" loading="lazy" decoding="async" width="1536" height="1024"/>
+  </div>
+  <div class="deliveryCopy">
+    <div class="eyebrow deliveryKind"><span></span>Доставка MI.RA.CH.</div>
+    <h2 id="deliveryTitle">Примерка <i>у вас дома</i></h2>
+    <ol class="deliverySteps">
+      <li><span>Добавьте в корзину несколько моделей или два размера одной вещи.</span></li>
+      <li><span>Выберите «Примерка дома» и отправьте заявку. Наш водитель привезёт вещи в согласованное время.</span></li>
+      <li><span>Примерьте вещи со своей обувью и аксессуарами. <strong>Купите только то, что понравится.</strong></span></li>
+    </ol>
+    <div class="deliveryAction">
+      <a class="cta" href="#selection" data-go="homeFit"><span data-fit-label>Выбрать вещи для примерки</span> <Icon name="next" size={19}/></a>
+      <p>Условия и стоимость доставки уточните в бутике.</p>
+    </div>
+  </div>
+</section>

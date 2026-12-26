@@ -1,0 +1,215 @@
+{
+  "url": "https://galileomall.by/shops/mi-ra-ch/",
+  "shop": {
+    "floor": 3,
+    "workingHours": "10:00–22:00"
+  },
+  "data": {
+    "looks": [
+      {
+        "id": "plum-fringe",
+        "stylingGuideId": "",
+        "frames": [
+          {
+            "image": "/uploads/mi-ra-ch-test/plum-fringe-portrait-1.webp",
+            "alt": "Сливовый брючный комплект с длинной чёрной бахромой"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/plum-fringe-portrait-2.webp",
+            "alt": "Запах жилета и тонкий пояс на талии"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/plum-fringe-studio-3.webp",
+            "alt": "Длинные нити бахромы на сливовой ткани"
+          }
+        ]
+      },
+      {
+        "id": "ivory-shirt",
+        "stylingGuideId": "shirt-styling",
+        "frames": [
+          {
+            "image": "/uploads/mi-ra-ch-test/ivory-shirt-portrait-1.webp",
+            "alt": "Модель в белой рубашке и тёмных брюках"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/ivory-shirt-portrait-2.webp",
+            "alt": "Воротник и фактура белой рубашки"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/ivory-shirt-studio-3.webp",
+            "alt": "Коричневый ремень с золотистой пряжкой"
+          }
+        ]
+      },
+      {
+        "id": "claret-vest",
+        "stylingGuideId": "claret-styling",
+        "frames": [
+          {
+            "image": "/uploads/mi-ra-ch-test/claret-vest-studio-1.webp",
+            "alt": "Модель в винном жилете и брюках с чёрным клатчем"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/claret-vest-studio-2.webp",
+            "alt": "Глубокий вырез жилета и узкий пояс"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/claret-vest-studio-3.webp",
+            "alt": "Чёрная перчатка и кожаный клатч"
+          }
+        ]
+      },
+      {
+        "id": "teal-scarf",
+        "stylingGuideId": "petrol-styling",
+        "frames": [
+          {
+            "image": "/uploads/mi-ra-ch-test/teal-scarf-studio-1.webp",
+            "alt": "Образ цвета петроль с длинным шарфом и коричневой сумкой"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/teal-scarf-studio-2.webp",
+            "alt": "Шарф и мягкая складка на плече"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/teal-scarf-studio-3.webp",
+            "alt": "Коричневая сумка с короткими ручками"
+          }
+        ]
+      },
+      {
+        "id": "noir-beret",
+        "stylingGuideId": "",
+        "frames": [
+          {
+            "image": "/uploads/mi-ra-ch-test/noir-beret-studio-1.webp",
+            "alt": "Модель в чёрном берете, коротком жакете, мини-юбке и высоких сапогах"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/noir-beret-studio-2.webp",
+            "alt": "Жакет и отделка у линии бедра"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/noir-beret-studio-3.webp",
+            "alt": "Ряды чёрной фактурной отделки крупным планом"
+          }
+        ]
+      },
+      {
+        "id": "navy-cape",
+        "stylingGuideId": "",
+        "frames": [
+          {
+            "image": "/uploads/mi-ra-ch-test/navy-cape-studio.webp",
+            "alt": "Тёмно-синий кейп, широкие брюки, белый топ и красная сумка в полный рост"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/campaign/navy-cape.webp",
+            "alt": "Кейп со светлым топом и красной сумкой у каменной лестницы"
+          }
+        ]
+      },
+      {
+        "id": "ivory-set",
+        "stylingGuideId": "",
+        "frames": [
+          {
+            "image": "/uploads/mi-ra-ch-test/ivory-set-studio.webp",
+            "alt": "Молочный топ, юбка и жакет на плече в полный рост"
+          },
+          {
+            "image": "/uploads/mi-ra-ch-test/campaign/ivory-jacket.webp",
+            "alt": "Модель в молочном комплекте и жакете в оранжерее"
+          }
+        ]
+      }
+    ],
+    "campaign": [
+      {
+        "image": "/uploads/mi-ra-ch-test/campaign/claret-arrival.webp",
+        "alt": "Женщина в винном брючном костюме с чёрным клатчем стоит у входа в отель рядом с тёмно-зелёным ретроавтомобилем"
+      },
+      {
+        "image": "/uploads/mi-ra-ch-test/campaign/ivory-window.webp",
+        "alt": "Женщина в белой узорчатой рубашке и тёмных брюках сидит в деревянном кресле у окна"
+      },
+      {
+        "image": "/uploads/mi-ra-ch-test/campaign/petrol-riverside.webp",
+        "alt": "Женщина в платье цвета петроль с длинным шарфом и коричневых сапогах стоит у реки с кожаной сумкой в руке"
+      },
+      {
+        "image": "/uploads/mi-ra-ch-test/campaign/lace-matinee.webp",
+        "alt": "Женщина в чёрном платье с кружевными рукавами и разрезом у колена опирается на перила лестницы в светлом фойе"
+      },
+      {
+        "image": "/uploads/mi-ra-ch-test/campaign/plum-garden.webp",
+        "alt": "Женщина в сливовом жилете на запах с длинной чёрной бахромой и брюках в тон на террасе над садом"
+      },
+      {
+        "image": "/uploads/mi-ra-ch-test/campaign/cocoa-courtyard.webp",
+        "alt": "Женщина в шоколадной блузе с кружевными манжетами и чёрной юбке у зелёной двери во дворе"
+      },
+      {
+        "image": "/uploads/mi-ra-ch-test/campaign/navy-cape.webp",
+        "alt": "Женщина в тёмно-синем жакете-кейпе, белом топе и широких брюках с красной сумкой у каменной лестницы"
+      },
+      {
+        "image": "/uploads/mi-ra-ch-test/campaign/ivory-jacket.webp",
+        "alt": "Женщина в светлом комплекте с жакетом на плече стоит в оранжерее"
+      }
+    ],
+    "styling": [
+      {
+        "id": "shirt-styling",
+        "outfits": [
+          {
+            "name": "На каждый день",
+            "image": "/uploads/mi-ra-ch-test/ivory-styling-daylight-day.webp",
+            "alt": "Модель в белой рубашке, тёмных джинсах и коричневых лоферах с сумкой на плече"
+          },
+          {
+            "name": "В офис",
+            "image": "/uploads/mi-ra-ch-test/ivory-styling-window-gaze.webp",
+            "alt": "Модель в белой рубашке, графитовых брюках со стрелками и чёрных балетках смотрит в сторону окна"
+          },
+          {
+            "name": "На вечер",
+            "image": "/uploads/mi-ra-ch-test/ivory-styling-evening-smile.webp",
+            "alt": "Модель в белой рубашке и чёрной атласной юбке с туфлями и клатчем улыбается в камеру"
+          }
+        ]
+      },
+      {
+        "id": "claret-styling",
+        "outfits": [
+          {
+            "name": "На встречу",
+            "image": "/uploads/mi-ra-ch-test/claret-styling-meeting-model.webp",
+            "alt": "Модель в винном костюме с молочным топом, чёрными балетками и небольшой сумкой"
+          },
+          {
+            "name": "На вечер",
+            "image": "/uploads/mi-ra-ch-test/claret-styling-evening-model.webp",
+            "alt": "Модель в винном костюме с чёрным топом, остроносыми туфлями и клатчем"
+          }
+        ]
+      },
+      {
+        "id": "petrol-styling",
+        "outfits": [
+          {
+            "name": "На каждый день",
+            "image": "/uploads/mi-ra-ch-test/petrol-styling-day-model.webp",
+            "alt": "Модель в платье цвета петроль с длинным шарфом, коричневыми сапогами и сумкой"
+          },
+          {
+            "name": "На вечер",
+            "image": "/uploads/mi-ra-ch-test/petrol-styling-evening-model.webp",
+            "alt": "Модель в платье цвета петроль с шарфом на плече, сливовым клатчем и чёрными туфлями"
+          }
+        ]
+      }
+    ]
+  }
+}

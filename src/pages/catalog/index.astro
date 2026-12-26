@@ -1,0 +1,13 @@
+---
+import Shell from '../../components/Shell.astro'
+import Icon from '../../components/Icon.astro'
+import Collection from '../../components/Collection.astro'
+import CategoryLinks from '../../components/CategoryLinks.astro'
+---
+<Shell base="../" title="Коллекция MI.RA.CH. — женская одежда 44–48" summary="Смотреть женские костюмы, платья, жакеты и блузы MI.RA.CH. в Минске. Размеры 44, 46, 48, примерка в бутике Galileo.">
+<section class="wrap catalog">
+   <div class="catalogHeader"><h1>Коллекция</h1><button data-go="stylist"><Icon name="stylist" size={18}/>Стилист</button></div>
+   <Collection base="../"/>
+   <CategoryLinks base="../"/>
+</section>
+</Shell>

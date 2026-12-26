@@ -1,0 +1,405 @@
+{
+  "currency": "BYN",
+  "provisional": true,
+  "sizes": [
+    44,
+    46,
+    48
+  ],
+  "items": [
+    {
+      "id": "claret-vest",
+      "name": "Винный костюм",
+      "category": "Костюмы",
+      "color": "Винный",
+      "price": 459,
+      "description": "Жилет с глубоким V-образным вырезом и прямые брюки образуют вытянутый силуэт. Тонкий пояс обозначает талию. Днём добавьте светлый топ, а вечером смените его на чёрный.",
+      "photo": "claret-arrival",
+      "studio": "claret-vest-studio-1",
+      "post": "Df2bxi4REl4",
+      "postLabel": "Полный ролик"
+    },
+    {
+      "id": "plum-fringe",
+      "name": "Костюм с бахромой",
+      "category": "Костюмы",
+      "color": "Сливовый",
+      "price": 489,
+      "description": "Сливовая двойка с брюками и асимметричным жилетом на запах. Чёрная бахрома спускается по диагонали и мягко движется при каждом шаге.",
+      "photo": "plum-garden",
+      "studio": "plum-fringe-portrait-1",
+      "post": "DfKosJcRyq-",
+      "postLabel": "Полный ролик"
+    },
+    {
+      "id": "graphite-suit",
+      "name": "Костюм с кулисой",
+      "category": "Костюмы",
+      "color": "Графитовый",
+      "price": 499,
+      "description": "Силуэт двубортного жакета регулируется кулисой на талии. У брюк со стрелками чуть зауженный низ и молнии у щиколоток.",
+      "post": "DRII3zVjBpx",
+      "postLabel": "Полный ролик",
+      "photo": "graphite-suit-location",
+      "studio": "graphite-suit-location",
+      "reelFrames": [
+        {
+          "key": "graphite-suit-reel-1",
+          "sec": 6.52
+        },
+        {
+          "key": "graphite-suit-reel-2",
+          "sec": 0.14
+        },
+        {
+          "key": "graphite-suit-reel-3",
+          "sec": 3.54
+        }
+      ]
+    },
+    {
+      "id": "ivory-mesh",
+      "name": "Жилет и юбка-сетка",
+      "category": "Комплекты",
+      "color": "Белый",
+      "price": 519,
+      "description": "Удлинённый белый жилет с одной металлической пуговицей и глубоким вырезом. Под ним видна мерцающая сетка юбки с разрезом.",
+      "post": "DSDIKVHDLBy",
+      "postLabel": "Полный ролик",
+      "photo": "ivory-mesh-location",
+      "studio": "ivory-mesh-location",
+      "reelFrames": [
+        {
+          "key": "ivory-mesh-reel-1",
+          "sec": 8.75
+        },
+        {
+          "key": "ivory-mesh-reel-2",
+          "sec": 1.31
+        },
+        {
+          "key": "ivory-mesh-reel-3",
+          "sec": 2.38
+        }
+      ]
+    },
+    {
+      "id": "emerald-fringe",
+      "name": "Изумрудный костюм",
+      "category": "Костюмы",
+      "color": "Изумрудный",
+      "price": 489,
+      "description": "Тёмная бахрома спускается вдоль лацканов жакета. Под него стилист надела короткий белый топ, чтобы показать посадку брюк на талии.",
+      "post": "DeTxksGxWtF",
+      "postLabel": "Полный ролик",
+      "photo": "emerald-fringe-daylight",
+      "studio": "emerald-fringe-daylight",
+      "reelFrames": [
+        {
+          "key": "emerald-fringe-reel-1",
+          "sec": 11.02
+        },
+        {
+          "key": "emerald-fringe-reel-2",
+          "sec": 12.41
+        },
+        {
+          "key": "emerald-fringe-reel-3",
+          "sec": 2.4
+        }
+      ]
+    },
+    {
+      "id": "ivory-set",
+      "name": "Молочный комплект",
+      "category": "Комплекты",
+      "color": "Молочный",
+      "price": 529,
+      "description": "Квадратный вырез и приталенный топ с небольшим расширением книзу. Прямая юбка до колена продолжает линию силуэта. Завершите образ жакетом в тон.",
+      "photo": "ivory-jacket",
+      "studio": "ivory-set-studio"
+    },
+    {
+      "id": "cocoa-maxi",
+      "name": "Блуза и юбка макси",
+      "category": "Комплекты",
+      "color": "Шоколадный",
+      "price": 409,
+      "description": "Кулиса собирает блузу в мягкие складки на талии. В комплекте с длинной узкой юбкой виден слегка расклешённый край блузы. В ролике также показаны прямые брюки в тон.",
+      "post": "DTpQGP0jOvf",
+      "postLabel": "Полный ролик",
+      "photo": "cocoa-maxi-location",
+      "studio": "cocoa-maxi-location",
+      "reelFrames": [
+        {
+          "key": "cocoa-maxi-reel-1",
+          "sec": 12.02
+        },
+        {
+          "key": "cocoa-maxi-reel-2",
+          "sec": 12.95
+        },
+        {
+          "key": "cocoa-maxi-reel-3",
+          "sec": 4.55
+        }
+      ]
+    },
+    {
+      "id": "navy-cape",
+      "name": "Жакет-кейп",
+      "category": "Жакеты",
+      "color": "Тёмно-синий",
+      "price": 289,
+      "description": "Укороченный кейп с открытыми разрезами для рук. Мы сочетаем его с широкими брюками и светлым топом. Красная сумка добавит контраст.",
+      "photo": "navy-cape",
+      "studio": "navy-cape-studio",
+      "post": "Dgjs1uTOKgK",
+      "postLabel": "Полный ролик"
+    },
+    {
+      "id": "teal-scarf",
+      "name": "Платье с шарфом",
+      "category": "Платья",
+      "color": "Петроль",
+      "price": 369,
+      "description": "Свободное платье миди глубокого сине-зелёного оттенка. Объёмные рукава собраны у запястья. Оставьте длинный шарф спереди или перекиньте за плечо.",
+      "photo": "petrol-riverside",
+      "studio": "teal-scarf-studio-1",
+      "post": "DgMnp9tR8nU",
+      "postLabel": "Ролик @zoya_gubarevich"
+    },
+    {
+      "id": "coral-vest",
+      "name": "Коралловая двойка",
+      "category": "Костюмы",
+      "color": "Коралловый",
+      "price": 419,
+      "description": "Короткий жилет с тремя сверкающими пуговицами и широкие брюки со складками у пояса. В ролике также показан бирюзовый вариант.",
+      "post": "DZFuXdlsNDX",
+      "postLabel": "Полный ролик",
+      "photo": "coral-vest-street",
+      "studio": "coral-vest-street",
+      "reelFrames": [
+        {
+          "key": "coral-vest-reel-1",
+          "sec": 8.6
+        },
+        {
+          "key": "coral-vest-reel-2",
+          "sec": 7.19
+        },
+        {
+          "key": "coral-vest-reel-3",
+          "sec": 24.68
+        }
+      ]
+    },
+    {
+      "id": "white-dress",
+      "name": "Фактурное платье",
+      "category": "Платья",
+      "color": "Белый",
+      "price": 359,
+      "description": "Короткое белое платье с фактурным рисунком и V-образным вырезом. Длину тонких бретелей можно отрегулировать.",
+      "post": "DR6Oc6YDPZJ",
+      "postLabel": "Полный ролик",
+      "photo": "white-dress-daylight",
+      "studio": "white-dress-daylight",
+      "reelFrames": [
+        {
+          "key": "white-dress-reel-1",
+          "sec": 6.19
+        },
+        {
+          "key": "white-dress-reel-2",
+          "sec": 5.55
+        },
+        {
+          "key": "white-dress-reel-3",
+          "sec": 6.33
+        }
+      ]
+    },
+    {
+      "id": "cappuccino-jumpsuit",
+      "name": "Комбинезон «Капучино»",
+      "category": "Комбинезоны",
+      "color": "Капучино",
+      "price": 429,
+      "description": "Высокий воротник оставляет плечи открытыми. Широкие брюки свободно ниспадают от талии. В ролике образ дополнен узким ремнём с золотистой пряжкой.",
+      "post": "DR6Oc6YDPZJ",
+      "postLabel": "Полный ролик",
+      "photo": "cappuccino-jumpsuit-street",
+      "studio": "cappuccino-jumpsuit-street",
+      "reelFrames": [
+        {
+          "key": "cappuccino-jumpsuit-reel-1",
+          "sec": 12.52
+        },
+        {
+          "key": "cappuccino-jumpsuit-reel-2",
+          "sec": 12.93
+        },
+        {
+          "key": "cappuccino-jumpsuit-reel-3",
+          "sec": 10.38
+        }
+      ]
+    },
+    {
+      "id": "noir-glow",
+      "name": "Мерцающее платье",
+      "category": "Платья",
+      "color": "Чёрный",
+      "price": 389,
+      "description": "Двухслойное короткое платье с полупрозрачными длинными рукавами. На свету видно, как мерцает верхний слой. Бренд также упоминает золотой вариант.",
+      "post": "DR6Oc6YDPZJ",
+      "postLabel": "Полный ролик",
+      "photo": "noir-glow-street",
+      "studio": "noir-glow-street",
+      "reelFrames": [
+        {
+          "key": "noir-glow-reel-1",
+          "sec": 7.44
+        },
+        {
+          "key": "noir-glow-reel-2",
+          "sec": 8.55
+        },
+        {
+          "key": "noir-glow-reel-3",
+          "sec": 7.27
+        }
+      ]
+    },
+    {
+      "id": "ivory-shirt",
+      "name": "Белая рубашка",
+      "category": "Блузы и рубашки",
+      "color": "Жемчужный",
+      "price": 189,
+      "description": "На светлой ткани при боковом освещении проступает тонкий узор. Расстегните верхнюю пуговицу и закатайте рукава или заправьте рубашку в брюки со стрелками.",
+      "photo": "ivory-window",
+      "studio": "ivory-shirt-portrait-1",
+      "post": "DehD4NjsnsX",
+      "postLabel": "Полный ролик"
+    },
+    {
+      "id": "bordeaux-gold",
+      "name": "Комплект «Бордо»",
+      "category": "Комплекты",
+      "color": "Бордо",
+      "price": 469,
+      "description": "Удлинённый жилет с карманами и одной пуговицей сочетается со свободными брюками на завязках у щиколоток. На свету бордовая ткань отливает золотом.",
+      "post": "DR9LUGKjI7A",
+      "postLabel": "Полный ролик",
+      "photo": "bordeaux-gold-street",
+      "studio": "bordeaux-gold-street",
+      "reelFrames": [
+        {
+          "key": "bordeaux-gold-reel-1",
+          "sec": 9.49
+        },
+        {
+          "key": "bordeaux-gold-reel-2",
+          "sec": 6.7
+        },
+        {
+          "key": "bordeaux-gold-reel-3",
+          "sec": 7.68
+        }
+      ]
+    },
+    {
+      "id": "lace-matinee",
+      "name": "Кружевное платье",
+      "category": "Платья",
+      "color": "Чёрный",
+      "price": 349,
+      "description": "Платье с высоким воротом, полупрозрачными кружевными рукавами и разрезом у колена. Для вечернего выхода достаточно небольшого клатча.",
+      "photo": "lace-matinee-street",
+      "studio": "lace-matinee",
+      "post": "DgAtm8KRoOr",
+      "postLabel": "Полный ролик",
+      "galileoOriginal": "lace-matinee"
+    },
+    {
+      "id": "cocoa-courtyard",
+      "name": "Шоколадная блуза",
+      "category": "Блузы и рубашки",
+      "color": "Шоколадный",
+      "price": 209,
+      "description": "Мягкие складки расходятся от высокой горловины. Завязки сбоку подчёркивают талию, а край рукавов отделан кружевом. Сочетается с прямой тёмной юбкой.",
+      "photo": "cocoa-courtyard",
+      "studio": "cocoa-courtyard",
+      "post": "DfbsjeAxJsd",
+      "postLabel": "Полный ролик"
+    },
+    {
+      "id": "noir-beret",
+      "name": "Жакет и мини-юбка",
+      "category": "Комплекты",
+      "color": "Чёрный",
+      "price": 429,
+      "description": "Короткий приталенный жакет с круглым вырезом и мини-юбка с фактурными рядами отделки. Для образа в одном цвете добавьте чёрный берет и высокие сапоги.",
+      "photo": "noir-beret-street",
+      "studio": "noir-beret-studio-1",
+      "post": "DdEvHYqs31v",
+      "postLabel": "Полный ролик",
+      "galileoOriginal": "noir-beret-studio-1"
+    },
+    {
+      "id": "mint-dress",
+      "name": "Платье с плиссе",
+      "category": "Платья",
+      "color": "Белый",
+      "price": 329,
+      "description": "Короткое платье с круглым вырезом и короткими рукавами. По низу идёт узкая полоса плиссе. В описании бренд также упоминает мятный и коралловый варианты.",
+      "post": "DXExkFQDAoZ",
+      "postLabel": "Полный ролик",
+      "photo": "mint-dress-street",
+      "studio": "mint-dress-street",
+      "reelFrames": [
+        {
+          "key": "mint-dress-reel-1",
+          "sec": 24.38
+        },
+        {
+          "key": "mint-dress-reel-2",
+          "sec": 7.1
+        },
+        {
+          "key": "mint-dress-reel-3",
+          "sec": 19.6
+        }
+      ]
+    },
+    {
+      "id": "bronze-suit",
+      "name": "Костюм с кружевом",
+      "category": "Костюмы",
+      "color": "Чёрный",
+      "price": 489,
+      "description": "Асимметричный топ с кружевным краем и свободные брюки в тон. На видео показан чёрный комплект. Бренд также упоминает белый и бронзовый варианты.",
+      "post": "DYmy950stPa",
+      "postLabel": "Полный ролик",
+      "photo": "bronze-suit-street",
+      "studio": "bronze-suit-street",
+      "reelFrames": [
+        {
+          "key": "bronze-suit-reel-1",
+          "sec": 3.54
+        },
+        {
+          "key": "bronze-suit-reel-2",
+          "sec": 10.89
+        },
+        {
+          "key": "bronze-suit-reel-3",
+          "sec": 15.65
+        }
+      ]
+    }
+  ]
+}

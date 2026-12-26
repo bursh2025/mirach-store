@@ -1,0 +1,22 @@
+---
+import { frame } from '../data/catalog'
+import { journalCover, journalAlt, readingTime, type Article } from '../data/journal'
+import Icon from './Icon.astro'
+interface Props {items: Article[], base: string}
+const {items, base} = Astro.props
+---
+<div class="storyList">
+  {items.map(item => (
+    <a class="storyCard" href={base+'journal/'+item.slug+'/'}>
+      <div class="storyThumb">
+        <img src={frame(base, journalCover(item))} alt={journalAlt(item)}
+          loading="lazy" decoding="async" width="510" height="680"/>
+      </div>
+      <div class="storyBrief">
+        <span class="storyMeta"><span>{item.topic}</span><span>{readingTime(item)}</span></span>
+        <h3>{item.title}</h3>
+        <Icon name="ne" size={18}/>
+      </div>
+    </a>
+  ))}
+</div>

@@ -1,0 +1,59 @@
+---
+interface Props {base:string}
+const {base}=Astro.props
+---
+<div id="storeInstall" data-root={base} hidden>
+  <button type="button" aria-expanded="false" aria-controls="installHelp">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+   </svg>
+   На главный экран
+  </button>
+  <p id="installHelp" hidden>На iPhone откройте «Поделиться» в Safari и выберите «На экран Домой». На Android в меню браузера выберите «Установить приложение» или «Добавить на главный экран».</p>
+</div>
+<style is:inline>
+ #storeInstall{max-width:720px;margin:0 auto 13px;text-align:left;font-size:13px}
+ #storeInstall button{min-height:44px;border:1px solid #fff4;border-radius:33px;padding:0 16px}
+ #installHelp{margin-top:11px;line-height:1.55}
+</style>
+<script is:inline>
+(()=>{
+  if(location.protocol==='file:'||!window.isSecureContext||!('serviceWorker' in navigator))return
+  const wrap=document.getElementById('storeInstall')
+  const root=new URL(wrap.dataset.root,location.href)
+  const manifest=document.createElement('link')
+  manifest.rel='manifest'
+  manifest.href=new URL('manifest.webmanifest',root)
+  document.head.append(manifest)
+  const register=()=>navigator.serviceWorker.register(new URL('sw.js',root),{scope:root.href})
+     .catch(()=>{wrap.hidden=true})
+  if(document.readyState==='complete')register()
+  else addEventListener('load',register,{once:true})
+  if(navigator.standalone || matchMedia('(display-mode: standalone)').matches)return
+  const button=wrap.querySelector('button')
+  const help=document.getElementById('installHelp')
+  let prompt
+  if(matchMedia('(pointer:coarse)').matches)wrap.hidden=false
+  addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault()
+    prompt=event
+    wrap.hidden=false
+    help.hidden=true
+    button.setAttribute('aria-expanded','false')
+  })
+  addEventListener('appinstalled',()=>{wrap.hidden=true})
+  button.addEventListener('click',async()=>{
+    if(prompt){
+      const request=prompt
+      prompt=null
+      try{
+        await request.prompt()
+        if((await request.userChoice).outcome==='accepted')wrap.hidden=true
+        return
+      }catch{}
+    }
+    help.hidden=!help.hidden
+    button.setAttribute('aria-expanded',String(!help.hidden))
+  })
+})()
+</script>

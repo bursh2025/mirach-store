@@ -1,0 +1,36 @@
+---
+import Shell from '../../components/Shell.astro'
+import Icon from '../../components/Icon.astro'
+import JournalStories from '../../components/JournalStories.astro'
+import { articles, journalAlt, journalCover, readingTime } from '../../data/journal'
+import { frame } from '../../data/catalog'
+import journalCSS from '../../journal.css?raw'
+const base = '../'
+const [cover, ...rest] = articles
+const title = 'Журнал MI.RA.CH. — женская одежда, стиль и примерка в Минске'
+const summary = 'Как выбрать платье на свадьбу или выпускной, подобрать брючный костюм и собрать гардероб для офиса. Советы по стилю и примерке от MI.RA.CH. в Минске.'
+---
+<Shell {base} {title} {summary} journal={true}>
+  <style is:inline set:html={journalCSS}></style>
+  <div class="wrap edition">
+    <header class="editionTitle">
+      <h1>Журнал <i>о стиле</i></h1>
+      <a href="#stories">Все статьи <Icon name="down" size={16}/></a>
+    </header>
+    <a class="editionFeature" href={'./'+cover.slug+'/'}>
+      <div class="editionImage">
+        <img src={frame(base, journalCover(cover))} alt={journalAlt(cover)} width="1122" height="1402" fetchpriority="high"/>
+      </div>
+      <div class="editionCopy">
+        <span class="storyMeta"><span>{cover.topic}</span><span>{readingTime(cover)}</span></span>
+        <h2>{cover.title}</h2>
+        <p>{cover.lead}</p>
+        <span class="editionRead">Читать статью <Icon name="next" size={20}/></span>
+      </div>
+    </a>
+    <section id="stories" class="journalMore" aria-labelledby="topics">
+      <h2 id="topics">Ещё <i>статьи</i></h2>
+      <JournalStories {base} items={rest}/>
+    </section>
+  </div>
+</Shell>

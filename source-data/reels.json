@@ -1,0 +1,187 @@
+{
+  "claret-vest": {
+    "post": "Df2bxi4REl4",
+    "start": 3.37,
+    "end": 4.21,
+    "align": 39,
+    "extra": [
+      {
+        "post": "DTSEagcDBsY",
+        "credit": "zoya_gubarevich",
+        "start": 17.37,
+        "end": 18.69
+      }
+    ],
+    "fps": 25,
+    "smooth": true
+  },
+  "plum-fringe": {
+    "post": "DfKosJcRyq-",
+    "start": 16.76,
+    "end": 23.28,
+    "align": 0
+  },
+  "graphite-suit": {
+    "post": "DRII3zVjBpx",
+    "start": 0.03,
+    "end": 1.23,
+    "align": 31,
+    "extra": [
+      {
+        "start": 3.52,
+        "end": 8.23
+      }
+    ]
+  },
+  "ivory-mesh": {
+    "post": "DSDIKVHDLBy",
+    "start": 0.05,
+    "end": 3.83,
+    "align": 39,
+    "extra": [
+      {
+        "start": 7.59,
+        "end": 9.39
+      }
+    ]
+  },
+  "emerald-fringe": {
+    "post": "DeTxksGxWtF",
+    "start": 9.88,
+    "end": 16.33,
+    "align": 2,
+    "clean": "emerald"
+  },
+  "cocoa-maxi": {
+    "post": "DTpQGP0jOvf",
+    "start": 8.71,
+    "end": 13.97,
+    "align": 38,
+    "clean": "maxi",
+    "fps": 27
+  },
+  "navy-cape": {
+    "post": "Dgjs1uTOKgK",
+    "start": 0.42,
+    "end": 3.81,
+    "align": 14,
+    "fps": 38,
+    "smooth": true
+  },
+  "coral-vest": {
+    "post": "DZFuXdlsNDX",
+    "start": 5.87,
+    "end": 11.86,
+    "align": 0,
+    "clean": "coral"
+  },
+  "white-dress": {
+    "post": "DR6Oc6YDPZJ",
+    "start": 3.96,
+    "end": 6.36,
+    "align": 74,
+    "extra": [
+      {
+        "post": "DRMIllsjHT7",
+        "credit": "zoya_gubarevich",
+        "start": 5.22,
+        "end": 7.42
+      },
+      {
+        "post": "DRMIllsjHT7",
+        "credit": "zoya_gubarevich",
+        "start": 33.46,
+        "end": 35.54
+      }
+    ]
+  },
+  "cappuccino-jumpsuit": {
+    "post": "DR6Oc6YDPZJ",
+    "start": 9.14,
+    "end": 12.99,
+    "align": 60,
+    "fps": 22
+  },
+  "noir-glow": {
+    "post": "DR6Oc6YDPZJ",
+    "start": 6.45,
+    "end": 9.01,
+    "align": 40,
+    "smooth": true,
+    "fps": 28
+  },
+  "ivory-shirt": {
+    "post": "DehD4NjsnsX",
+    "start": 40.79,
+    "end": 44.86,
+    "align": 0,
+    "fps": 22
+  },
+  "bordeaux-gold": {
+    "post": "DR9LUGKjI7A",
+    "start": 5.7,
+    "end": 10.76,
+    "align": 0,
+    "fps": 26
+  },
+  "lace-matinee": {
+    "post": "DgAtm8KRoOr",
+    "start": 3.42,
+    "end": 9.13,
+    "align": 55,
+    "clean": "wall"
+  },
+  "cocoa-courtyard": {
+    "post": "DfbsjeAxJsd",
+    "start": 14.59,
+    "end": 20.1,
+    "align": 100,
+    "crop": [
+      486,
+      608,
+      0,
+      254
+    ]
+  },
+  "noir-beret": {
+    "post": "DdEvHYqs31v",
+    "start": 46.49,
+    "end": 50.81,
+    "align": 28,
+    "fps": 24
+  },
+  "mint-dress": {
+    "post": "DXExkFQDAoZ",
+    "start": 0.09,
+    "end": 5.49,
+    "align": 50,
+    "crop": [
+      330,
+      440,
+      78,
+      190
+    ]
+  },
+  "bronze-suit": {
+    "post": "DYmy950stPa",
+    "start": 7.18,
+    "end": 13.43,
+    "align": 3,
+    "clean": "bronze"
+  },
+  "teal-scarf": {
+    "post": "DgMnp9tR8nU",
+    "start": 4.41,
+    "end": 5.63,
+    "align": 19,
+    "extra": [
+      {
+        "start": 15.92,
+        "end": 17.33
+      }
+    ],
+    "credit": "zoya_gubarevich",
+    "smooth": true,
+    "fps": 29
+  }
+}

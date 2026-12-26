@@ -1,0 +1,108 @@
+@property --ambient{syntax:"<color>";inherits:true;initial-value:#200307}
+.runway{
+  --axis:50%; --feet:82.6%; --size:57.5%; --ambient:#200307;
+  --floor:calc(83px + var(--safe)); --edge:max(4.5vw,16px);
+  height:100svh;position:relative;overflow:hidden;isolation:isolate;
+  background:var(--ambient);color:#fff4e5;user-select:none;-webkit-user-select:none
+}
+.runway[data-palette=cream]{--ambient:#301912}
+.runway[data-palette=petrol]{--ambient:#021b20}
+.runway[data-busy]{transition:--ambient .35s ease-out}
+.set,.camera,.falloff,.limelight,.stage{position:absolute;inset:0;pointer-events:none}
+.set{bottom:var(--floor);container-type:size;overflow:hidden}
+.camera{transform-origin:var(--axis) 35%}
+.backdrop{
+  position:absolute;left:var(--axis);top:0;translate:-50% 0;height:100%;width:clamp(125%,195cqh,188%);
+  object-fit:fill;mask-image:linear-gradient(black 92%,transparent);pointer-events:none
+}
+.backdrop.cream{filter:grayscale(.79) sepia(.78) brightness(1.55)}
+.backdrop.petrol{filter:hue-rotate(174deg) saturate(.72) brightness(1.28)}
+.runwayGlow{
+  position:absolute;inset:-10% -30%;mix-blend-mode:screen;opacity:0;
+  background:linear-gradient(123deg,transparent 31%,#ffd1a03a 43%,#ffd5adac 50%,#ffd6a934 57%,transparent 72%);
+  mask-image:linear-gradient(to right,transparent,black 16%,black 84%,transparent)
+}
+.limelight{
+  background:radial-gradient(ellipse 32% 56% at var(--axis) 39%,#ffb16b52,transparent),
+    linear-gradient(145deg,transparent 34%,#ffbd8661 49%,transparent 62%);
+  mix-blend-mode:screen;opacity:.46
+}
+.projection{
+  position:absolute;left:var(--axis);bottom:21.3%;translate:-50% 0;
+  width:min(91%,93cqh);height:auto;overflow:visible;
+  transform-origin:50% 100%;transform:rotate(-1.65deg) skewX(-5deg) scaleY(1.09);
+  fill:#ffce9d;opacity:.9;mix-blend-mode:screen;filter:blur(.5px) drop-shadow(0 0 4px #fca8694d)
+}
+[data-palette=cream] .projection{bottom:23.7%}
+[data-palette=petrol] .projection{bottom:22.6%}
+.mannequin{
+  --offset:0% 50%;
+  position:absolute;top:var(--feet);left:var(--axis);translate:-50% -100%;
+  height:var(--size);aspect-ratio:1/2
+}
+[data-palette=cream] .mannequin{--offset:50% 50%}
+[data-palette=petrol] .mannequin{--offset:100% 50%}
+.figure,.cast{position:absolute;inset:0;background:url("./premiere/stars.webp") var(--offset) / 300% 100% no-repeat}
+.figure{filter:drop-shadow(0 1px 1px #2c0f0b52)}
+.cast{
+  transform-origin:50% 99.3%;transform:matrix(1,0,.55,.105,0,0);
+  filter:brightness(.2) blur(1.3px);opacity:.74;mask-image:linear-gradient(transparent 35%,#000b 65%,black 98%)
+}
+.mannequin:before{content:'';position:absolute;inset:97% 4% -1.6%;background:radial-gradient(ellipse,#43180469,transparent 69%)}
+.falloff{background:linear-gradient(#0e010431,transparent 20%,transparent 87%,var(--ambient)),radial-gradient(ellipse at 50% 56%,transparent 50%,#10000357)}
+.stage{display:block;width:100%;height:100%;touch-action:manipulation;pointer-events:auto;cursor:pointer}
+.stage:active{scale:1}
+.stage:focus-visible{outline-offset:-5px}
+.showbar,.premiere-play{position:absolute;color:#fff4e5;text-shadow:0 1px 5px #1a0104}
+.showbar{bottom:var(--floor);left:50%;translate:-50%;width:min(100% - var(--edge)*2,425px);display:flex;align-items:center;justify-content:space-between}
+.looks{display:flex;margin-inline-start:-7px}
+.looks button{width:38px;height:46px}
+.looks span{width:20px;height:20px;border-radius:50%;border:1px solid #fff4e57a;transition:box-shadow .3s}
+.looks [aria-pressed=true] span{outline:1.5px solid #fff4e5;outline-offset:3.5px}
+.looks button:hover span{box-shadow:0 0 12px #fff3da88}
+.discover{min-height:46px;font-size:clamp(13px,3.8vw,15px);gap:10px;font-weight:650;white-space:nowrap}
+.discover svg{rotate:180deg;transition:translate .25s}
+.discover:hover svg{translate:0 4px}
+.premiere-play{
+  top:clamp(12px,calc(5svh - 22px),26px);right:calc(var(--edge) - 7px);width:44px;height:44px;
+  filter:drop-shadow(0 1px 4px #15030982)
+}
+.premiere-play .skip,.runway[data-busy] .again{display:none}
+.runway[data-busy] .skip{display:block}
+.premiere-play:hover{color:white;filter:drop-shadow(0 0 6px #fff2d6)}
+.runway:not([data-ready]) :is(.looks,.premiere-play){visibility:hidden}
+@media(max-height:750px) and (max-width:649px){
+ .runway{--floor:calc(74px + var(--safe))}
+ .premiere-play{top:9px}
+}
+@media(max-width:359px){
+ .looks button{width:33px}
+ .discover{gap:4px;font-size:12px}
+ .looks span{width:18px;height:18px}
+}
+@media(min-aspect-ratio:6/5){
+ .runway{--axis:63%;--size:68%;--edge:5vw}
+ .camera{transform-origin:var(--axis) 15%}
+ .backdrop{width:128%;mask-image:linear-gradient(90deg,transparent 1%,black 8%,black 96%,transparent)}
+ .projection{width:min(61%,116cqh)}
+ .falloff{background:linear-gradient(90deg,var(--ambient),transparent 16%),linear-gradient(#1301016b,transparent 20%,transparent 94%,var(--ambient))}
+ .showbar{bottom:calc(var(--floor) + 6svh);left:var(--edge);width:auto;translate:none;align-items:flex-start;flex-direction:column;gap:10px}
+ .looks button{width:41px}
+ .discover{font-size:16px}
+}
+@media(min-width:950px){
+ .runway{--floor:0px}
+ .premiere-play{top:auto;bottom:6svh;right:5vw}
+ .onStage .deskLinks{filter:drop-shadow(0 1px 3px #15030988)}
+}
+@media(min-width:950px) and (aspect-ratio < 6/5){
+ .showbar{bottom:6svh}
+
+}
+@media(min-aspect-ratio:6/5) and (max-width:949px){
+ .runway{--floor:calc(81px + var(--safe));--size:66%}
+ .set{mask-image:linear-gradient(black 89%,transparent)}
+ .showbar{bottom:var(--floor);gap:0}
+ .discover{font-size:13px}
+ .premiere-play{top:12px}
+}

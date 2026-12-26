@@ -1,0 +1,110 @@
+---
+import Shell from '../../components/Shell.astro'
+import Card from '../../components/Card.astro'
+import Icon from '../../components/Icon.astro'
+import JournalStories from '../../components/JournalStories.astro'
+import { articles, journalAlt, journalBySlug, journalCover, readingTime, type Article } from '../../data/journal'
+import { brand, byId, frame, sizeGuide } from '../../data/catalog'
+import journalCSS from '../../journal.css?raw'
+export function getStaticPaths() {
+  return articles.map(article => ({params:{slug:article.slug},props:{article}}))
+}
+interface Props { article: Article }
+const {article} = Astro.props
+const base = '../../'
+const picks = article.productIds.map(byId)
+const related = article.related.map(journalBySlug)
+const visit = article.slug === 'gde-kupit-v-minske'
+---
+<Shell {base} title={article.seoTitle} summary={article.description} {article}>
+  <style is:inline set:html={journalCSS}></style>
+  <div class="wrap edition">
+    <article>
+      <header class="essayIntro">
+        <div class="essayTitle">
+          <div class="essayMeta">
+            <a href="../"><Icon name="prev" size={16}/> Журнал</a>
+            <span class="storyMeta"><span>{article.topic}</span><span>{readingTime(article)}</span></span>
+          </div>
+          <h1>{article.title}</h1>
+          <p>{article.lead}</p>
+          {visit && <div class="essayVisit">
+            <a href={brand.map} target="_blank" rel="noopener noreferrer">План 3-го этажа <Icon name="ne" size={16}/></a>
+            <a href="https://galileomall.by/contacts/" target="_blank" rel="noopener noreferrer">Часы работы в праздники <Icon name="ne" size={16}/></a>
+          </div>}
+          <a class="essayJump" href="#contents">К разделам <Icon name="down" size={16}/></a>
+        </div>
+        <div class:list={['essayImage',{'essayWide':visit}]}>
+          <img src={frame(base, journalCover(article))} alt={journalAlt(article)}
+            fetchpriority="high" width={visit?1280:750} height={visit?960:1000}/>
+        </div>
+      </header>
+      <div class="essayLayout">
+        <nav class="essayMap" id="contents" aria-label="Содержание статьи">
+          <p class="eyebrow">В статье</p>
+          <ol>
+            {article.sections.map((s,i) => <li><a href={'#part-'+(i+1)}>{s.title}</a></li>)}
+            {article.faq.length>0&&<li><a href="#answers">Вопросы и ответы</a></li>}
+            <li><a href="#looks">Модели из коллекции</a></li>
+          </ol>
+        </nav>
+        <div class="essayCopy">
+          {article.sections.map((section,i) => (
+            <section id={'part-'+(i+1)}>
+              <h2>{section.title}</h2>
+              {section.paragraphs.map(p => <p>{p}</p>)}
+              {section.list && <ul>{section.list.map(line => <li>{line}</li>)}</ul>}
+              {article.slug==='razmer-44-48' && i===0 && (
+                <table class="sizeChart">
+                  <caption>Ориентировочные обхваты тела в сантиметрах</caption>
+                  <thead><tr>{['Размер','Грудь','Талия','Бёдра'].map(name=><th scope="col">{name}</th>)}</tr></thead>
+                  <tbody>{sizeGuide.map(row=><tr>
+                    <th scope="row">{row.size}</th><td>{row.bust}</td><td>{row.waist}</td><td>{row.hips}</td>
+                  </tr>)}</tbody>
+                </table>
+              )}
+              {section.table && (
+                <table class="essayTable" aria-label={section.title}>
+                  <thead><tr>{section.table.headers.map(name => <th scope="col">{name}</th>)}</tr></thead>
+                  <tbody>
+                    {section.table.rows.map(row => (
+                      <tr>
+                        <th scope="row">{row[0]}</th>
+                        {row.slice(1).map((cell,column) => (
+                          <td><span class="essayField" aria-hidden="true">{section.table!.headers[column+1]}</span>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </section>
+          ))}
+          {article.faq.length>0&&<section class="essayFaq" id="answers">
+            <h2>Вопросы <i>и ответы</i></h2>
+            {article.faq.map(({question,answer}) => <details>
+              <summary>{question} <Icon name="more" size={19}/></summary>
+              <p>{answer}</p>
+            </details>)}
+          </section>}
+        </div>
+      </div>
+      <section id="looks" class="essayPicks">
+        <div class="heading">
+          <h2>Из <i>коллекции</i></h2>
+          <a href={base+'catalog/'}>Каталог <Icon name="next" size={16}/></a>
+        </div>
+        <div class:list={['grid', {pair:picks.length===2}]}>
+          {picks.map(product => <Card {base} {product}/>)}
+        </div>
+      </section>
+    </article>
+    {related.length>0&&<nav class="journalMore" aria-labelledby="more">
+      <div class="heading">
+        <h2 id="more">Читайте <i>также</i></h2>
+        <a href="../">В журнал <Icon name="next" size={16}/></a>
+      </div>
+      <JournalStories {base} items={related}/>
+    </nav>}
+  </div>
+</Shell>

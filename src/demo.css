@@ -1,0 +1,16 @@
+.demo .demoNotice {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:var(--demo-line);
+  padding-top:env(safe-area-inset-top,0px);
+  background:#f6eadf;
+  color:#641126;
+  font:500 clamp(10px,2.95vw,13px)/1.2 system-ui,sans-serif;
+  letter-spacing:.01em;
+  text-align:center;
+}
+body.demo { --demo-line:calc(26px + env(safe-area-inset-top,0px)) }
+.demo.home .top {top:var(--demo-line)}
+.demo .runway {height:calc(100svh - var(--demo-line))}
+.demo .demoCart {margin-top:20px;text-align:center;line-height:1.55}

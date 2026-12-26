@@ -1,0 +1,23 @@
+{
+  "sizes": [
+    {
+      "size": 44,
+      "bust": 88,
+      "waist": 68,
+      "hips": 96
+    },
+    {
+      "size": 46,
+      "bust": 92,
+      "waist": 72,
+      "hips": 100
+    },
+    {
+      "size": 48,
+      "bust": 96,
+      "waist": 76,
+      "hips": 104
+    }
+  ],
+  "items": {}
+}

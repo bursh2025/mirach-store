@@ -1,0 +1,33 @@
+---
+import Shell from '../../../components/Shell.astro'
+import Card from '../../../components/Card.astro'
+import CategoryLinks from '../../../components/CategoryLinks.astro'
+import {categories} from '../../../data/discovery'
+export function getStaticPaths(){
+  return categories.map(c=>({params:{category:c.slug}}))
+}
+const group=categories.find(c=>c.slug===Astro.params.category)!
+const base='../../../'
+---
+<Shell base={base} group={group} title={group.title+' в Минске — MI.RA.CH. Couture'} summary={group.title+' MI.RA.CH. в размерах 44–48. '+group.intro+' Примерка в ТРЦ Galileo.'}>
+ <section class="wrap catalog">
+   <nav class="collectionPath" aria-label="Навигация по каталогу">
+     <a href={base}>Главная</a> / <a href="../../">Коллекция</a> / <span aria-current="page">{group.name}</span>
+   </nav>
+   <h1>{group.title}</h1>
+   <p class="collectionIntro">{group.intro}</p>
+   <div class="grid" data-collection>
+     {group.items.map((p,i)=><Card product={p} base={base} eager={i<4}/>)}
+   </div>
+   <a class="line fittingLink" href={base+'#boutique'}>Примерка в Минске · ТРЦ Galileo</a>
+   <CategoryLinks base={base} active={group}/>
+ </section>
+</Shell>
+<style is:inline>
+ .collectionPath{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 17px}
+ .collectionPath a{min-height:34px}
+ .collectionPath a:hover{text-decoration:underline}
+ .collectionIntro{font-size:15px;line-height:1.6;color:var(--muted);margin:16px 0 26px;max-width:680px}
+ .fittingLink{margin-top:32px}
+ .catalog h1{overflow-wrap:anywhere;hyphens:auto}
+</style>

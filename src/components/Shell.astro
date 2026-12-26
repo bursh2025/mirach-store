@@ -1,0 +1,147 @@
+---
+import {products,brand,palettes,sizes,provisional,currency,fontCSS,frame,icons, type Product} from '../data/catalog'
+import Icon from './Icon.astro'
+import premiereCSS from '../premiere.css?raw'
+import css from '../shop.css?raw'
+import logic from '../shop.js?raw'
+import styleTools from '../stylist.js?raw'
+import styleCSS from '../stylist.css?raw'
+import fittingTools from '../tryon.js?raw'
+import fittingCSS from '../tryon.css?raw'
+import order from '../order.js?raw'
+import demo from '../demo.js?raw'
+import demoCSS from '../demo.css?raw'
+import purchase from '../purchase.js?raw'
+import showcase from '../showcase.js?raw'
+import deliveryCSS from '../delivery-form.css?raw'
+import mobileCSS from '../mobile.css?raw'
+import { sizeGuide } from '../data/catalog'
+import {articles,journalCover,journalAlt,type Article} from '../data/journal'
+import {categories, questions, type Category} from '../data/discovery'
+import Install from './Install.astro'
+const isDemo = import.meta.env.PUBLIC_DEMO === '1'
+const script = logic.replace('/*EXTENSIONS*/',()=>[purchase,isDemo?demo:order,showcase,styleTools,fittingTools].join('\n;\n'))
+interface Props {base:string; title:string; summary:string; product?:Product; group?:Category;article?:Article;journal?:boolean}
+const {base,title:pageTitle,summary,product:p,group,article,journal}=Astro.props
+const title=article&&!pageTitle.includes('MI.RA.CH.')?pageTitle+' · MI.RA.CH.':pageTitle
+const home=base==='./'
+const site=import.meta.env.PUBLIC_SITE_URL?.trim().replace(/\/+$/,'')
+if(site && !/^https:\/\/[^?#]+$/i.test(site)) throw Error('Укажите HTTPS-адрес витрины в PUBLIC_SITE_URL')
+const current=site&&site+Astro.url.pathname
+const href=(path:string)=>(site?site+'/':base)+path
+const absolute=(key:string)=>frame(href(''),key)
+const coverStory=article||(journal?articles[0]:undefined)
+const cover=coverStory?journalCover(coverStory):p?.photo||group?.items[0]?.photo||'runway-light-wide'
+const coverAlt=coverStory?journalAlt(coverStory):p?.name||group?.items[0]?.name||brand.name
+const collection=group?.items||products
+const category=group||categories.find(c=>c.name===p?.category)
+const breadcrumb=[
+ {name:'Главная',item:href('')},
+ article||journal?{name:'Журнал о стиле',item:href('journal/')}:{name:'Коллекция',item:href('catalog/')},
+ ...(article?[{name:article.title,item:href('journal/'+article.slug+'/')}]:[]),
+ ...(category?[{name:category.name,item:href(category.url)}]:[]),
+ ...(p?[{name:p.name,item:href(p.url)}]:[])
+]
+const publisher={'@type':'Organization','@id':href('#boutique'),name:brand.name,url:href('')}
+const schema=article?{
+ '@type':'Article',headline:article.title,description:summary,image:absolute(cover),
+ url:current,inLanguage:'ru-BY',articleSection:article.topic,mainEntityOfPage:current,
+ author:publisher,publisher,
+ isPartOf:{'@type':'CollectionPage',url:href('journal/'),name:'Журнал MI.RA.CH.'},
+ mentions:article.productIds.map(id=>products.find(item=>item.id===id)!).map(item=>({'@type':'Product',name:item.name,url:href(item.url)}))
+}:journal?{
+ '@type':'CollectionPage',name:title,url:current,description:summary,inLanguage:'ru-BY',publisher,
+ mainEntity:{'@type':'ItemList',numberOfItems:articles.length,itemListElement:articles.map((a,i)=>({
+  '@type':'ListItem',position:i+1,name:a.title,url:href('journal/'+a.slug+'/')
+ }))}
+}:p?{
+ '@type':'Product',name:p.name,description:p.description,brand:{'@type':'Brand',name:brand.name},
+ color:p.color,category:p.category,size:sizes.map(String),image:p.photos.map(f=>absolute(f.key)),url:current,
+ ...(isDemo||provisional||!site?{}:{offers:{'@type':'Offer',price:p.price,priceCurrency:currency,url:current,seller:{'@id':href('#boutique')}}})
+}:home?{
+ '@type':'ClothingStore','@id':href('#boutique'),name:brand.name,description:summary,image:absolute('boutique-03'),url:current,
+ sameAs:[brand.profile,brand.shop],hasMap:[brand.map,brand.cityMap],openingHours:'Mo-Su '+brand.hours.replace('–','-'),
+ address:{'@type':'PostalAddress',addressCountry:'BY',addressLocality:'Минск',streetAddress:'ул. Бобруйская, 6, ТРЦ Galileo, '+brand.floor+'-й этаж'}
+}:{
+ '@type':'ItemList',name:group?.title||'Одежда MI.RA.CH.',url:current,numberOfItems:collection.length,
+ itemListElement:collection.map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,url:href(item.url)}))
+}
+const extraSchema=home?{
+ '@type':'FAQPage','@id':href('#faq'),
+ mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))
+}:{
+ '@type':'BreadcrumbList',itemListElement:breadcrumb.map((link,i)=>({'@type':'ListItem',position:i+1,...link}))
+}
+const articleAnswers=article?{'@type':'FAQPage',mainEntity:article.faq.map(({question,answer})=>({
+ '@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}
+}))}:null
+const json=(data:unknown)=>JSON.stringify(data).replaceAll('<','\\u003c')
+---
+<!DOCTYPE html>
+<html lang="ru-BY">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+{home&&<link rel="preload" as="image" href="premiere/stars.webp" fetchpriority="high"/>}
+<title>{title}</title>
+<meta name="description" content={summary}/>
+<meta name="theme-color" content={home?'#200306':'#fffaf5'}/>
+{(isDemo||provisional||!site)&&<meta name="robots" content="noindex,follow"/>}
+{current&&<link rel="canonical" href={current}/>}
+<meta property="og:type" content={article?"article":"website"}/>
+<meta property="og:locale" content="ru_BY"/>
+<meta property="og:site_name" content={brand.name}/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={summary}/>
+<meta property="og:image" content={absolute(cover)}/>
+<meta property="og:image:alt" content={coverAlt}/>
+{current&&<meta property="og:url" content={current}/>}
+<link rel="icon" href={base+'icons/mirach.svg'} type="image/svg+xml"/>
+<link rel="apple-touch-icon" sizes="180x180" href={base+'icons/apple-touch-icon.png'}/>
+<meta name="apple-mobile-web-app-title" content="MI.RA.CH."/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<style is:inline set:html={fontCSS(base)+css+mobileCSS+deliveryCSS+styleCSS+fittingCSS+(home?premiereCSS:"")+(isDemo?demoCSS:"")}></style>
+<script type="application/ld+json" is:inline set:html={json({'@context':'https://schema.org',...schema})}></script>
+<script type="application/ld+json" is:inline set:html={json({'@context':'https://schema.org',...extraSchema})}></script>
+{articleAnswers&&<script type="application/ld+json" is:inline set:html={json({'@context':'https://schema.org',...articleAnswers})}></script>}
+</head>
+<body class:list={[home?'home':'inner',p&&'productPage',isDemo&&'demo']}>
+{isDemo&&<aside class="demoNotice">Демо интерфейса · Цены условные · Заказы отключены</aside>}
+<header class="top">
+  <div class="topInside">
+    {!home&&<a href={group?'../../':p||article?'../':base} class="return" aria-label="Назад"><Icon name="prev"/></a>}
+    {home?<a class="signature" href={base}><img width="160" height="59" src="images/mi-ra-ch.webp" alt="MI.RA.CH. Couture"/></a>:<a class="wordmark" href={base} aria-label="MI.RA.CH. Главная">MI.RA.CH.</a>}
+    <div class="deskLinks"><a href={home?'#selection':base+'catalog/'}>Коллекция</a>
+      <a href={base+'journal/'}>Журнал</a>
+      <a href={home?'#boutique':base+'#boutique'}>Бутик</a>
+      <a href={home?'#delivery':base+'#delivery'}>Доставка</a>
+      <button data-go="stylist" class="styleNav"><Icon name="stylist"/>Стилист</button>
+      <button data-go="search" aria-label="Поиск"><Icon name="search"/></button>
+      <button data-go="saved" aria-label="Избранное"><Icon name="fav"/><span data-count="saved"></span></button>
+      <button data-go="bag" aria-label="Корзина"><Icon name="bag"/><span data-count="bag"></span></button>
+    </div>
+  </div>
+</header>
+<main><slot/></main>
+<footer>
+  <a class="wordmark" href={base}>MI.RA.CH.</a>
+  <div class="footNav">
+    <a href={base+'catalog/'}>Каталог</a><a href={base+'journal/'}>Журнал</a><a href={home?'#delivery':base+'#delivery'}>Доставка</a><a href={home?'#boutique':base+'#boutique'}>Бутик</a>
+    {!isDemo&&<a href={brand.profile} rel="noreferrer" target="_blank">Instagram <Icon name="ne" size={14}/></a>}
+  </div>
+  <div class="bottom"><span>© MI.RA.CH. Couture</span><a href="#top" data-top>Наверх <Icon name="up" size={15}/></a></div>
+  {import.meta.env.PROD&&<Install base={base}/>}
+  <small>{provisional?'Цены ориентировочные. ':''}Наличие и комплектацию уточняйте в бутике. Для обложек палитр и части изображений коллекции использован ИИ. <a href={brand.shop} rel="noreferrer" target="_blank">Визуализации коллекции от Galileo.</a></small>
+</footer>
+<nav class="dock" aria-label="Основное меню">
+  <button class="menuBtn" data-go="catalog"><Icon name="menu"/>Каталог</button>
+  <button data-go="search" aria-label="Поиск"><Icon name="search"/></button>
+  <button data-go="stylist" class="styleNav" aria-label="Стилист" title="Стилист"><Icon name="stylist" size={23}/></button>
+  <button data-go="saved" aria-label="Избранное"><Icon name="fav"/><span data-count="saved"></span></button>
+  <button data-go="bag" aria-label="Корзина"><Icon name="bag"/><span data-count="bag"></span></button>
+</nav>
+<dialog id="drawer" aria-labelledby="sheetTitle"></dialog>
+<div id="toast" role="status"></div>
+<script id="data" is:inline type="application/json" set:html={json({isDemo,sizeGuide,products:products.map(({id,name,color,category,photo,url,price,description,fit})=>({id,name,color,category,photo,url,price,description,fit})),sizes,currency,provisional,base,icons,brand,palettes})}></script>
+<script is:inline set:html={script}></script>
+</body></html>

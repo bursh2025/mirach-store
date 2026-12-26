@@ -1,0 +1,22 @@
+{
+  "name": "MI.RA.CH. Couture",
+  "short_name": "MI.RA.CH.",
+  "description": "Коллекция женской одежды MI.RA.CH. и примерка в ТРЦ Galileo, Минск.",
+  "lang": "ru-BY",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#200306",
+  "theme_color": "#590e24",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {"src": "icons/mirach-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/mirach-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/mirach-masked.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Коллекция", "url": "./catalog/"},
+    {"name": "Бутик в Минске", "url": "./#boutique"}
+  ]
+}

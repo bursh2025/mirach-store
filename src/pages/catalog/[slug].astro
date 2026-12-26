@@ -1,0 +1,55 @@
+---
+import Shell from '../../components/Shell.astro'
+import Card from '../../components/Card.astro'
+import {articles, journalBySlug} from '../../data/journal'
+import Icon from '../../components/Icon.astro'
+import {products,brand,frame,currency,provisional,sizes,type Product} from '../../data/catalog'
+export function getStaticPaths(){return products.map(product=>({params:{slug:product.id},props:{product}}))}
+interface Props {product:Product}
+const {product:p}=Astro.props
+const base='../../'
+const reading=articles.find(a=>a.productIds[0]===p.id)||articles.find(a=>a.productIds.includes(p.id))||
+ journalBySlug(p.category==='Платья'?'chto-nadet-na-svadbu':p.category==='Костюмы'?'bryuchnyy-kostyum':'razmer-44-48')
+const related=products.filter(q=>q.id!==p.id).sort((a,b)=>Number(b.category===p.category)-Number(a.category===p.category)).slice(0,2)
+---
+<Shell base={base} title={p.name+' — MI.RA.CH. Couture, Минск'} summary={p.description+' Размеры 44, 46, 48. Примерка в Минске.'} product={p}>
+ <div class="wrap pdp">
+  <section class="gallery" aria-label={'Галерея · '+p.name}>
+    <div class="motionFrame" data-clip={p.clip?base+p.clip:undefined} style={p.clip?'--framing:'+p.alignment+'%':undefined}>
+    <div class="track">{p.photos.map((f,i)=><img draggable="false" src={frame(base,f.key)} alt={f.alt} width="600" height="800" loading={i?'lazy':'eager'}/>)}</div>
+    </div>
+    {p.clip&&<button class="detailPlay" aria-label={'Видео · '+p.name} type="button" title="Посмотреть в движении" aria-pressed="false"><Icon name="play" size={16}/></button>}
+    <button class="portraitAction" data-go={"tryon:"+p.id}><Icon name="camera" size={17}/>Фотопримерка</button>
+    <button class="heart" data-fav={p.id} aria-label="Сохранить в избранное" aria-pressed="false"><Icon name="fav"/></button>
+    {p.photos.length>1&&<div class="dots">{p.photos.map((_,i)=><button data-frame={i} aria-pressed={i===0} aria-label={'Кадр '+(i+1)}></button>)}</div>}
+  </section>
+  <div class="pdpInfo">
+    <div class="productKicker"><span class="eyebrow">{p.color}</span><button class="measureAction" data-go={"guide:"+p.id}><Icon name="ruler" size={17}/>Таблица размеров</button></div>
+    <h1>{p.name}</h1>
+    <div class="pprice">{p.price} {currency}{provisional&&<span>Предварительная цена</span>}</div>
+    <div class="buyBar">
+    <button class="buyMenu" aria-label="Меню бутика" data-go="catalog"><Icon name="menu" /></button>
+    <div class="sizes" role="group" aria-label="Размер">{sizes.map(n=><button data-size={n} aria-pressed="false">{n}</button>)}</div>
+    <button data-add={p.id} class="cta">В корзину <Icon name="bag" size={18}/></button>
+    </div>
+    <p style="margin-top:20px">{p.description}</p>
+    {p.fit.includes&&<p>В комплекте {p.fit.includes}</p>}
+    {p.fit.composition&&<p>Состав ткани — {p.fit.composition}</p>}
+    {p.fit.modelHeight&&p.fit.modelSize&&<p>Рост модели {p.fit.modelHeight} см. На фото размер {p.fit.modelSize}.</p>}
+    <div class="note">Наличие и комплектацию уточняйте в бутике. Аксессуары на фото дополняют образ.{p.edited&&' Изображение обработано с помощью ИИ. Детали изделия могут отличаться.'}</div>
+    <details><summary>Примерка и подгонка <Icon name="more" size={18}/></summary><p>Бутик MI.RA.CH., {brand.mall}, 3-й этаж.<br/>{brand.address} · {brand.hours}.<br/><a class="line" href={base+'#boutique'}>Карта бутика <Icon name="location" size={16}/></a></p></details>
+    <details><summary>Доставка с примеркой <Icon name="more" size={18}/></summary><p>Добавьте в корзину несколько вещей или размеров и выберите «Примерка дома». Наш водитель привезёт их к вам. Примерьте всё и купите только то, что понравится.<br/><a class="line" href={base+'#delivery'}>Как заказать примерку <Icon name="next" size={16}/></a></p></details>
+    <button class="askStylist" data-go="stylist"><Icon name="stylist" size={18}/>Подобрать образ со стилистом<Icon name="next" size={17}/></button>
+    <a class="readLook" href={base+'journal/'+reading.slug+'/'}><span><small class="eyebrow">Журнал MI.RA.CH.</small>{reading.title}</span><Icon name="next" size={17}/></a>
+    {p.instagram&&<a href={p.instagram} class="reelLink" target="_blank" rel="noreferrer">{p.postLabel} · Instagram <Icon name="ne" size={17}/></a>}
+    {p.additional.map(({url,author})=><a href={url} class="reelLink" target="_blank" rel="noreferrer">Ролик @{author} · Instagram <Icon name="ne" size={17}/></a>)}
+  </div>
+ </div>
+ {p.tips.length>0&&<section class="wrap block tips" id="style"><div class="heading"><h2>Как <i>носить</i></h2></div>
+  <div class:list={['grid',p.tips.length===2&&'pair']}>{p.tips.map(t=><article><img src={frame(base,t.image)} width="450" height="600" alt={t.alt} loading="lazy"/><h3>{t.name}</h3></article>)}</div>
+ </section>}
+ <section class="wrap block">
+  <div class="heading"><h2>Ещё <i>модели</i></h2><a href="../">Каталог <Icon name="next" size={16}/></a></div>
+  <div class="grid pair">{related.map(q=><Card base={base} product={q}/>)}</div>
+ </section>
+</Shell>
