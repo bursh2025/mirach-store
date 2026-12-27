@@ -1,0 +1,114 @@
+---
+// High-contrast capitals in local coordinates. Each glyph has its own bearing
+// and reflection, so the gold can land and catch light independently.
+const glyphs = [
+ {x:0, w:193, d:'M3 3H47L102 145 153 3H192V5Q177 5 177 23V170Q177 190 194 190V192H131V190Q149 190 149 170V23L87 191H84L23 24V156Q23 189 47 190V192H0V190Q19 188 19 156V30Q19 5 3 5Z'},
+ {x:201,w:61, d:'M0 3H60V5Q44 5 44 24V170Q44 189 60 190V192H0V190Q16 190 16 170V24Q16 5 0 5Z'},
+ {x:278,w:39},
+ {x:324,w:155,d:'M0 3H65C109 3 122 26 122 48Q122 84 78 93Q102 95 113 124L133 169Q141 188 154 190V192H110L79 117Q70 95 55 95H44V169Q44 189 61 190V192H0V190Q16 189 16 169V24Q16 5 0 5ZM44 6V92H57Q95 92 95 48Q95 6 57 6Z'},
+ {x:455,w:149,d:'M0 192V190Q14 189 24 161L78 1H81L134 173Q139 190 146 190V192H95V190Q114 190 106 168L92 123H41L29 160Q19 190 43 190V192ZM42 119H91L67 45Z'},
+ {x:607,w:39},
+ {x:651,w:119,d:'M111 5H114V58H112C102 21 93 3 71 3C43 3 29 44 29 97S45 191 73 191Q102 191 115 124H117V181H115C106 173 95 194 71 194C27 194 0 154 0 97C0 41 29 0 71 0C91 0 106 16 111 5Z'},
+ {x:778,w:144,d:'M0 3H60V5Q44 5 44 24V87H100V24Q100 5 84 5V3H144V5Q128 5 128 24V170Q128 190 144 190V192H84V190Q100 190 100 170V91H44V170Q44 190 60 190V192H0V190Q16 190 16 170V24Q16 5 0 5Z'},
+ {x:931,w:39}
+]
+const fine = [
+ 'M1 3H33L97 143 159 3H193V7Q178 7 178 22V171Q178 187 193 187V192H139V187Q155 187 155 171V29L84 190H81L16 32V164Q16 187 35 187V192H0V187Q10 187 10 164V23Q10 7 1 7Z',
+ 'M0 3H60V7Q40 7 40 22V171Q40 187 60 187V192H0V187Q20 187 20 171V22Q20 7 0 7Z',
+ null,
+ 'M0 3H65C111 3 126 26 126 48Q126 84 78 93Q92 96 114 130L137 170Q147 187 155 187V192H126L83 119Q70 97 55 97H39V169Q39 187 59 187V192H0V187Q18 187 18 169V24Q18 7 0 7ZM39 9V91H57Q104 91 104 48Q104 9 57 9Z',
+ 'M0 192V187Q9 187 21 161L78 1H81L141 171Q147 187 155 187V192H102V187Q124 187 116 168L101 123H41L28 160Q17 187 38 187V192ZM43 116H98L71 40Z',
+ null,
+ 'M111 5H114V56H110Q98 6 72 6Q22 6 22 97Q22 188 73 188Q102 188 115 131H119V181H115C106 173 95 194 71 194C27 194 0 154 0 97C0 41 29 0 71 0C91 0 106 16 111 5Z',
+ 'M0 3H56V7Q39 7 39 24V87H105V24Q105 7 88 7V3H144V7Q126 7 126 24V170Q126 187 144 187V192H88V187Q105 187 105 170V94H39V170Q39 187 56 187V192H0V187Q18 187 18 170V24Q18 7 0 7Z'
+]
+---
+<svg class="goldMark" viewBox="0 0 960 192" preserveAspectRatio="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="goldFlare">
+      <stop stop-color="#fffdec"/><stop offset=".13" stop-color="#fff4c9" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffbb65" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fineFace" x2=".15" y2="1">
+      <stop stop-color="#ffe3bd"/><stop offset=".18" stop-color="#d89c67"/>
+      <stop offset=".4" stop-color="#fff2cf"/><stop offset=".86" stop-color="#daaa78"/><stop offset="1" stop-color="#af6537"/>
+    </linearGradient>
+    <filter id="wineLight" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+      <feColorMatrix type="matrix" values=".4 .66 .17 0 0
+                                         .50 .32 -.14 0 0
+                                         .24 .03 .26 0 0
+                                         0 0 0 1 0"/>
+    </filter>
+
+    <linearGradient id="goldFace" x1="0" x2=".17" y1="0" y2="1">
+      <stop stop-color="#f8e6c6"/><stop offset=".18" stop-color="#efd1a5"/>
+      <stop offset=".32" stop-color="#fff1d9"/><stop offset=".5" stop-color="#f7e3c9"/>
+      <stop offset=".73" stop-color="#eaceaa"/><stop offset=".94" stop-color="#fae2bf"/>
+      <stop offset="1" stop-color="#cea173"/>
+    </linearGradient>
+    <linearGradient id="goldSide" x1="0" y1="0" x2=".05" y2="1">
+      <stop stop-color="#bd915c"/><stop offset=".15" stop-color="#76512b"/>
+      <stop offset=".32" stop-color="#d09c61"/><stop offset=".385" stop-color="#fff5c9"/>
+      <stop offset=".44" stop-color="#c88a4e"/><stop offset=".56" stop-color="#36200c"/>
+      <stop offset=".87" stop-color="#805529"/><stop offset=".96" stop-color="#c2844a"/>
+      <stop offset="1" stop-color="#4f2c12"/>
+    </linearGradient>
+    <linearGradient id="goldBevel" x2=".25" y2="1">
+      <stop stop-color="#fff8da"/><stop offset=".28" stop-color="#f2bc7c"/>
+      <stop offset=".43" stop-color="#fffbe4"/><stop offset=".9" stop-color="#feebce"/>
+      <stop offset="1" stop-color="#9f632f"/>
+    </linearGradient>
+    <linearGradient id="pearlSky" x2="0" y2="1">
+      <stop stop-color="#624426"/><stop offset=".25" stop-color="#f6ca92"/>
+      <stop offset=".45" stop-color="#fffbe1"/><stop offset=".53" stop-color="#482912"/>
+      <stop offset=".6" stop-color="#6e4927"/><stop offset=".8" stop-color="#eac18a"/>
+      <stop offset="1" stop-color="#623a1e"/>
+    </linearGradient>
+    <radialGradient id="pearlRim" cx=".49" cy=".46" r=".55">
+      <stop stop-color="#772907" stop-opacity="0"/><stop offset=".53" stop-color="#6d3100" stop-opacity=".12"/>
+      <stop offset=".81" stop-color="#5a310c" stop-opacity=".85"/><stop offset=".94" stop-color="#e2b47c"/>
+      <stop offset="1" stop-color="#2b1408"/>
+    </radialGradient>
+    <radialGradient id="contact"><stop stop-color="#100901" stop-opacity=".9"/><stop offset="1" stop-color="#281e19" stop-opacity="0"/></radialGradient>
+    <linearGradient id="goldFloor" x2="0" y2="1"><stop stop-color="#b66d24" stop-opacity="0"/><stop offset="1" stop-color="#895026" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="lustre" gradientUnits="userSpaceOnUse" x1="-125" x2="125" y1="0" y2="80">
+      <stop stop-color="#fff4cc" stop-opacity="0"/><stop offset=".26" stop-color="#fff6c1" stop-opacity=".24"/>
+      <stop offset=".46" stop-color="#fffdef"/><stop offset=".58" stop-color="white"/>
+      <stop offset=".77" stop-color="#fff7d1" stop-opacity=".22"/><stop offset="1" stop-color="#ffefe0" stop-opacity="0"/>
+    </linearGradient>
+    {glyphs.map((_,i) => <linearGradient id={'light-'+i} href="#lustre"/>)}
+    {glyphs.map(({d},i) => d ? <g id={'gold-'+i} fill-rule="evenodd">
+      <path class="freestanding" d={d}/>
+      <path class="engraved" d={fine[i]}/>
+    </g> : <circle id={'gold-'+i} cx="19.5" cy="172.5" r="19.5"/>)}
+  </defs>
+  {glyphs.map(({d,x,w},i)=>{
+    const ref='#gold-'+i
+    return <g transform={'translate('+x+' 0)'}>
+      <g class:list={['bearing',!d&&'pearl']} style={'--space:'+((i-4)*29)+'px'}>
+        <g class="contact">
+          <ellipse cx={w/2} cy="192" rx={w*.77} ry="9" fill="url(#contact)"/>
+          <use href={ref} transform="translate(0 214) scale(1 -.112)" fill="url(#goldFloor)"/>
+        </g>
+        <g class="ingot" data-x={x} data-width={w}>
+          {d ? <>
+            <g class="thickness" fill="url(#goldSide)" stroke="url(#goldSide)" stroke-width="2.3" stroke-linejoin="round">
+              {[10,8,6,4,2].map(n=><use href={ref} x={n} y={-n*.13}/>)}
+            </g>
+            <use href={ref} class="facade" fill="url(#goldFace)" stroke="url(#goldBevel)" stroke-width="1.25" stroke-linejoin="round"/>
+          </> : <>
+            <use href={ref} fill="url(#pearlSky)"/>
+            <use href={ref} fill="url(#pearlRim)"/>
+            <ellipse cx="13" cy="162" rx="6" ry="3.7" fill="#ffffeb" transform="rotate(-29 13 162)"/>
+            <ellipse cx="29" cy="168" rx="3.5" ry="5.8" fill="#fff5dc"/>
+          </>}
+          <use class="polish" href={ref} fill={'url(#light-'+i+')'} opacity="0"/>
+        </g>
+      </g>
+    </g>
+  })}
+  <g class="spark" opacity="0">
+    <circle r="48" fill="url(#goldFlare)"/>
+    <path d="M-39 0Q-2 -2 0 -54Q2 -2 39 0Q2 2 0 54Q-2 2 -39 0" fill="#ffffec"/>
+  </g>
+</svg>

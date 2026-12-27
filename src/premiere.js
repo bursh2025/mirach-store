@@ -11,22 +11,23 @@ function startPremiere(root) {
   // The same photo under different lights. Only the background fades.
   const backdrop = part('.backdrop')
   const layers = looks.map((button,index)=>{
-    if(index===wine) return backdrop
-    const layer = backdrop.cloneNode()
+    if(index===wine) return backdrop.parentElement
+    const layer = backdrop.parentElement.cloneNode(true)
+    layer.classList.remove('wine')
     layer.classList.add(button.dataset.look)
     layer.style.opacity = 0
-    camera.insertBefore(layer,light)
+    light.before(layer)
     return layer
   })
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const seen = 'mirach:premiere:5'
+  const seen = 'mirach:premiere:6'
   const clamp = n => Math.max(0, Math.min(1, n))
   function ease(t, start=0, end=1) {
     const x = clamp((t-start)/(end-start))
     return x*x*(3-2*x)
   }
 
-  let look = wine, frame = 0, animation = null
+  let look = wine, frame = 0, animation = null, magnification = 1, markTime = 2.65
   function dress(index) {
     if (index === look) return
     look = index
@@ -35,7 +36,9 @@ function startPremiere(root) {
     stage.setAttribute('aria-label','Выбрать размер · '+looks[index].getAttribute('aria-label'))
     looks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
   }
-  function lens(zoom, dropTime=2.2) {
+  function lens(zoom, dropTime=2.65) {
+    magnification=zoom
+    markTime=clamp(dropTime/2.65)*2.65
     camera.style.transform = zoom===1?'':'scale('+zoom+')'
     letters.draw(dropTime)
   }
@@ -47,9 +50,9 @@ function startPremiere(root) {
       if(i!==wine) layer.style.opacity=i===to?mix:i===from?1-mix:0
     })
     const pulse=Math.abs(offset)<.7?Math.exp(-((offset/.205)**2)):0
-    light.style.opacity=.43+.42*pulse
-    glow.style.opacity=.5*pulse
-    if(pulse) glow.style.transform='translate3d('+(41*offset)+'%,0,0)'
+    light.style.opacity=.28+.56*pulse
+    glow.style.opacity=.87*pulse
+    if(pulse) glow.style.transform='translate3d('+(82*offset)+'%,0,0)'
   }
   function setBusy(busy) {
     root.toggleAttribute('data-busy',busy)
@@ -81,23 +84,27 @@ function startPremiere(root) {
   }
   function change(index) {
     if (reduced.matches || index===look) return finish(index)
-    const last = look
-    animate(.82,t=>{
-      const p=t/.82
+    // A swatch tap can interrupt the opening close-up. Ease out from the
+    // current framing without snapping to a different position or duplicate mark.
+    const last=look, startZoom=magnification, startMark=markTime
+    const duration=startMark<1.6 ? 1.48 : .82
+    animate(duration,t=>{
+      const p=t/duration
       transition(last,index,t-.41)
-      lens(1+.12*Math.sin(p*Math.PI))
+      const zoom=1+(startZoom-1)*(1-ease(t,0,.8))+.055*Math.sin(p*Math.PI)**2
+      lens(zoom,startMark+(2.65-startMark)*p)
     },()=>finish(index))
   }
 
   // One automatic change. The other swatches remain available by touch.
   function showFrame(t) {
-    const zoom=1+.78*(1-ease(t,.02,1.91))
-      +.515*(ease(t,2.4,4.18)-ease(t,4.18,5.95))
+    const zoom=1+.78*(1-ease(t,.02,2.14))
+      +.47*(ease(t,2.26,3.98)-ease(t,3.98,5.95))
     transition(wine,emerald,t-2.24)
-    lens(zoom,t-5.8)
+    lens(zoom,t-4.9)
   }
   function show() {
-    animate(7.6,showFrame,()=>finish(emerald))
+    animate(7.55,showFrame,()=>finish(emerald))
   }
 
   looks.forEach((button,index)=>button.addEventListener('click',()=>change(index)))
@@ -117,7 +124,7 @@ function startPremiere(root) {
     premiere &&= !sessionStorage.getItem(seen) || new URLSearchParams(location.search).has('show')
   } catch {}
   root.dataset.ready=''
-  if (!premiere) finish()
+  if (!premiere) finish(emerald)
   else {
     showFrame(0)
     const waiting = animation = {}
@@ -125,7 +132,7 @@ function startPremiere(root) {
     const figures = new Image()
     figures.src = 'premiere/stars.webp'
     const ready = [figures.decode(),backdrop.decode()]
-    const timeout=setTimeout(()=>{if(animation===waiting) finish()},2600)
+    const timeout=setTimeout(()=>{if(animation===waiting) finish()},5000)
     Promise.all(ready).then(()=>{
       if(animation!==waiting) return
       if (window.scrollY>80||document.hidden) return finish()

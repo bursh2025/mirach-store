@@ -1,6 +1,7 @@
 ---
 import {byId,palettes} from '../data/catalog'
 import Icon from './Icon.astro'
+import GoldMark from './GoldMark.astro'
 import sign from '../letters.js?raw'
 import show from '../premiere.js?raw'
 const looks = ['claret-vest','ivory-set','emerald-fringe'].map(byId)
@@ -9,24 +10,18 @@ const looks = ['claret-vest','ivory-set','emerald-fringe'].map(byId)
   <h1 class="srOnly">MI.RA.CH. Couture — женская одежда в Минске</h1>
   <div class="set" aria-hidden="true">
     <div class="camera">
-      <img class="backdrop" src="premiere/backdrop.webp" fetchpriority="high" alt="" width="1672" height="941"/>
-      <div class="limelight"></div>
-      <div class="runwayGlow"></div>
-      <!-- Векторный логотип MI.RA.CH. со страницы бутика в Galileo -->
-      <svg class="projection" viewBox="0 0 1430 224" fill-rule="evenodd" focusable="false">
-        <path d="M0 222V2h31l86 92 86-92h31v220h-46V77l-71 76-71-76v145Z"/>
-        <path d="M267 2h44v220h-44Z"/>
-        <circle cx="363" cy="199" r="23"/>
-        <path d="M412 2h74c55 0 83 26 83 68 0 34-18 55-48 65l64 87h-55l-60-81h-14v81h-44Zm44 41v58h31c23 0 37-11 37-29s-14-29-37-29Z"/>
-        <path d="M575 222 684 0h8l109 222h-49l-20-45h-88l-20 45Zm86-83h54l-27-61Z"/>
-        <circle cx="822" cy="199" r="23"/>
-        <path d="M1096 32l-29 34c-14-14-32-22-52-22-40 0-68 29-68 68s28 68 68 68c21 0 38-9 53-23l29 34c-23 23-51 33-84 33-66 0-113-47-113-112S947 0 1013 0c32 0 61 10 83 32Z"/>
-        <path d="M1139 2h45v89h95V2h45v220h-45v-89h-95v89h-45Z"/>
-        <circle cx="1390" cy="199" r="23"/>
-      </svg>
-      <div class="mannequin">
-        <div class="cast"></div>
-        <div class="figure"></div>
+      <div class="studio">
+        <picture class="scenery wine">
+          <source media="(min-aspect-ratio:6/5)" srcset="premiere/runway.webp"/>
+          <img class="backdrop" src="premiere/plinth.webp" fetchpriority="high" alt=""/>
+        </picture>
+        <div class="limelight"></div>
+        <div class="wordStage"><GoldMark/></div>
+        <div class="mannequin">
+          <div class="cast"></div>
+          <div class="figure"></div>
+        </div>
+        <div class="runwayGlow"></div>
       </div>
     </div>
     <div class="falloff"></div>
