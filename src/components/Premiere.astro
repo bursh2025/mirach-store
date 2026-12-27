@@ -1,32 +1,42 @@
 ---
-import {byId,palettes} from '../data/catalog'
+import {byId} from '../data/catalog'
 import Icon from './Icon.astro'
-import GoldMark from './GoldMark.astro'
-import sign from '../letters.js?raw'
 import show from '../premiere.js?raw'
-const looks = ['claret-vest','ivory-set','emerald-fringe'].map(byId)
+const look = byId('emerald-fringe')
 ---
-<section class="runway" aria-label="Показ коллекции" data-palette="wine">
+<section class="runway" aria-label="Показ коллекции" data-palette="petrol">
   <h1 class="srOnly">MI.RA.CH. Couture — женская одежда в Минске</h1>
   <div class="set" aria-hidden="true">
     <div class="camera">
       <div class="studio">
-        <picture class="scenery wine">
+        <picture class="scenery">
           <source media="(min-aspect-ratio:6/5)" srcset="premiere/runway.webp"/>
           <img class="backdrop" src="premiere/plinth.webp" fetchpriority="high" alt=""/>
         </picture>
         <div class="limelight"></div>
-        <div class="wordStage"><GoldMark/></div>
+        <div class="wordStage">
+          <!-- Фирменное начертание из показа бутика MI.RA.CH. в Galileo -->
+          <svg class="projection" viewBox="0 0 1430 224" preserveAspectRatio="none" fill-rule="evenodd" focusable="false">
+            <path style="--delay:0ms" d="M0 222V2h31l86 92 86-92h31v220h-46V77l-71 76-71-76v145Z"/>
+            <path style="--delay:65ms" d="M267 2h44v220h-44Z"/>
+            <circle style="--delay:130ms" cx="363" cy="199" r="23"/>
+            <path style="--delay:195ms" d="M412 2h74c55 0 83 26 83 68 0 34-18 55-48 65l64 87h-55l-60-81h-14v81h-44Zm44 41v58h31c23 0 37-11 37-29s-14-29-37-29Z"/>
+            <path style="--delay:260ms" d="M575 222 684 0h8l109 222h-49l-20-45h-88l-20 45Zm86-83h54l-27-61Z"/>
+            <circle style="--delay:325ms" cx="822" cy="199" r="23"/>
+            <path style="--delay:390ms" d="M1096 32l-29 34c-14-14-32-22-52-22-40 0-68 29-68 68s28 68 68 68c21 0 38-9 53-23l29 34c-23 23-51 33-84 33-66 0-113-47-113-112S947 0 1013 0c32 0 61 10 83 32Z"/>
+            <path style="--delay:455ms" d="M1139 2h45v89h95V2h45v220h-45v-89h-95v89h-45Z"/>
+            <circle style="--delay:520ms" cx="1390" cy="199" r="23"/>
+          </svg>
+        </div>
         <div class="mannequin">
           <div class="cast"></div>
           <div class="figure"></div>
         </div>
-        <div class="runwayGlow"></div>
       </div>
     </div>
     <div class="falloff"></div>
   </div>
-  <button type="button" class="stage" data-quick={looks[0].id} aria-label={'Выбрать размер · '+looks[0].name}></button>
+  <button type="button" class="stage" data-quick={look.id} aria-label={'Выбрать размер · '+look.name}></button>
   <button type="button" class="premiere-play" title="Повторить показ" aria-label="Повторить показ">
     <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
       <path class="again" d="M3.5 10a8.6 8.6 0 1 1 1.1 6.7M3.5 5.2v5h5"/>
@@ -35,13 +45,7 @@ const looks = ['claret-vest','ivory-set','emerald-fringe'].map(byId)
     </svg>
   </button>
   <div class="showbar">
-    <div class="looks" role="group" aria-label="Цвет дня на подиуме">
-      {looks.map((product,i)=><button type="button" data-look={palettes[i].id} data-product={product.id}
-        aria-label={product.name} title={product.name} aria-pressed={i===0?'true':'false'}>
-        <span style={'background-color:'+palettes[i].dot}></span>
-      </button>)}
-    </div>
     <a class="discover" href="#selection">Смотреть коллекцию <Icon name="up" size={18}/></a>
   </div>
 </section>
-<script is:inline set:html={'(()=>{\n'+sign+'\n'+show+'\n})()'}></script>
+<script is:inline set:html={'(()=>{\n'+show+'\n})()'}></script>
