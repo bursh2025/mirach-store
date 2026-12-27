@@ -8,12 +8,11 @@ import Shell from '../components/Shell.astro'
 import Icon from '../components/Icon.astro'
 import Premiere from '../components/Premiere.astro'
 import Collection from '../components/Collection.astro'
-import {products,byId,brand,frame} from '../data/catalog'
+import {products,brand} from '../data/catalog'
 import JournalStories from '../components/JournalStories.astro'
 import {journalBySlug} from '../data/journal'
 import journalCSS from '../journal.css?raw'
 import {questions} from '../data/discovery'
-const brandReels=['plum-fringe','ivory-shirt','lace-matinee'].map(byId)
 ---
 <Shell base="./" title="MI.RA.CH. Couture — женская одежда в Минске" summary="Лимитированные коллекции женской одежды MI.RA.CH. в Минске. Платья, костюмы и блузы в размерах 44, 46, 48. Примерка и подгонка в ТРЦ Galileo на 3-м этаже.">
  <style is:inline set:html={visitCSS}></style>
@@ -49,26 +48,8 @@ const brandReels=['plum-fringe','ivory-shirt','lace-matinee'].map(byId)
  </section>
  <Wardrobe/>
  <HomeFitting/>
- <section class="feature">
-   <a class="featureImage" href="catalog/ivory-shirt/"><img src={frame('./',byId('ivory-shirt').photo)} loading="lazy" alt="Белая рубашка с узором" width="960" height="1280"/></a>
-   <div class="featureCopy"><span class="eyebrow">Одна рубашка</span><h2>Три <i>образа</i></h2>
-   <p>С джинсами на прогулку, с брюками в офис, с атласной юбкой на вечер.</p>
-   <a class="line" href="catalog/ivory-shirt/#style">Как носить <Icon name="ne" size={17}/></a></div>
- </section>
- <section class="wrap block reels">
-   <div class="heading"><h2>В <i>движении</i></h2>{import.meta.env.PUBLIC_DEMO!=='1'&&<a href={brand.profile} rel="noreferrer" target="_blank">Instagram <Icon name="ne" size={16}/></a>}</div>
-   <div class="clips">
-    {brandReels.map(p=><article>
-      <a class="motionFrame" data-clip={p.clip?'./'+p.clip:undefined} style={'--framing:'+p.alignment+'%'} href={'./'+p.url} aria-label={p.name}>
-        <img src={frame('./',p.photo)} alt={p.photos[0].alt} width="480" height="640" draggable="false" loading="lazy"/>
-      </a>
-      {p.clip&&<button class="detailPlay" type="button" aria-label={'Видео · '+p.name} aria-pressed="false" title="Посмотреть в движении"><Icon name="play" size={16}/></button>}
-      <button class="filmLink" data-cinema={p.id}>{p.name} <Icon name="play" size={13}/></button>
-    </article>)}
-   </div>
- </section>
  <Boutique/>
- <section class="wrap block journalTeaser" aria-label="Из журнала">
+ <section id="journal" class="wrap block journalTeaser" aria-label="Из журнала">
   <style is:inline set:html={journalCSS}></style>
   <div class="heading"><h2>Журнал <i>о стиле</i></h2><a href="journal/">Все статьи <Icon name="next" size={16}/></a></div>
   <JournalStories base="./" items={['vinnyy-tsvet','ofisnaya-kapsula','chto-nadet-na-svadbu'].map(journalBySlug)}/>

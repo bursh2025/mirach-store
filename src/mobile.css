@@ -104,7 +104,7 @@
 .shareLinks>*{font-size:12px}
 .motionFrame{position:relative;overflow:hidden}
 .pic,.motionFrame,.detailPlay{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.pic>img,.clips .motionFrame>img{pointer-events:none}
+.pic>img{pointer-events:none}
 .clipHint{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:clamp(11px,3vw,13px);line-height:1.35;margin:-9px 0 15px}
 .clipHint svg{fill:currentColor}
 .detailPlay{position:absolute;top:4px;left:3px;width:40px;height:40px;color:#fff;isolation:isolate;border-radius:50%}

@@ -128,9 +128,8 @@
 
 .motionGuide{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-12px 0 10px}
 .motionGuide .clipHint{margin:0}
-.motionGuide .filmLink,.clips .filmLink{min-height:41px;font-weight:650;gap:5px;font-size:13px}
+.motionGuide .filmLink{min-height:41px;font-weight:650;gap:5px;font-size:13px}
 .motionGuide .filmLink{white-space:nowrap}
-.clips .filmLink{text-align:left;justify-content:start}
 .viewInMotion{margin-top:20px;display:flex;isolation:isolate;position:relative;width:100%;border-radius:10px;overflow:hidden;min-height:64px;background:#20191e}
 .viewInMotion img{aspect-ratio:5.2;object-fit:cover;opacity:.7}
 .viewInMotion span{position:absolute;display:flex;align-items:center;gap:8px;background:#231322b8;color:white;border:1px solid #ffffff83;padding:9px 18px;border-radius:24px;font-weight:600;font-size:14px}

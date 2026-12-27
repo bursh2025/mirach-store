@@ -46,6 +46,8 @@ export const journalBySlug = (slug: string) => entries.get(slug)!
 
 const covers: Record<string, [string,string]> = {
   'vinnyy-tsvet': ['cover-wine','Винный брючный костюм MI.RA.CH. на фоне спелой вишни'],
+  'ofisnaya-kapsula': ['cover-pear','Модель в белой рубашке и графитовых брюках опирается на большую зелёную грушу'],
+  'chto-nadet-na-svadbu': ['cover-peach','Модель в платье цвета петроль с развевающимся шарфом рядом с половинкой персика'],
   'razmer-44-48': ['boutique-tailoring','Подгонка длины брюк на примерке в бутике MI.RA.CH.'],
   'plate-na-vypusknoy': ['cover-petrol','Платье с длинным шарфом цвета петроль в коллекции MI.RA.CH.'],
   'gde-kupit-v-minske': ['boutique-03','Белый цветок в зале бутика MI.RA.CH. в минском ТРЦ Galileo'],
