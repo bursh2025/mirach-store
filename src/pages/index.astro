@@ -1,4 +1,6 @@
 ---
+import {fabrics} from '../data/atelier'
+import Wardrobe from '../components/Wardrobe.astro'
 import HomeFitting from "../components/HomeFitting.astro"
 import Boutique from "../components/Boutique.astro"
 import visitCSS from "../visits.css?raw"
@@ -6,7 +8,7 @@ import Shell from '../components/Shell.astro'
 import Icon from '../components/Icon.astro'
 import Premiere from '../components/Premiere.astro'
 import Collection from '../components/Collection.astro'
-import {products,palettes,byId,brand,frame} from '../data/catalog'
+import {products,byId,brand,frame} from '../data/catalog'
 import JournalStories from '../components/JournalStories.astro'
 import {journalBySlug} from '../data/journal'
 import journalCSS from '../journal.css?raw'
@@ -30,23 +32,23 @@ const brandReels=['plum-fringe','ivory-shirt','lace-matinee'].map(byId)
      </button>
    </div>
    <div id="hero">
-     <h2 aria-live="polite">Коллекция<sup data-total>{products.length}</sup></h2>
+     <h2 aria-live="polite"><span data-heading>Коллекция</span><sup data-total>{products.length}</sup></h2>
+     <a class="closetLink" href="#wardrobe">В примерочную <Icon name="bag" size={16}/></a>
      <div class="colors">
        <p class="eyebrow" data-title aria-live="polite">Цвет дня</p>
        <div class="swatches" role="group" aria-label="Выберите палитру">
-         {palettes.map((t,i)=><button data-tone={i} aria-label={t.name} title={t.name} aria-pressed="false"><span style={'background:'+t.dot}></span></button>)}
+         {fabrics.map((t,i)=><button data-tone={i} aria-label={t.name} title={t.name} aria-pressed="false"><span style={'background-color:'+t.ink}></span></button>)}
        </div>
      </div>
    </div>
+   <div class="capsuleBand" hidden>
+    <a href="#colours"><span data-capsule-name></span><Icon name="up" size={15}/></a>
+    <button data-reset-capsule>Все модели <Icon name="x" size={14}/></button>
+   </div>
    <Collection base="./"/>
  </section>
+ <Wardrobe/>
  <HomeFitting/>
- <section class="wrap block">
-   <div class="heading"><h2>Цвет <i>дня</i></h2></div>
-   <div class="grid altgrid">
-    {palettes.map((tone,i)=><button class="alt" data-tone={i} aria-pressed="false"><img width="1122" height="1402" loading="lazy" src={frame('./','cover-'+tone.id)} alt=""/><span>{tone.name}<Icon name="ne" size={17}/></span></button>)}
-   </div>
- </section>
  <section class="feature">
    <a class="featureImage" href="catalog/ivory-shirt/"><img src={frame('./',byId('ivory-shirt').photo)} loading="lazy" alt="Белая рубашка с узором" width="960" height="1280"/></a>
    <div class="featureCopy"><span class="eyebrow">Одна рубашка</span><h2>Три <i>образа</i></h2>
@@ -61,7 +63,7 @@ const brandReels=['plum-fringe','ivory-shirt','lace-matinee'].map(byId)
         <img src={frame('./',p.photo)} alt={p.photos[0].alt} width="480" height="640" draggable="false" loading="lazy"/>
       </a>
       {p.clip&&<button class="detailPlay" type="button" aria-label={'Видео · '+p.name} aria-pressed="false" title="Посмотреть в движении"><Icon name="play" size={16}/></button>}
-      <a href={'./'+p.url}>{p.name}</a>
+      <button class="filmLink" data-cinema={p.id}>{p.name} <Icon name="play" size={13}/></button>
     </article>)}
    </div>
  </section>

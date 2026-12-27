@@ -10,6 +10,7 @@ function makeLocal(){
 makeLocal()
 const entry=p=>base+p.url+(file?'index.html':'')
 const sheet=$('#drawer'), hero=$('#hero'), toast=$('#toast')
+const colourGroups=hero?JSON.parse($('#fabrics').textContent):palettes
 const icon=(name,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>'
 const cash=n=>n.toLocaleString('ru-BY',{maximumFractionDigits:2})+' '+currency
 const button=(act,body,cls='',lbl='')=>'<button data-go="'+esc(act)+'" class="'+cls+'"'+(lbl?' aria-label="'+esc(lbl)+'"':'')+'>'+body+'</button>'
@@ -29,6 +30,7 @@ function refresh(){
   label.textContent=cart.length?(isDemo?'Открыть примерочную':'Оформить примерку дома'):'Выбрать вещи для примерки'
  })
  $$('[data-fav]').forEach(btn=>{const on=saved.has(btn.dataset.fav);btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',(on?'Убрать из избранного · ':'Сохранить · ')+find(btn.dataset.fav).name)})
+ document.dispatchEvent(new Event('mirach:cart'))
  $$('[data-count]').forEach(v=>v.textContent=(v.dataset.count==='bag'?cart.reduce((n,r)=>n+r.qty,0):saved.size)||'')
 }
 restore()
@@ -39,7 +41,11 @@ function feedback(text){
  notice=setTimeout(()=>{t.classList.remove('visible');t.textContent=''},1950)
 }
 function filterCollection(category='Все',i=-1,selection=null){
- const palette=palettes[i]
+ if(hero?.classList.contains('inCapsule')){
+  const grid=$('[data-collection]')
+  for(const p of products)grid.append($('[data-id="'+p.id+'"]',grid))
+ }
+ const palette=colourGroups[i]
  tone=i
  const ids=palette?.items||selection
  const cards=$$('[data-collection] .card')
@@ -50,8 +56,15 @@ function filterCollection(category='Все',i=-1,selection=null){
  }
  $$('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',String(!palette&&b.dataset.cat===category)))
  if(!hero)return
+ const firstVideo=$('[data-collection] .card:not([hidden]) [data-clip]')
+ const strip=$('.motionGuide [data-cinema]')
+ strip.hidden=!firstVideo
+ if(firstVideo)strip.dataset.cinema=firstVideo.closest('.card').dataset.id
+ $('[data-heading]',hero).textContent='Коллекция'
+ $('.capsuleBand').hidden=true
+ hero.classList.remove('inCapsule')
  document.body.style.setProperty('--ink',palette?.ink||'')
- document.body.style.setProperty('--bloom',palette?.bg||'')
+ document.body.style.setProperty('--bloom',palette?.bloom||'')
  $('[data-title]',hero).textContent=palette?.name||'Цвет дня'
  $('[data-total]',hero).textContent=count
  $$('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tone===tone)))
@@ -60,16 +73,16 @@ function filterCollection(category='Все',i=-1,selection=null){
 if(hero){
  const runway=$('.runway')
  const updateDock=()=>{
-  const onStage=runway.getBoundingClientRect().bottom>=innerHeight-65
+  const onStage=runway.getBoundingClientRect().bottom>=innerHeight-105
   if(onStage===document.body.classList.contains('onStage'))return
   document.body.classList.toggle('onStage',onStage)
-  $('meta[name="theme-color"]').content=onStage?'#200306':'#fffaf4'
+  $('meta[name="theme-color"]').content=onStage?document.body.style.getPropertyValue('--show-colour')||'#001c18':'#fffaf4'
  }
  updateDock()
  addEventListener('scroll',updateDock,{passive:true})
  addEventListener('resize',updateDock)
  hero.addEventListener('touchstart',e=>{slideX=e.touches[0].clientX;slideY=e.touches[0].clientY},{passive:true})
- hero.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-slideX,y=e.changedTouches[0].clientY-slideY;if(Math.abs(x)>46&&Math.abs(x)>Math.abs(y)*1.6)filterCollection('Все',(tone+1+(x<0?1:-1)+palettes.length+1)%(palettes.length+1)-1)},{passive:true})
+ hero.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-slideX,y=e.changedTouches[0].clientY-slideY;if(Math.abs(x)>46&&Math.abs(x)>Math.abs(y)*1.6)filterCollection('Все',(tone+1+(x<0?1:-1)+colourGroups.length+1)%(colourGroups.length+1)-1)},{passive:true})
 }
 if($('.track')){
  const track=$('.track')
@@ -122,6 +135,7 @@ function catalogMenu(){
   button('bag','Моя примерочная '+icon('bag'),'menuRow')+
   (document.body.classList.contains('productPage')?button('saved','Избранное '+icon('fav'),'menuRow'):'')+
   '<a class="menuRow" data-visit href="'+collection+'">Все модели '+icon('ne')+'</a>'+
+  section('wardrobe','Бутик у вас дома','next')+
   section('delivery','Доставка с примеркой','next')+
   section('boutique','Карта бутика','location')+
   categories.map(c=>button('group:'+c,c+icon('next'),'menuRow')).join('')+
@@ -198,11 +212,7 @@ document.addEventListener('click',e=>{
   if(sheet.open)sheet.close()
  }
  if('top' in d){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}
- if('tone' in d){
-  const fromTile=b.classList.contains('alt')
-  filterCollection('Все',!fromTile&&tone===+d.tone?-1:+d.tone)
-  if(fromTile)$('#selection').scrollIntoView()
- }
+ if('tone' in d)filterCollection('Все',tone===+d.tone?-1:+d.tone)
  if(hero&&b.matches('a[href="#selection"]'))filterCollection()
  if('frame' in d){const g=$('.track');g.scrollTo({left:g.clientWidth*Number(d.frame),behavior:'smooth'})}
  if(d.cat)filterCollection(d.cat,-1,d.items?.split(' '))
@@ -215,7 +225,12 @@ document.addEventListener('click',e=>{
  const id=d.add,size=Number(pick.dataset.size)
  const row=cart.find(r=>r.id===id&&r.size===size)
  if(row)row.qty=Math.min(25,row.qty+1);else cart.push({id,size,qty:1})
- write('cart',cart);refresh();basket()
+ write('cart',cart);refresh()
+ if('railAdd' in d){
+  draft.type='home'
+  sheet.close()
+  document.dispatchEvent(new CustomEvent('mirach:fitted',{detail:{id,size}}))
+ }else basket()
  }
  if(d.go)go(d.go)
 })

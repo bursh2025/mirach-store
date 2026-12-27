@@ -12,6 +12,10 @@ import order from '../order.js?raw'
 import demo from '../demo.js?raw'
 import demoCSS from '../demo.css?raw'
 import purchase from '../purchase.js?raw'
+import cinema from '../cinema.js?raw'
+import cinemaCSS from '../cinema.css?raw'
+import atelier from '../atelier.js?raw'
+import atelierCSS from '../atelier.css?raw'
 import showcase from '../showcase.js?raw'
 import deliveryCSS from '../delivery-form.css?raw'
 import mobileCSS from '../mobile.css?raw'
@@ -20,7 +24,7 @@ import {articles,journalCover,journalAlt,type Article} from '../data/journal'
 import {categories, questions, type Category} from '../data/discovery'
 import Install from './Install.astro'
 const isDemo = import.meta.env.PUBLIC_DEMO === '1'
-const script = logic.replace('/*EXTENSIONS*/',()=>[purchase,isDemo?demo:order,showcase,styleTools,fittingTools].join('\n;\n'))
+const script = logic.replace('/*EXTENSIONS*/',()=>[purchase,isDemo?demo:order,showcase,cinema,styleTools,fittingTools,Astro.props.base==='./'?atelier:''].join('\n;\n'))
 interface Props {base:string; title:string; summary:string; product?:Product; group?:Category;article?:Article;journal?:boolean}
 const {base,title:pageTitle,summary,product:p,group,article,journal}=Astro.props
 const title=article&&!pageTitle.includes('MI.RA.CH.')?pageTitle+' · MI.RA.CH.':pageTitle
@@ -85,7 +89,7 @@ const json=(data:unknown)=>JSON.stringify(data).replaceAll('<','\\u003c')
 {home&&<link rel="preload" as="image" href="premiere/stars.webp" fetchpriority="high"/>}
 <title>{title}</title>
 <meta name="description" content={summary}/>
-<meta name="theme-color" content={home?'#200306':'#fffaf5'}/>
+<meta name="theme-color" content={home?'#001c18':'#fffaf5'}/>
 {(isDemo||provisional||!site)&&<meta name="robots" content="noindex,follow"/>}
 {current&&<link rel="canonical" href={current}/>}
 <meta property="og:type" content={article?"article":"website"}/>
@@ -100,7 +104,7 @@ const json=(data:unknown)=>JSON.stringify(data).replaceAll('<','\\u003c')
 <link rel="apple-touch-icon" sizes="180x180" href={base+'icons/apple-touch-icon.png'}/>
 <meta name="apple-mobile-web-app-title" content="MI.RA.CH."/>
 <meta name="mobile-web-app-capable" content="yes"/>
-<style is:inline set:html={fontCSS(base)+css+mobileCSS+deliveryCSS+styleCSS+fittingCSS+(home?premiereCSS:"")+(isDemo?demoCSS:"")}></style>
+<style is:inline set:html={fontCSS(base)+css+mobileCSS+deliveryCSS+styleCSS+fittingCSS+cinemaCSS+(home?premiereCSS+atelierCSS:"")+(isDemo?demoCSS:"")}></style>
 <script type="application/ld+json" is:inline set:html={json({'@context':'https://schema.org',...schema})}></script>
 <script type="application/ld+json" is:inline set:html={json({'@context':'https://schema.org',...extraSchema})}></script>
 {articleAnswers&&<script type="application/ld+json" is:inline set:html={json({'@context':'https://schema.org',...articleAnswers})}></script>}
@@ -142,6 +146,6 @@ const json=(data:unknown)=>JSON.stringify(data).replaceAll('<','\\u003c')
 </nav>
 <dialog id="drawer" aria-labelledby="sheetTitle"></dialog>
 <div id="toast" role="status"></div>
-<script id="data" is:inline type="application/json" set:html={json({isDemo,sizeGuide,products:products.map(({id,name,color,category,photo,url,price,description,fit})=>({id,name,color,category,photo,url,price,description,fit})),sizes,currency,provisional,base,icons,brand,palettes})}></script>
+<script id="data" is:inline type="application/json" set:html={json({isDemo,sizeGuide,products:products.map(({id,name,color,category,photo,url,price,description,fit,clip})=>({id,name,color,category,photo,url,price,description,fit,clip})),sizes,currency,provisional,base,icons,brand,palettes})}></script>
 <script is:inline set:html={script}></script>
 </body></html>

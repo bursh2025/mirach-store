@@ -4,7 +4,7 @@ function startPremiere(root) {
   const replay=root.querySelector('.premiere-play')
   const last=root.querySelector('.projection').lastElementChild
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  const key='mirach:premiere:7'
+  const key='mirach:premiere:8'
   let timer
   function state(busy){
     root.toggleAttribute('data-busy',busy)

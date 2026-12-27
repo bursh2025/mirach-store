@@ -1,0 +1,43 @@
+---
+import {onRail} from '../data/atelier'
+import {currency} from '../data/catalog'
+import Icon from './Icon.astro'
+---
+<section id="wardrobe" class="wardrobe" aria-labelledby="wardrobeTitle">
+ <div class="closet">
+   <h2 id="wardrobeTitle">Бутик у вас <i>дома</i></h2>
+   <div class="rail" role="group" aria-label="Листайте вещи на вешалках">
+    {onRail.map((p,i)=>
+      <button class="hanger" type="button" data-hanger={p.id} data-slot={i===onRail.length-1?-1:i}
+       aria-label={p.name+' · выбрать размер'} tabindex={i===0?0:-1} aria-hidden={i!==0}>
+       <img loading="lazy" decoding="async" alt="" draggable="false" src={'./studio/'+p.id+'.webp'}/>
+       <span><Icon name="more" size={23}/></span>
+      </button>)}
+   </div>
+   <button class="railArrow prevItem" type="button" aria-label="Предыдущая вещь"><Icon name="down" size={24}/></button>
+   <button class="railArrow nextItem" type="button" aria-label="Следующая вещь"><Icon name="down" size={24}/></button>
+   <div class="railCaption">
+     <div aria-live="polite">
+       <a href={'./'+onRail[0].url} data-current-item>{onRail[0].name} <Icon name="ne" size={15}/></a>
+       <span data-rail-price>{onRail[0].price} {currency}</span>
+     </div>
+     <button data-rail-watch type="button" data-cinema={onRail[0].id}><Icon name="play" size={13}/>В движении</button>
+   </div>
+ </div>
+ <div class="tray">
+   <div class="trayHeading">
+    <h3>Моя примерка</h3>
+    <button data-go="bag" aria-label="Открыть примерочную"><span data-tray-total>0 вещей</span><Icon name="bag" size={19}/></button>
+   </div>
+   <p class="railHint" role="status">Перетащите вещь сюда или нажмите «+» на вешалке.</p>
+   <div class="railChoices" role="group" aria-label="Вещи на примерку">
+    <div data-rail-items></div>
+    <button type="button" data-rail-pick aria-label="Добавить вещь с вешалки"><Icon name="more" size={26}/></button>
+   </div>
+   <button class="cta" type="button" data-rail-order><span>Доставка с примеркой</span><Icon name="next" size={22}/></button>
+   <div class="trayLinks">
+    <a href="#selection">Вся коллекция</a>
+    <button data-go="deliveryInfo">Условия доставки</button>
+   </div>
+ </div>
+</section>

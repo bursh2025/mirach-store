@@ -32,6 +32,10 @@ const related=products.filter(q=>q.id!==p.id).sort((a,b)=>Number(b.category===p.
     <div class="sizes" role="group" aria-label="Размер">{sizes.map(n=><button data-size={n} aria-pressed="false">{n}</button>)}</div>
     <button data-add={p.id} class="cta">В корзину <Icon name="bag" size={18}/></button>
     </div>
+    {p.clip&&<button type="button" class="viewInMotion" data-cinema={p.id}>
+      <img src={base+'film/'+p.id+'.webp'} loading="lazy" decoding="async" width="756" height="192" alt=""/>
+      <span><Icon name="play" size={16}/>В движении</span>
+    </button>}
     <p style="margin-top:20px">{p.description}</p>
     {p.fit.includes&&<p>В комплекте {p.fit.includes}</p>}
     {p.fit.composition&&<p>Состав ткани — {p.fit.composition}</p>}
