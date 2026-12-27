@@ -146,3 +146,17 @@
 .reelFrame canvas{filter:blur(28px) brightness(.46) saturate(.8);transform:scale(1.35);object-fit:cover}
 .reelFrame video{opacity:0}
 .reelFrame video.reveal{opacity:1}
+
+.reelStatus:not(:empty){
+ position:absolute;bottom:calc(30px + var(--safe));left:50%;transform:translateX(-50%);
+ width:max-content;max-width:90%;padding:10px 18px;border-radius:22px;
+ color:#fffaf4;background:#211313d9;text-align:center;font-size:14px;line-height:1.4
+}
+.detailPlay[aria-busy=true]::after{
+ width:15px;height:15px;border:2px solid #fff7;border-top-color:white;
+ border-radius:50%;animation:waitingClip .9s linear infinite
+}
+@keyframes waitingClip{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.detailPlay[aria-busy=true]::after{animation:none}}
+.pic[data-clip],.detailPlay,.motionFrame[data-clip]{touch-action:manipulation}
+.motionFrame[data-clip] img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
