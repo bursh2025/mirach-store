@@ -452,41 +452,51 @@ textarea{margin-top:14px;font-size:14px;resize:vertical}
 }
 @property --ambient{syntax:"<color>";inherits:true;initial-value:#200307}
 .runway{
-  --axis:50%; --feet:82.6%; --size:57.5%; --ambient:#200307;
-  --floor:calc(83px + var(--safe)); --edge:max(4.5vw,16px);
+  --axis:50%;--feet:74.15%;--size:51.6%;--ambient:#200307;
+  --floor:calc(83px + var(--safe));--edge:max(4.5vw,16px);
   height:100svh;position:relative;overflow:hidden;isolation:isolate;
   background:var(--ambient);color:#fff4e5;user-select:none;-webkit-user-select:none
 }
-.runway[data-palette=cream]{--ambient:#301912}
-.runway[data-palette=petrol]{--ambient:#021b20}
-.runway[data-busy]{transition:--ambient .35s ease-out}
-.set,.camera,.falloff,.limelight,.stage{position:absolute;inset:0;pointer-events:none}
+.runway[data-palette=cream]{--ambient:#211714}
+.runway[data-palette=petrol]{--ambient:#00171a}
+.runway[data-busy]{transition:--ambient .4s ease-out}
+.set,.camera,.studio,.scenery,.falloff,.limelight,.stage{position:absolute;inset:0;pointer-events:none}
 .set{bottom:var(--floor);container-type:size;overflow:hidden}
 .camera{transform-origin:var(--axis) 35%}
-.backdrop{
-  position:absolute;left:var(--axis);top:0;translate:-50% 0;height:100%;width:clamp(125%,195cqh,188%);
-  object-fit:fill;mask-image:linear-gradient(black 92%,transparent);pointer-events:none
-}
-.backdrop.cream{filter:grayscale(.79) sepia(.78) brightness(1.55)}
-.backdrop.petrol{filter:hue-rotate(174deg) saturate(.72) brightness(1.28)}
+/* The plinth and the runway have different vanishing points. Geometry inside
+   each studio is registered to its photograph, independent of browser chrome. */
+.studio{bottom:auto;height:110.6%}
+.backdrop{display:block;width:100%;height:100%;object-fit:fill}
+.scenery.wine{filter:hue-rotate(174deg) saturate(1.65) brightness(.77)}
+.scenery.cream{filter:grayscale(.85) sepia(.7) saturate(1.28) brightness(1.26)}
 .runwayGlow{
-  position:absolute;inset:-10% -30%;mix-blend-mode:screen;opacity:0;
-  background:linear-gradient(123deg,transparent 31%,#ffd1a03a 43%,#ffd5adac 50%,#ffd6a934 57%,transparent 72%);
-  mask-image:linear-gradient(to right,transparent,black 16%,black 84%,transparent)
+  position:absolute;inset:0 auto 0 var(--axis);translate:-50% 0;width:180%;opacity:0;
+  background:linear-gradient(116deg,transparent 37%,#ffe8bb47 46%,#ffedcbab 50%,#ffefcc45 54%,transparent 63%);
+  mix-blend-mode:screen
 }
 .limelight{
-  background:radial-gradient(ellipse 32% 56% at var(--axis) 39%,#ffb16b52,transparent),
-    linear-gradient(145deg,transparent 34%,#ffbd8661 49%,transparent 62%);
-  mix-blend-mode:screen;opacity:.46
+  background:radial-gradient(ellipse 32% 42% at var(--axis) 42%,#ffd1a445,transparent),
+    linear-gradient(145deg,transparent 38%,#ffcd9826 49%,transparent 64%);
+  mix-blend-mode:screen;opacity:.28
 }
-.projection{
-  position:absolute;left:var(--axis);bottom:21.3%;translate:-50% 0;
-  width:min(91%,93cqh);height:auto;overflow:visible;
-  transform-origin:50% 100%;transform:rotate(-1.65deg) skewX(-5deg) scaleY(1.09);
-  fill:#ffce9d;opacity:.9;mix-blend-mode:screen;filter:blur(.5px) drop-shadow(0 0 4px #fca8694d)
+.wordStage{position:absolute;inset:0}
+.engraved{display:none}
+.goldMark{position:absolute;overflow:visible;pointer-events:none}
+@media(aspect-ratio < 6/5){
+ .scenery.wine{filter:url(#wineLight)}
+ .engraved{display:inline}
+ .freestanding{display:none}
+ .goldMark{
+   left:50%;top:78.1%;translate:-50% -50%;width:min(43.6%,24cqh);height:min(2.94%,6.55cqw);
+   filter:drop-shadow(0 1px 1.5px #000d)
+ }
+ .bearing{transform:translateX(var(--space))}
+ .pearl .ingot{transform-box:fill-box;transform-origin:center;scale:.81 1.16}
+ .goldMark .contact{display:none}
+ .goldMark .thickness{transform:translate(-1px 5px)}
+ .goldMark .thickness use:nth-child(-n+3){display:none}
+ .goldMark .facade{stroke-width:1.75px;fill:url(#fineFace)}
 }
-[data-palette=cream] .projection{bottom:23.7%}
-[data-palette=petrol] .projection{bottom:22.6%}
 .mannequin{
   --offset:0% 50%;
   position:absolute;top:var(--feet);left:var(--axis);translate:-50% -100%;
@@ -497,11 +507,11 @@ textarea{margin-top:14px;font-size:14px;resize:vertical}
 .figure,.cast{position:absolute;inset:0;background:url("./premiere/stars.webp") var(--offset) / 300% 100% no-repeat}
 .figure{filter:drop-shadow(0 1px 1px #2c0f0b52)}
 .cast{
-  transform-origin:50% 99.3%;transform:matrix(1,0,.55,.105,0,0);
-  filter:brightness(.2) blur(1.3px);opacity:.74;mask-image:linear-gradient(transparent 35%,#000b 65%,black 98%)
+  transform-origin:50% 99.3%;transform:matrix(1,0,.54,.093,0,0);
+  filter:brightness(.21) blur(1.5px);opacity:.71;mask-image:linear-gradient(transparent 35%,#000b 65%,black 98%)
 }
-.mannequin:before{content:'';position:absolute;inset:97% 4% -1.6%;background:radial-gradient(ellipse,#43180469,transparent 69%)}
-.falloff{background:linear-gradient(#0e010431,transparent 20%,transparent 87%,var(--ambient)),radial-gradient(ellipse at 50% 56%,transparent 50%,#10000357)}
+.mannequin:before{content:'';position:absolute;inset:97% 4% -1.6%;background:radial-gradient(ellipse,#271b1670,transparent 69%)}
+.falloff{background:linear-gradient(#0e010431,transparent 20%,transparent 90%,var(--ambient)),radial-gradient(ellipse at 50% 56%,transparent 55%,#0503033d)}
 .stage{display:block;width:100%;height:100%;touch-action:manipulation;pointer-events:auto;cursor:pointer}
 .stage:active{scale:1}
 .stage:focus-visible{outline-offset:-5px}
@@ -532,31 +542,50 @@ textarea{margin-top:14px;font-size:14px;resize:vertical}
  .discover{gap:4px;font-size:12px}
  .looks span{width:18px;height:18px}
 }
+@media(max-height:700px) and (aspect-ratio < 6/5){
+ .studio{height:107%}
+ .runway{--size:55%}
+}
+@media(min-height:910px) and (aspect-ratio < 6/5){
+ .studio{height:112%}
+}
 @media(min-aspect-ratio:6/5){
- .runway{--axis:63%;--size:68%;--edge:5vw}
- .camera{transform-origin:var(--axis) 15%}
- .backdrop{width:128%;mask-image:linear-gradient(90deg,transparent 1%,black 8%,black 96%,transparent)}
- .projection{width:min(61%,116cqh)}
- .falloff{background:linear-gradient(90deg,var(--ambient),transparent 16%),linear-gradient(#1301016b,transparent 20%,transparent 94%,var(--ambient))}
- .showbar{bottom:calc(var(--floor) + 6svh);left:var(--edge);width:auto;translate:none;align-items:flex-start;flex-direction:column;gap:10px}
- .looks button{width:41px}
- .discover{font-size:16px}
+ .runway{--axis:71.4%;--feet:81.9%;--size:67.4%;--edge:5vw;--floor:0px}
+ .set{bottom:max(0px,calc(92px - 11svh))}
+ .studio{height:100%}
+ .camera{transform-origin:94% 15%}
+ .wordStage{mask-image:linear-gradient(transparent 12%,black 28%)}
+ .goldMark{left:36.95%;top:78%;translate:-50% -100%;width:min(51.2%,121cqh);height:min(10.24cqw,24.2cqh)}
+ .falloff{background:linear-gradient(#13010142,transparent 20%,transparent 92%,var(--ambient))}
+ .showbar{bottom:1.55svh;left:var(--edge);width:auto;translate:none;align-items:flex-start;flex-direction:column;gap:0}
+ .looks button{width:41px;height:38px}
+ .discover{min-height:38px;font-size:16px}
+}
+@media(min-aspect-ratio:6/5) and (max-aspect-ratio:3/2){
+ .goldMark{left:35.3%;width:48%;height:10cqw}
 }
 @media(min-width:950px){
  .runway{--floor:0px}
- .premiere-play{top:auto;bottom:6svh;right:5vw}
+ .premiere-play{top:auto;bottom:1.55svh;right:5vw}
  .onStage .deskLinks{filter:drop-shadow(0 1px 3px #15030988)}
 }
 @media(min-width:950px) and (aspect-ratio < 6/5){
- .showbar{bottom:6svh}
-
+ .showbar{bottom:3.5svh}
+ .studio{height:109%}
+ .runway{--size:56%}
 }
 @media(min-aspect-ratio:6/5) and (max-width:949px){
- .runway{--floor:calc(81px + var(--safe));--size:66%}
- .set{mask-image:linear-gradient(black 89%,transparent)}
- .showbar{bottom:var(--floor);gap:0}
+ .runway{--floor:calc(79px + var(--safe));--size:68%}
+ .set{bottom:calc(var(--floor) + 32px)}
+ .showbar{bottom:var(--floor);left:50%;translate:-50% 0;width:min(92%,460px);align-items:center;flex-direction:row}
  .discover{font-size:13px}
  .premiere-play{top:12px}
+}
+@media(min-aspect-ratio:6/5) and (max-height:490px) and (max-width:949px){
+ .runway{--size:71%;--axis:69%}
+ .camera{transform-origin:94% 10%}
+ .goldMark{left:37%}
+ .premiere-play{top:6px;bottom:auto}
 }
 .demo .demoNotice {
   display:flex;
@@ -723,62 +752,73 @@ dialog[data-panel=boutiqueInfo]{background:#f3e7dc;color:#590e24;--ink:#590e24}
  .deliveryConditions .deliveryVisual{display:none}
  .panelBody .deliveryAction .cta,.panelBody .floorLinks .cta{min-height:44px}
 }
-</style><section class="runway" aria-label="Показ коллекции" data-palette="wine"><h1 class="srOnly">MI.RA.CH. Couture — женская одежда в Минске</h1><div class="set" aria-hidden="true"><div class="camera"><img class="backdrop" src="premiere/backdrop.webp" fetchpriority="high" alt="" width="1672" height="941"><div class="limelight"></div><div class="runwayGlow"></div><!-- Векторный логотип MI.RA.CH. со страницы бутика в Galileo --><svg class="projection" viewBox="0 0 1430 224" fill-rule="evenodd" focusable="false"><path d="M0 222V2h31l86 92 86-92h31v220h-46V77l-71 76-71-76v145Z"></path><path d="M267 2h44v220h-44Z"></path><circle cx="363" cy="199" r="23"></circle><path d="M412 2h74c55 0 83 26 83 68 0 34-18 55-48 65l64 87h-55l-60-81h-14v81h-44Zm44 41v58h31c23 0 37-11 37-29s-14-29-37-29Z"></path><path d="M575 222 684 0h8l109 222h-49l-20-45h-88l-20 45Zm86-83h54l-27-61Z"></path><circle cx="822" cy="199" r="23"></circle><path d="M1096 32l-29 34c-14-14-32-22-52-22-40 0-68 29-68 68s28 68 68 68c21 0 38-9 53-23l29 34c-23 23-51 33-84 33-66 0-113-47-113-112S947 0 1013 0c32 0 61 10 83 32Z"></path><path d="M1139 2h45v89h95V2h45v220h-45v-89h-95v89h-45Z"></path><circle cx="1390" cy="199" r="23"></circle></svg><div class="mannequin"><div class="cast"></div><div class="figure"></div></div></div><div class="falloff"></div></div><button type="button" class="stage" data-quick="claret-vest" aria-label="Выбрать размер · Винный костюм"></button><button type="button" class="premiere-play" title="Повторить показ" aria-label="Повторить показ"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="again" d="M3.5 10a8.6 8.6 0 1 1 1.1 6.7M3.5 5.2v5h5"></path><path class="again" d="m10.5 8.9 5 3.1-5 3.1Z" stroke-width="1" fill="currentColor"></path><path class="skip" d="M6 5.5V19l10-6.75L6 5.5Zm12 0V19"></path></svg></button><div class="showbar"><div class="looks" role="group" aria-label="Цвет дня на подиуме"><button type="button" data-look="wine" data-product="claret-vest" aria-label="Винный костюм" title="Винный костюм" aria-pressed="true"><span style="background-color:#81102a"></span></button><button type="button" data-look="cream" data-product="ivory-set" aria-label="Молочный комплект" title="Молочный комплект" aria-pressed="false"><span style="background-color:#fff0cd"></span></button><button type="button" data-look="petrol" data-product="emerald-fringe" aria-label="Изумрудный костюм" title="Изумрудный костюм" aria-pressed="false"><span style="background-color:#15545b"></span></button></div><a class="discover" href="#selection">Смотреть коллекцию <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"></path></svg></a></div></section><script>(()=>{
-// The SVG is behind the model and doubles as the static wordmark without JS.
-// Use its own coordinates for the fall so the camera never moves the landing point.
+</style><section class="runway" aria-label="Показ коллекции" data-palette="wine"><h1 class="srOnly">MI.RA.CH. Couture — женская одежда в Минске</h1><div class="set" aria-hidden="true"><div class="camera"><div class="studio"><picture class="scenery wine"><source media="(min-aspect-ratio:6/5)" srcset="premiere/runway.webp"><img class="backdrop" src="premiere/plinth.webp" fetchpriority="high" alt=""></picture><div class="limelight"></div><div class="wordStage"><svg class="goldMark" viewBox="0 0 960 192" preserveAspectRatio="none" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="goldFlare"><stop stop-color="#fffdec"></stop><stop offset=".13" stop-color="#fff4c9" stop-opacity=".85"></stop><stop offset="1" stop-color="#ffbb65" stop-opacity="0"></stop></radialGradient><linearGradient id="fineFace" x2=".15" y2="1"><stop stop-color="#ffe3bd"></stop><stop offset=".18" stop-color="#d89c67"></stop><stop offset=".4" stop-color="#fff2cf"></stop><stop offset=".86" stop-color="#daaa78"></stop><stop offset="1" stop-color="#af6537"></stop></linearGradient><filter id="wineLight" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feColorMatrix type="matrix" values=".4 .66 .17 0 0
+                                         .50 .32 -.14 0 0
+                                         .24 .03 .26 0 0
+                                         0 0 0 1 0"></feColorMatrix></filter><linearGradient id="goldFace" x1="0" x2=".17" y1="0" y2="1"><stop stop-color="#f8e6c6"></stop><stop offset=".18" stop-color="#efd1a5"></stop><stop offset=".32" stop-color="#fff1d9"></stop><stop offset=".5" stop-color="#f7e3c9"></stop><stop offset=".73" stop-color="#eaceaa"></stop><stop offset=".94" stop-color="#fae2bf"></stop><stop offset="1" stop-color="#cea173"></stop></linearGradient><linearGradient id="goldSide" x1="0" y1="0" x2=".05" y2="1"><stop stop-color="#bd915c"></stop><stop offset=".15" stop-color="#76512b"></stop><stop offset=".32" stop-color="#d09c61"></stop><stop offset=".385" stop-color="#fff5c9"></stop><stop offset=".44" stop-color="#c88a4e"></stop><stop offset=".56" stop-color="#36200c"></stop><stop offset=".87" stop-color="#805529"></stop><stop offset=".96" stop-color="#c2844a"></stop><stop offset="1" stop-color="#4f2c12"></stop></linearGradient><linearGradient id="goldBevel" x2=".25" y2="1"><stop stop-color="#fff8da"></stop><stop offset=".28" stop-color="#f2bc7c"></stop><stop offset=".43" stop-color="#fffbe4"></stop><stop offset=".9" stop-color="#feebce"></stop><stop offset="1" stop-color="#9f632f"></stop></linearGradient><linearGradient id="pearlSky" x2="0" y2="1"><stop stop-color="#624426"></stop><stop offset=".25" stop-color="#f6ca92"></stop><stop offset=".45" stop-color="#fffbe1"></stop><stop offset=".53" stop-color="#482912"></stop><stop offset=".6" stop-color="#6e4927"></stop><stop offset=".8" stop-color="#eac18a"></stop><stop offset="1" stop-color="#623a1e"></stop></linearGradient><radialGradient id="pearlRim" cx=".49" cy=".46" r=".55"><stop stop-color="#772907" stop-opacity="0"></stop><stop offset=".53" stop-color="#6d3100" stop-opacity=".12"></stop><stop offset=".81" stop-color="#5a310c" stop-opacity=".85"></stop><stop offset=".94" stop-color="#e2b47c"></stop><stop offset="1" stop-color="#2b1408"></stop></radialGradient><radialGradient id="contact"><stop stop-color="#100901" stop-opacity=".9"></stop><stop offset="1" stop-color="#281e19" stop-opacity="0"></stop></radialGradient><linearGradient id="goldFloor" x2="0" y2="1"><stop stop-color="#b66d24" stop-opacity="0"></stop><stop offset="1" stop-color="#895026" stop-opacity=".32"></stop></linearGradient><linearGradient id="lustre" gradientUnits="userSpaceOnUse" x1="-125" x2="125" y1="0" y2="80"><stop stop-color="#fff4cc" stop-opacity="0"></stop><stop offset=".26" stop-color="#fff6c1" stop-opacity=".24"></stop><stop offset=".46" stop-color="#fffdef"></stop><stop offset=".58" stop-color="white"></stop><stop offset=".77" stop-color="#fff7d1" stop-opacity=".22"></stop><stop offset="1" stop-color="#ffefe0" stop-opacity="0"></stop></linearGradient><linearGradient id="light-0" href="#lustre"></linearGradient><linearGradient id="light-1" href="#lustre"></linearGradient><linearGradient id="light-2" href="#lustre"></linearGradient><linearGradient id="light-3" href="#lustre"></linearGradient><linearGradient id="light-4" href="#lustre"></linearGradient><linearGradient id="light-5" href="#lustre"></linearGradient><linearGradient id="light-6" href="#lustre"></linearGradient><linearGradient id="light-7" href="#lustre"></linearGradient><linearGradient id="light-8" href="#lustre"></linearGradient><g id="gold-0" fill-rule="evenodd"><path class="freestanding" d="M3 3H47L102 145 153 3H192V5Q177 5 177 23V170Q177 190 194 190V192H131V190Q149 190 149 170V23L87 191H84L23 24V156Q23 189 47 190V192H0V190Q19 188 19 156V30Q19 5 3 5Z"></path><path class="engraved" d="M1 3H33L97 143 159 3H193V7Q178 7 178 22V171Q178 187 193 187V192H139V187Q155 187 155 171V29L84 190H81L16 32V164Q16 187 35 187V192H0V187Q10 187 10 164V23Q10 7 1 7Z"></path></g><g id="gold-1" fill-rule="evenodd"><path class="freestanding" d="M0 3H60V5Q44 5 44 24V170Q44 189 60 190V192H0V190Q16 190 16 170V24Q16 5 0 5Z"></path><path class="engraved" d="M0 3H60V7Q40 7 40 22V171Q40 187 60 187V192H0V187Q20 187 20 171V22Q20 7 0 7Z"></path></g><circle id="gold-2" cx="19.5" cy="172.5" r="19.5"></circle><g id="gold-3" fill-rule="evenodd"><path class="freestanding" d="M0 3H65C109 3 122 26 122 48Q122 84 78 93Q102 95 113 124L133 169Q141 188 154 190V192H110L79 117Q70 95 55 95H44V169Q44 189 61 190V192H0V190Q16 189 16 169V24Q16 5 0 5ZM44 6V92H57Q95 92 95 48Q95 6 57 6Z"></path><path class="engraved" d="M0 3H65C111 3 126 26 126 48Q126 84 78 93Q92 96 114 130L137 170Q147 187 155 187V192H126L83 119Q70 97 55 97H39V169Q39 187 59 187V192H0V187Q18 187 18 169V24Q18 7 0 7ZM39 9V91H57Q104 91 104 48Q104 9 57 9Z"></path></g><g id="gold-4" fill-rule="evenodd"><path class="freestanding" d="M0 192V190Q14 189 24 161L78 1H81L134 173Q139 190 146 190V192H95V190Q114 190 106 168L92 123H41L29 160Q19 190 43 190V192ZM42 119H91L67 45Z"></path><path class="engraved" d="M0 192V187Q9 187 21 161L78 1H81L141 171Q147 187 155 187V192H102V187Q124 187 116 168L101 123H41L28 160Q17 187 38 187V192ZM43 116H98L71 40Z"></path></g><circle id="gold-5" cx="19.5" cy="172.5" r="19.5"></circle><g id="gold-6" fill-rule="evenodd"><path class="freestanding" d="M111 5H114V58H112C102 21 93 3 71 3C43 3 29 44 29 97S45 191 73 191Q102 191 115 124H117V181H115C106 173 95 194 71 194C27 194 0 154 0 97C0 41 29 0 71 0C91 0 106 16 111 5Z"></path><path class="engraved" d="M111 5H114V56H110Q98 6 72 6Q22 6 22 97Q22 188 73 188Q102 188 115 131H119V181H115C106 173 95 194 71 194C27 194 0 154 0 97C0 41 29 0 71 0C91 0 106 16 111 5Z"></path></g><g id="gold-7" fill-rule="evenodd"><path class="freestanding" d="M0 3H60V5Q44 5 44 24V87H100V24Q100 5 84 5V3H144V5Q128 5 128 24V170Q128 190 144 190V192H84V190Q100 190 100 170V91H44V170Q44 190 60 190V192H0V190Q16 190 16 170V24Q16 5 0 5Z"></path><path class="engraved" d="M0 3H56V7Q39 7 39 24V87H105V24Q105 7 88 7V3H144V7Q126 7 126 24V170Q126 187 144 187V192H88V187Q105 187 105 170V94H39V170Q39 187 56 187V192H0V187Q18 187 18 170V24Q18 7 0 7Z"></path></g><circle id="gold-8" cx="19.5" cy="172.5" r="19.5"></circle></defs><g transform="translate(0 0)"><g class="bearing" style="--space:-116px"><g class="contact"><ellipse cx="96.5" cy="192" rx="148.61" ry="9" fill="url(#contact)"></ellipse><use href="#gold-0" transform="translate(0 214) scale(1 -.112)" fill="url(#goldFloor)"></use></g><g class="ingot" data-x="0" data-width="193"><g class="thickness" fill="url(#goldSide)" stroke="url(#goldSide)" stroke-width="2.3" stroke-linejoin="round"><use href="#gold-0" x="10" y="-1.3"></use><use href="#gold-0" x="8" y="-1.04"></use><use href="#gold-0" x="6" y="-0.78"></use><use href="#gold-0" x="4" y="-0.52"></use><use href="#gold-0" x="2" y="-0.26"></use></g><use href="#gold-0" class="facade" fill="url(#goldFace)" stroke="url(#goldBevel)" stroke-width="1.25" stroke-linejoin="round"></use><use class="polish" href="#gold-0" fill="url(#light-0)" opacity="0"></use></g></g></g><g transform="translate(201 0)"><g class="bearing" style="--space:-87px"><g class="contact"><ellipse cx="30.5" cy="192" rx="46.97" ry="9" fill="url(#contact)"></ellipse><use href="#gold-1" transform="translate(0 214) scale(1 -.112)" fill="url(#goldFloor)"></use></g><g class="ingot" data-x="201" data-width="61"><g class="thickness" fill="url(#goldSide)" stroke="url(#goldSide)" stroke-width="2.3" stroke-linejoin="round"><use href="#gold-1" x="10" y="-1.3"></use><use href="#gold-1" x="8" y="-1.04"></use><use href="#gold-1" x="6" y="-0.78"></use><use href="#gold-1" x="4" y="-0.52"></use><use href="#gold-1" x="2" y="-0.26"></use></g><use href="#gold-1" class="facade" fill="url(#goldFace)" stroke="url(#goldBevel)" stroke-width="1.25" stroke-linejoin="round"></use><use class="polish" href="#gold-1" fill="url(#light-1)" opacity="0"></use></g></g></g><g transform="translate(278 0)"><g class="bearing pearl" style="--space:-58px"><g class="contact"><ellipse cx="19.5" cy="192" rx="30.03" ry="9" fill="url(#contact)"></ellipse><use href="#gold-2" transform="translate(0 214) scale(1 -.112)" fill="url(#goldFloor)"></use></g><g class="ingot" data-x="278" data-width="39"><use href="#gold-2" fill="url(#pearlSky)"></use><use href="#gold-2" fill="url(#pearlRim)"></use><ellipse cx="13" cy="162" rx="6" ry="3.7" fill="#ffffeb" transform="rotate(-29 13 162)"></ellipse><ellipse cx="29" cy="168" rx="3.5" ry="5.8" fill="#fff5dc"></ellipse><use class="polish" href="#gold-2" fill="url(#light-2)" opacity="0"></use></g></g></g><g transform="translate(324 0)"><g class="bearing" style="--space:-29px"><g class="contact"><ellipse cx="77.5" cy="192" rx="119.35000000000001" ry="9" fill="url(#contact)"></ellipse><use href="#gold-3" transform="translate(0 214) scale(1 -.112)" fill="url(#goldFloor)"></use></g><g class="ingot" data-x="324" data-width="155"><g class="thickness" fill="url(#goldSide)" stroke="url(#goldSide)" stroke-width="2.3" stroke-linejoin="round"><use href="#gold-3" x="10" y="-1.3"></use><use href="#gold-3" x="8" y="-1.04"></use><use href="#gold-3" x="6" y="-0.78"></use><use href="#gold-3" x="4" y="-0.52"></use><use href="#gold-3" x="2" y="-0.26"></use></g><use href="#gold-3" class="facade" fill="url(#goldFace)" stroke="url(#goldBevel)" stroke-width="1.25" stroke-linejoin="round"></use><use class="polish" href="#gold-3" fill="url(#light-3)" opacity="0"></use></g></g></g><g transform="translate(455 0)"><g class="bearing" style="--space:0px"><g class="contact"><ellipse cx="74.5" cy="192" rx="114.73" ry="9" fill="url(#contact)"></ellipse><use href="#gold-4" transform="translate(0 214) scale(1 -.112)" fill="url(#goldFloor)"></use></g><g class="ingot" data-x="455" data-width="149"><g class="thickness" fill="url(#goldSide)" stroke="url(#goldSide)" stroke-width="2.3" stroke-linejoin="round"><use href="#gold-4" x="10" y="-1.3"></use><use href="#gold-4" x="8" y="-1.04"></use><use href="#gold-4" x="6" y="-0.78"></use><use href="#gold-4" x="4" y="-0.52"></use><use href="#gold-4" x="2" y="-0.26"></use></g><use href="#gold-4" class="facade" fill="url(#goldFace)" stroke="url(#goldBevel)" stroke-width="1.25" stroke-linejoin="round"></use><use class="polish" href="#gold-4" fill="url(#light-4)" opacity="0"></use></g></g></g><g transform="translate(607 0)"><g class="bearing pearl" style="--space:29px"><g class="contact"><ellipse cx="19.5" cy="192" rx="30.03" ry="9" fill="url(#contact)"></ellipse><use href="#gold-5" transform="translate(0 214) scale(1 -.112)" fill="url(#goldFloor)"></use></g><g class="ingot" data-x="607" data-width="39"><use href="#gold-5" fill="url(#pearlSky)"></use><use href="#gold-5" fill="url(#pearlRim)"></use><ellipse cx="13" cy="162" rx="6" ry="3.7" fill="#ffffeb" transform="rotate(-29 13 162)"></ellipse><ellipse cx="29" cy="168" rx="3.5" ry="5.8" fill="#fff5dc"></ellipse><use class="polish" href="#gold-5" fill="url(#light-5)" opacity="0"></use></g></g></g><g transform="translate(651 0)"><g class="bearing" style="--space:58px"><g class="contact"><ellipse cx="59.5" cy="192" rx="91.63" ry="9" fill="url(#contact)"></ellipse><use href="#gold-6" transform="translate(0 214) scale(1 -.112)" fill="url(#goldFloor)"></use></g><g class="ingot" data-x="651" data-width="119"><g class="thickness" fill="url(#goldSide)" stroke="url(#goldSide)" stroke-width="2.3" stroke-linejoin="round"><use href="#gold-6" x="10" y="-1.3"></use><use href="#gold-6" x="8" y="-1.04"></use><use href="#gold-6" x="6" y="-0.78"></use><use href="#gold-6" x="4" y="-0.52"></use><use href="#gold-6" x="2" y="-0.26"></use></g><use href="#gold-6" class="facade" fill="url(#goldFace)" stroke="url(#goldBevel)" stroke-width="1.25" stroke-linejoin="round"></use><use class="polish" href="#gold-6" fill="url(#light-6)" opacity="0"></use></g></g></g><g transform="translate(778 0)"><g class="bearing" style="--space:87px"><g class="contact"><ellipse cx="72" cy="192" rx="110.88" ry="9" fill="url(#contact)"></ellipse><use href="#gold-7" transform="translate(0 214) scale(1 -.112)" fill="url(#goldFloor)"></use></g><g class="ingot" data-x="778" data-width="144"><g class="thickness" fill="url(#goldSide)" stroke="url(#goldSide)" stroke-width="2.3" stroke-linejoin="round"><use href="#gold-7" x="10" y="-1.3"></use><use href="#gold-7" x="8" y="-1.04"></use><use href="#gold-7" x="6" y="-0.78"></use><use href="#gold-7" x="4" y="-0.52"></use><use href="#gold-7" x="2" y="-0.26"></use></g><use href="#gold-7" class="facade" fill="url(#goldFace)" stroke="url(#goldBevel)" stroke-width="1.25" stroke-linejoin="round"></use><use class="polish" href="#gold-7" fill="url(#light-7)" opacity="0"></use></g></g></g><g transform="translate(931 0)"><g class="bearing pearl" style="--space:116px"><g class="contact"><ellipse cx="19.5" cy="192" rx="30.03" ry="9" fill="url(#contact)"></ellipse><use href="#gold-8" transform="translate(0 214) scale(1 -.112)" fill="url(#goldFloor)"></use></g><g class="ingot" data-x="931" data-width="39"><use href="#gold-8" fill="url(#pearlSky)"></use><use href="#gold-8" fill="url(#pearlRim)"></use><ellipse cx="13" cy="162" rx="6" ry="3.7" fill="#ffffeb" transform="rotate(-29 13 162)"></ellipse><ellipse cx="29" cy="168" rx="3.5" ry="5.8" fill="#fff5dc"></ellipse><use class="polish" href="#gold-8" fill="url(#light-8)" opacity="0"></use></g></g></g><g class="spark" opacity="0"><circle r="48" fill="url(#goldFlare)"></circle><path d="M-39 0Q-2 -2 0 -54Q2 -2 39 0Q2 2 0 54Q-2 2 -39 0" fill="#ffffec"></path></g></svg></div><div class="mannequin"><div class="cast"></div><div class="figure"></div></div><div class="runwayGlow"></div></div></div><div class="falloff"></div></div><button type="button" class="stage" data-quick="claret-vest" aria-label="Выбрать размер · Винный костюм"></button><button type="button" class="premiere-play" title="Повторить показ" aria-label="Повторить показ"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="again" d="M3.5 10a8.6 8.6 0 1 1 1.1 6.7M3.5 5.2v5h5"></path><path class="again" d="m10.5 8.9 5 3.1-5 3.1Z" stroke-width="1" fill="currentColor"></path><path class="skip" d="M6 5.5V19l10-6.75L6 5.5Zm12 0V19"></path></svg></button><div class="showbar"><div class="looks" role="group" aria-label="Цвет дня на подиуме"><button type="button" data-look="wine" data-product="claret-vest" aria-label="Винный костюм" title="Винный костюм" aria-pressed="true"><span style="background-color:#81102a"></span></button><button type="button" data-look="cream" data-product="ivory-set" aria-label="Молочный комплект" title="Молочный комплект" aria-pressed="false"><span style="background-color:#fff0cd"></span></button><button type="button" data-look="petrol" data-product="emerald-fringe" aria-label="Изумрудный костюм" title="Изумрудный костюм" aria-pressed="false"><span style="background-color:#15545b"></span></button></div><a class="discover" href="#selection">Смотреть коллекцию <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"></path></svg></a></div></section><script>(()=>{
+// The runway carries free-standing metal letters. On the narrower plinth the
+// inscription is fixed to the stone, so only its relief and the lighting change.
 function createLetters(root) {
-  const sign = root.querySelector('.projection')
-  const model = root.querySelector('.mannequin')
-  const span = sign.viewBox.baseVal.width
-  const delays = [0,.052,.113,.161,.21,.272,.324,.37,.445]
-  const letters = Array.from(sign.children, (node,i) => ({
-    node, delay:delays[i], dot:node.localName==='circle'
+  const sign=root.querySelector('.goldMark')
+  const spark=sign.querySelector('.spark')
+  const wide=matchMedia('(min-aspect-ratio:6/5)')
+  const delays=[0,.063,.17,.19,.249,.36,.38,.45,.58]
+  const letters=Array.from(sign.querySelectorAll('.ingot'),(node,i)=>({
+    node, delay:delays[i], dot:node.parentNode.classList.contains('pearl'),
+    middle: +node.dataset.width/2, x:+node.dataset.x, i,
+    contact:node.previousElementSibling, polish:node.querySelector('.polish'),
+    gradient:sign.querySelector('#light-'+i)
   }))
-  const arc = x => x>0 && x<1 ? 4*x*(1-x) : 0
+  const arc=x=>x>0&&x<1?4*x*(1-x):0
+  const clamp=x=>Math.min(1,Math.max(0,x))
   let height, last
-  function resize() {
-    if (!sign.clientWidth) return
-    const unit = span/sign.clientWidth
-    height = sign.parentElement.clientHeight*unit*.8
-    // Keep the A between the trouser legs. Use the same height for all letters.
-    const size = model.clientHeight*unit
-    const sy = Math.min(1, (span/2-.175*size)/540)
-    const groups = [
-      [0,3,0,585,0,span/2-.175*size],
-      [4,4,575,801,span/2-.082*size,span/2+.039*size],
-      [5,8,799,1413,span/2+.155*size,span]
-    ]
-    for (const [first,end,left,right,start,stop] of groups) {
-      const sx = Math.max(.64,Math.min(1,(stop-start)/(right-left)))
-      const x = (start+stop-(left+right)*sx)/2
-      for (let i=first;i<=end;i++) Object.assign(letters[i],{x,sx,sy})
-    }
+  function resize(){
+    height=sign.parentElement.clientHeight*192/sign.clientHeight
     const t=last
     last=undefined
-    if(t!==undefined) draw(t)
+    if(t!==undefined)draw(t)
   }
-
-  function draw(t) {
-    t = Math.max(0,Math.min(t,1.8))
-    if (t===last || !height) return
+  function draw(t){
+    t=Math.min(2.65,Math.max(0,t))
+    if(t===last || !Number.isFinite(height)) return
     last=t
-    for (const {node,x,sx,sy,delay,dot} of letters) {
-      const time = t-delay
-      if (time<=0) {
-        node.style.visibility = 'hidden'
+    const desktop=wide.matches
+    const sweep=desktop?t-1.10:t-.85
+    // A pin of light on the last bead follows the reflection off the metal.
+    const phase=clamp((sweep-(desktop ? .82:.91))/.46)
+    const size=Math.sin(Math.PI*phase)
+    spark.setAttribute('opacity',size)
+    spark.setAttribute('transform','translate('+(desktop?944:1060)+' 162) scale('+
+      (size*(desktop?1.12:1.55))+' '+(size*(desktop?1.12:2.48))+')')
+    for(const {node,delay,dot,middle,contact,polish,gradient,x,i} of letters){
+      const time=t-delay-(desktop?0:.28)
+      const glowX=desktop?1190*sweep-168-x:1230*sweep-248-x-(i-4)*29
+      const lit=glowX>-155 && glowX<2*middle+240 && time>.35
+      if(lit)gradient.setAttribute('gradientTransform','translate('+glowX+' 0)')
+      polish.setAttribute('opacity',lit?'.91':'0')
+      if(time<=0){
+        node.style.visibility='hidden'
+        contact.style.opacity=0
         continue
       }
-      const fall = .79, bounce = dot ? .36 : .265
-      const progress = Math.min(1,time/fall)
-      const lift = (height+80)*(1-progress*progress)
-        + (dot?55:33)*arc((time-fall)/bounce)
-        + 5*arc((time-fall-bounce)/.11)
-      node.style.visibility = ''
-      node.style.opacity = Math.min(1,Math.max(0,(1-lift/height)*5))
-      node.setAttribute('transform','translate('+(x-.064*lift)+' '+(222*(1-sy)-lift)+') scale('+sx+' '+sy+')')
+      node.style.visibility=''
+      if(desktop){
+        const fall=dot ? .69:.64
+        const progress=clamp(time/fall), impact=time-fall
+        const lift=.82*height*(1-progress*progress)
+          +(dot?54:7)*arc(impact/(dot ? .32:.17))
+          +(dot?11:1)*arc((impact-(dot ? .32:.17))/.14)
+        const drift=dot?(i===8?1:-1)*36*(1-clamp(impact/.42)):.018*lift
+        node.setAttribute('transform','translate('+drift+' '+(-lift)+')')
+        node.style.opacity=clamp(time*4)
+        contact.style.opacity=clamp(1-lift/95)
+      }else{
+        const p=1-(1-clamp(time/.54))**3
+        node.style.opacity=clamp(time/.37)
+        node.setAttribute('transform','translate(0 '+(37*(1-p))+')')
+      }
     }
   }
-
   resize()
   return {draw,resize}
 }
@@ -796,22 +836,23 @@ function startPremiere(root) {
   // The same photo under different lights. Only the background fades.
   const backdrop = part('.backdrop')
   const layers = looks.map((button,index)=>{
-    if(index===wine) return backdrop
-    const layer = backdrop.cloneNode()
+    if(index===wine) return backdrop.parentElement
+    const layer = backdrop.parentElement.cloneNode(true)
+    layer.classList.remove('wine')
     layer.classList.add(button.dataset.look)
     layer.style.opacity = 0
-    camera.insertBefore(layer,light)
+    light.before(layer)
     return layer
   })
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const seen = 'mirach:premiere:5'
+  const seen = 'mirach:premiere:6'
   const clamp = n => Math.max(0, Math.min(1, n))
   function ease(t, start=0, end=1) {
     const x = clamp((t-start)/(end-start))
     return x*x*(3-2*x)
   }
 
-  let look = wine, frame = 0, animation = null
+  let look = wine, frame = 0, animation = null, magnification = 1, markTime = 2.65
   function dress(index) {
     if (index === look) return
     look = index
@@ -820,7 +861,9 @@ function startPremiere(root) {
     stage.setAttribute('aria-label','Выбрать размер · '+looks[index].getAttribute('aria-label'))
     looks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
   }
-  function lens(zoom, dropTime=2.2) {
+  function lens(zoom, dropTime=2.65) {
+    magnification=zoom
+    markTime=clamp(dropTime/2.65)*2.65
     camera.style.transform = zoom===1?'':'scale('+zoom+')'
     letters.draw(dropTime)
   }
@@ -832,9 +875,9 @@ function startPremiere(root) {
       if(i!==wine) layer.style.opacity=i===to?mix:i===from?1-mix:0
     })
     const pulse=Math.abs(offset)<.7?Math.exp(-((offset/.205)**2)):0
-    light.style.opacity=.43+.42*pulse
-    glow.style.opacity=.5*pulse
-    if(pulse) glow.style.transform='translate3d('+(41*offset)+'%,0,0)'
+    light.style.opacity=.28+.56*pulse
+    glow.style.opacity=.87*pulse
+    if(pulse) glow.style.transform='translate3d('+(82*offset)+'%,0,0)'
   }
   function setBusy(busy) {
     root.toggleAttribute('data-busy',busy)
@@ -866,23 +909,27 @@ function startPremiere(root) {
   }
   function change(index) {
     if (reduced.matches || index===look) return finish(index)
-    const last = look
-    animate(.82,t=>{
-      const p=t/.82
+    // A swatch tap can interrupt the opening close-up. Ease out from the
+    // current framing without snapping to a different position or duplicate mark.
+    const last=look, startZoom=magnification, startMark=markTime
+    const duration=startMark<1.6 ? 1.48 : .82
+    animate(duration,t=>{
+      const p=t/duration
       transition(last,index,t-.41)
-      lens(1+.12*Math.sin(p*Math.PI))
+      const zoom=1+(startZoom-1)*(1-ease(t,0,.8))+.055*Math.sin(p*Math.PI)**2
+      lens(zoom,startMark+(2.65-startMark)*p)
     },()=>finish(index))
   }
 
   // One automatic change. The other swatches remain available by touch.
   function showFrame(t) {
-    const zoom=1+.78*(1-ease(t,.02,1.91))
-      +.515*(ease(t,2.4,4.18)-ease(t,4.18,5.95))
+    const zoom=1+.78*(1-ease(t,.02,2.14))
+      +.47*(ease(t,2.26,3.98)-ease(t,3.98,5.95))
     transition(wine,emerald,t-2.24)
-    lens(zoom,t-5.8)
+    lens(zoom,t-4.9)
   }
   function show() {
-    animate(7.6,showFrame,()=>finish(emerald))
+    animate(7.55,showFrame,()=>finish(emerald))
   }
 
   looks.forEach((button,index)=>button.addEventListener('click',()=>change(index)))
@@ -902,7 +949,7 @@ function startPremiere(root) {
     premiere &&= !sessionStorage.getItem(seen) || new URLSearchParams(location.search).has('show')
   } catch {}
   root.dataset.ready=''
-  if (!premiere) finish()
+  if (!premiere) finish(emerald)
   else {
     showFrame(0)
     const waiting = animation = {}
@@ -910,7 +957,7 @@ function startPremiere(root) {
     const figures = new Image()
     figures.src = 'premiere/stars.webp'
     const ready = [figures.decode(),backdrop.decode()]
-    const timeout=setTimeout(()=>{if(animation===waiting) finish()},2600)
+    const timeout=setTimeout(()=>{if(animation===waiting) finish()},5000)
     Promise.all(ready).then(()=>{
       if(animation!==waiting) return
       if (window.scrollY>80||document.hidden) return finish()
