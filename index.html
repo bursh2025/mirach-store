@@ -347,6 +347,20 @@ textarea{margin-top:14px;font-size:14px;resize:vertical}
 .reelFrame canvas{filter:blur(28px) brightness(.46) saturate(.8);transform:scale(1.35);object-fit:cover}
 .reelFrame video{opacity:0}
 .reelFrame video.reveal{opacity:1}
+
+.reelStatus:not(:empty){
+ position:absolute;bottom:calc(30px + var(--safe));left:50%;transform:translateX(-50%);
+ width:max-content;max-width:90%;padding:10px 18px;border-radius:22px;
+ color:#fffaf4;background:#211313d9;text-align:center;font-size:14px;line-height:1.4
+}
+.detailPlay[aria-busy=true]::after{
+ width:15px;height:15px;border:2px solid #fff7;border-top-color:white;
+ border-radius:50%;animation:waitingClip .9s linear infinite
+}
+@keyframes waitingClip{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.detailPlay[aria-busy=true]::after{animation:none}}
+.pic[data-clip],.detailPlay,.motionFrame[data-clip]{touch-action:manipulation}
+.motionFrame[data-clip] img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 /* Keep all three request modes visible on small phones. */
 .orderChoice[role=group]{gap:3px;border-radius:26px;margin-bottom:14px}
 .orderChoice button[data-intent]{min-width:0;min-height:48px;font-size:clamp(12px,3.35vw,14px);line-height:1.22;border-radius:23px}
@@ -1169,14 +1183,21 @@ function setupShowcase(){
  let active, gesture, suppressed, returning
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const cancelHold=()=>{
-  if(gesture)clearTimeout(gesture.timer)
+  if(!gesture)return
+  clearTimeout(gesture.warm)
+  clearTimeout(gesture.timer)
+  if(gesture.video){
+   gesture.video.removeAttribute('src')
+   gesture.video.load()
+  }
   gesture=null
  }
  function dispose(state){
-  if(!state)return
+  if(!state||state.disposed)return
   if(returning===state)returning=null
   const {video,stage}=state
   state.disposed=true
+  clearTimeout(state.cleanup)
   video.pause()
   video.removeAttribute('src')
   video.load()
@@ -1186,12 +1207,14 @@ function setupShowcase(){
  function expand(state){
   const {picture,video}=state
   const track=$('.track',picture)
-  const source=track?track.children[Math.round(track.scrollLeft/track.clientWidth)]:$('img',picture)
+  const slide=track?.clientWidth?Math.round(track.scrollLeft/track.clientWidth):0
+  const source=track?.children[Math.max(0,Math.min(slide,track.children.length-1))]||$('img',picture)
   const stage=state.stage=document.createElement('div')
   stage.className='reelStage'
   stage.setAttribute('aria-hidden','true')
-  stage.innerHTML='<div class="reelShade"></div><div class="reelFrame"><canvas width="36" height="64"></canvas><img alt="" draggable="false"></div>'
+  stage.innerHTML='<div class="reelShade"></div><div class="reelFrame"><canvas width="36" height="64"></canvas><img alt="" draggable="false"></div><span class="reelStatus"></span>'
   const frame=$('.reelFrame',stage),shade=$('.reelShade',stage),poster=$('img',frame)
+  state.status=$('.reelStatus',stage)
   poster.src=source.currentSrc||source.src
   frame.append(video)
   document.body.append(stage)
@@ -1220,7 +1243,7 @@ function setupShowcase(){
   const ctx=canvas.getContext('2d',{alpha:false})
   // Extend the current colours softly into the margins. Only one video decodes.
   function tint(media){
-   if(ctx)ctx.drawImage(media,0,0,canvas.width,canvas.height)
+   try{ctx?.drawImage(media,0,0,canvas.width,canvas.height)}catch{/* A missing tint should never block video. */}
   }
   if(source.naturalWidth)tint(source)
   let opening
@@ -1230,16 +1253,8 @@ function setupShowcase(){
    poster.animate([{transform:original(origin)},{transform:'none'}],open)
   }
   state.reveal=()=>{
-   let last=-1
-   const paint=now=>{
-    if(active!==state)return
-    if(now-last>110||last===-1){
-     tint(video)
-     last=now
-    }
-    if(!reduced.matches)video.requestVideoFrameCallback?.(paint)
-   }
-   paint(performance.now())
+   // A single colour sample avoids GPU readbacks during playback.
+   tint(video)
    const time=opening?.currentTime||0
    if(motion&&time<open.duration){
     const zoom=video.animate([{transform:film(origin)},{transform:'none'}],open)
@@ -1266,13 +1281,19 @@ function setupShowcase(){
    back(poster,{transform:original(target),opacity:1})
    if(video.videoWidth)back(video,{transform:film(target),opacity:0})
    const exit=back(frame,{clipPath:mask(target)})
-   exit.onfinish=()=>{if(!state.disposed)dispose(state)}
+   exit.onfinish=exit.oncancel=()=>dispose(state)
+   state.cleanup=setTimeout(()=>dispose(state),500)
   }
  }
  function stop(animate=false){
   if(!active)return
   const state=active
   active=null
+  clearTimeout(state.retry)
+  clearTimeout(state.watch)
+  clearTimeout(state.loader)
+  state.trigger.removeAttribute('aria-busy')
+  if(state.status)state.status.textContent=''
   state.trigger.setAttribute('aria-pressed','false')
   state.picture.classList.remove('inspecting')
   state.video.pause()
@@ -1284,37 +1305,156 @@ function setupShowcase(){
   stop()
   dispose(returning)
  }
- function play(picture,trigger,held){
+ function makeVideo(picture){
+  const video=document.createElement('video')
+  video.defaultMuted=true
+  video.muted=true
+  video.playsInline=true
+  video.disablePictureInPicture=true
+  video.disableRemotePlayback=true
+  video.setAttribute('playsinline','')
+  video.setAttribute('webkit-playsinline','')
+  video.setAttribute('aria-hidden','true')
+  video.preload='auto'
+  video.src=picture.dataset.clip
+  return video
+ }
+ function play(picture,trigger,held,prepared){
   stop()
   dispose(returning)
-  const video=document.createElement('video')
-  const state=active={picture,video,trigger}
-  video.muted=true
-  video.defaultMuted=true
-  video.playsInline=true
+  const video=prepared||makeVideo(picture)
+  const state=active={picture,video,trigger,held}
   video.loop=held
-  if(!held)video.addEventListener('ended',()=>{if(active===state)stop()},{once:true})
-  video.controls=false
-  video.disablePictureInPicture=true
-  video.setAttribute('aria-hidden','true')
-  video.setAttribute('playsinline','')
   trigger.setAttribute('aria-pressed','true')
   picture.classList.add('inspecting')
-  const failed=()=>{
-   if(active!==state)return
-   stop(true)
-   feedback('Видео недоступно. Попробуйте ещё раз')
-  }
-  video.addEventListener('error',failed,{once:true})
-  video.addEventListener('playing',()=>{
-   if(active!==state)return
-   video.classList.add('reveal')
-   state.reveal?.()
-  },{once:true})
   if(held)expand(state)
   else picture.append(video)
-  video.src=picture.dataset.clip
-  video.play().catch(failed)
+  let started=false, attempt=0, failed=false
+  const alive=()=>active===state&&!failed
+  function loading(busy){
+   clearTimeout(state.loader)
+   if(busy){
+    state.loader=setTimeout(()=>{
+     if(!alive())return
+     trigger.setAttribute('aria-busy','true')
+     if(state.status)state.status.textContent='Загружаем видео…'
+    },320)
+   }else{
+    trigger.removeAttribute('aria-busy')
+    if(state.status)state.status.textContent=''
+   }
+  }
+  function showFrame(){
+   if(!alive()||video.paused||video.readyState<2)return
+   clearTimeout(state.watch)
+   loading(false)
+   if(started)return
+   started=true
+   video.classList.add('reveal')
+   state.reveal?.()
+  }
+  function failedPlay(error){
+   if(!alive()||state.retry)return
+   clearTimeout(state.watch)
+   const blocked=error?.name==='NotAllowedError'
+   if(!blocked&&!attempt&&!started){
+    // A media error and the rejected play promise may refer to the same load.
+    attempt++
+    state.retry=setTimeout(()=>{
+     state.retry=0
+     if(!alive()||started)return
+     video.load()
+     start()
+    },240)
+    return
+   }
+   failed=true
+   loading(false)
+   video.pause()
+   if(held){
+    // Keep ownership of the gesture and the cover until the actual release.
+    state.status.textContent=blocked?'Отпустите и нажмите ▶ на фото':'Видео недоступно. Нажмите ▶ на фото для повтора'
+   }else{
+    stop()
+    feedback(blocked?'Браузер заблокировал видео':'Видео недоступно. Попробуйте ещё раз')
+   }
+  }
+  function start(){
+   loading(true)
+   const load=attempt
+   state.watch=setTimeout(()=>failedPlay(),8000)
+   // Keep the explicit play button synchronous with the click, including on iOS.
+   try{video.play()?.catch(err=>{if(load===attempt)failedPlay(err)})}
+   catch(err){failedPlay(err)}
+  }
+  video.addEventListener('error',()=>failedPlay(video.error))
+  video.addEventListener('waiting',()=>{if(alive())loading(true)})
+  video.addEventListener('playing',()=>{
+   if(!alive())return
+   if(started)return loading(false)
+   if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(showFrame)
+   else showFrame()
+  })
+  // Some embedded engines expose the frame API but do not deliver it until
+  // the overlay is visible. Advancing playback time is also a decoded frame.
+  video.addEventListener('timeupdate',()=>{if(!started&&video.currentTime>0)showFrame()})
+  // WebKit can pause at time zero while seeking back to the start of a
+  // muted loop. Resume only this live press, never a released or hidden video.
+  let resuming=false
+  function resumeHold(){
+   if(!held||!started||!alive()||!video.paused||resuming||document.hidden||video.error)return
+   if(!gesture?.held||gesture.picture!==picture)return
+   resuming=true
+   if(video.ended)video.currentTime=0
+   try{
+    Promise.resolve(video.play()).catch(err=>{
+     if(err.name!=='AbortError')failedPlay(err)
+    }).finally(()=>{resuming=false})
+   }catch(err){resuming=false;failedPlay(err)}
+  }
+  video.addEventListener('pause',resumeHold)
+  video.addEventListener('seeked',resumeHold)
+  video.addEventListener('ended',()=>{
+   if(!alive())return
+   if(held)resumeHold()
+   else stop()
+  })
+
+  if(video.error)failedPlay(video.error)
+  else start()
+ }
+ function begin(picture,trigger,area,id,point,isTouch){
+  cancelHold()
+  if(area!==trigger||active?.picture!==picture)stop()
+  suppressed=null
+  const press=gesture={picture,id,x:point.clientX,y:point.clientY,isTouch}
+  // Don't request a single MP4 on page load or while swiping the catalogue.
+  if(!navigator.connection?.saveData){
+   press.warm=setTimeout(()=>{
+    if(gesture===press&&!press.held)press.video=makeVideo(picture)
+   },115)
+  }
+  press.timer=setTimeout(()=>{
+   if(press!==gesture)return
+   press.held=true
+   suppressed=press
+   if(id!=null)try{area.setPointerCapture(id)}catch{}
+   const prepared=press.video
+   press.video=null
+   play(picture,trigger,true,prepared)
+  },245)
+ }
+ function move(point){
+  if(gesture&&!gesture.held&&Math.hypot(point.clientX-gesture.x,point.clientY-gesture.y)>12)cancelHold()
+ }
+ function release(){
+  const press=gesture
+  if(!press)return
+  cancelHold()
+  if(press.held){
+   stop(true)
+   setTimeout(()=>{if(suppressed===press)suppressed=null},650)
+  }
  }
  for(const picture of $$('.pic[data-clip],.motionFrame[data-clip]')){
   const trigger=picture.nextElementSibling
@@ -1322,29 +1462,28 @@ function setupShowcase(){
   for(const area of [picture,trigger]){
    area.addEventListener('pointerdown',e=>{
     if(e.button!==0||!e.isPrimary){dismiss();return}
-    cancelHold()
-    // Preserve the active clip until the second tap toggles it off.
-    if(area!==trigger||active?.picture!==picture)stop()
-    suppressed=null
-    const press=gesture={picture,id:e.pointerId,x:e.clientX,y:e.clientY}
-    press.timer=setTimeout(()=>{
-     if(press!==gesture)return
-     suppressed=picture
-     if(area.hasPointerCapture(e.pointerId)===false){
-      try{area.setPointerCapture(e.pointerId)}catch{}
-     }
-     play(picture,trigger,true)
-    },260)
+    begin(picture,trigger,area,e.pointerId,e,e.pointerType==='touch')
    })
+   area.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){dismiss();return}
+    const finger=e.changedTouches[0]
+    if(!finger)return
+    if(gesture?.picture!==picture)begin(picture,trigger,area,null,finger,true)
+    gesture.touchId=finger.identifier
+   },{passive:true})
    area.addEventListener('touchmove',e=>{
-    if(gesture?.picture===picture&&active?.stage&&e.cancelable)e.preventDefault()
+    if(gesture?.picture!==picture)return
+    if(gesture.held){
+     if(e.cancelable)e.preventDefault()
+    }else if(e.touches[0])move(e.touches[0])
    },{passive:false})
    area.addEventListener('contextmenu',e=>{
-    if(gesture?.picture===picture||suppressed===picture)e.preventDefault()
+    if(gesture?.picture===picture||suppressed?.picture===picture)e.preventDefault()
    })
    area.addEventListener('click',e=>{
-    if(suppressed===picture&&e.detail){
+    if(suppressed?.picture===picture&&(e.detail||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents)){
      e.preventDefault()
+     e.stopPropagation()
      suppressed=null
     }else if(area===trigger){
      if(active?.picture===picture)stop()
@@ -1352,33 +1491,44 @@ function setupShowcase(){
     }
    })
    area.addEventListener('pointerleave',e=>{
-    if(e.pointerType==='mouse'&&gesture?.picture===picture&&!active?.stage)dismiss()
+    if(e.pointerType==='mouse'&&gesture?.picture===picture&&!gesture.held)cancelHold()
    })
   }
  }
  document.addEventListener('pointermove',e=>{
+  if(gesture?.id===e.pointerId)move(e)
+ },{capture:true,passive:true})
+ document.addEventListener('pointerup',e=>{
+  if(gesture?.id===e.pointerId)release()
+ },true)
+ document.addEventListener('pointercancel',e=>{
   if(gesture?.id!==e.pointerId)return
-  if(!suppressed&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>12)cancelHold()
- },{passive:true})
- const release=e=>{
-  if(gesture?.id!==e.pointerId)return
-  cancelHold()
-  if(suppressed)stop(true)
-  if(suppressed)setTimeout(()=>{if(!gesture)suppressed=null},500)
+  // In a WebView the pointer stream may be cancelled as the host grabs
+  // scrolling. The original touch still has a separate end/cancel event.
+  if(gesture.held&&gesture.touchId!=null)return
+  release()
+ },true)
+ function endTouch(e){
+  if(gesture?.touchId!=null&&(!e.touches.length||Array.from(e.changedTouches).some(t=>t.identifier===gesture.touchId)))release()
  }
- document.addEventListener('pointercancel',release)
- document.addEventListener('pointerup',release)
+ document.addEventListener('touchend',endTouch,true)
+ document.addEventListener('touchcancel',endTouch,true)
  document.addEventListener('pointerdown',e=>{
   dispose(returning)
   if(active&&!active.trigger.contains(e.target))dismiss()
  },true)
  document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
- window.addEventListener('scroll',dismiss,{passive:true})
- window.addEventListener('resize',dismiss,{passive:true})
+ // Browser chrome can change the viewport height while the finger stays
+ // down. Only a genuine release, cancellation or page exit should end a hold.
+ window.addEventListener('scroll',()=>{
+  if(!active||active.held)return
+  const r=active.picture.getBoundingClientRect()
+  if(r.bottom<0||r.top>innerHeight)stop()
+ },{passive:true})
  window.addEventListener('pagehide',dismiss)
- window.addEventListener('blur',dismiss)
- document.addEventListener('visibilitychange',dismiss)
- $('.track')?.addEventListener('scroll',dismiss,{passive:true})
+ window.addEventListener('blur',()=>{if(!gesture?.isTouch)dismiss()})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)dismiss()})
+ $('.track')?.addEventListener('scroll',()=>{if(active&&!active.held)stop()},{passive:true})
 }
 setupShowcase()
 
