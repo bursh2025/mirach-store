@@ -45,7 +45,7 @@
   const screen=get('.filmScreen'),strip=get('.filmStrip'),slider=get('input')
   const status=get('.filmStatus'),control=get('.filmPlay')
   const timing=get('.filmTiming span'),number=get('.filmTiming span+span')
-  let video,item,anim,noticeTimer,drag,swiped
+  let player,item,anim,noticeTimer,drag,swiped
 
   function loading(busy){
    clearTimeout(noticeTimer)
@@ -55,24 +55,15 @@
   function dispose(){
    cancelAnimationFrame(anim)
    loading(false)
-   if(!video)return
-   const old=video
-   video=null
-   old.pause()
-   old.removeAttribute('src')
-   old.load()
-   old.remove()
+   player?.release(true)
+   player=null
   }
   function show(p,start=0){
    dispose()
    item=p
-   const v=video=document.createElement('video')
-   const live=()=>v===video&&stage.open
-   v.muted=v.defaultMuted=v.playsInline=true
-   v.setAttribute('webkit-playsinline','')
-   v.preload='auto'
-   v.disablePictureInPicture=true
-   v.setAttribute('aria-hidden','true')
+   const currentPlayer=player=clipCache.acquire(base+p.clip)
+   const {video:v,on}=currentPlayer
+   const live=()=>currentPlayer===player&&stage.open
    v.poster=base+'images/'+p.photo+'.webp'
    get('.filmLight').style.backgroundImage='url("'+v.poster+'")'
    get('.filmSave').dataset.fav=p.id
@@ -165,24 +156,25 @@
     if(resume&&live()&&!document.hidden)play()
    }
    control.onclick=()=>v.paused?play():v.pause()
-   v.onloadedmetadata=()=>{
+   function metadata(){
     if(!live())return
     lastPosition=-1
     paint(target??0)
     seek()
    }
-   v.onseeked=()=>{
+   on('loadedmetadata',metadata)
+   on('seeked',()=>{
     if(!live())return
     seek()
     if(v.paused)loading(false)
-   }
-   v.onplaying=()=>{if(live()){loading(false);playing(true)}}
-   v.onwaiting=()=>{if(live()&&!v.paused)loading(true)}
-   v.onpause=()=>{if(live()&&v.paused){loading(false);playing(false)}}
-   v.onended=()=>{if(live()&&!document.hidden){v.currentTime=0;play()}}
-   v.onerror=error
-   v.src=base+p.clip
-   paint(start)
+   })
+   on('playing',()=>{if(live()){loading(false);playing(true)}})
+   on('waiting',()=>{if(live()&&!v.paused)loading(true)})
+   on('pause',()=>{if(live()&&v.paused){loading(false);playing(false)}})
+   on('ended',()=>{if(live()&&!document.hidden){v.currentTime=0;play()}})
+   on('error',error)
+   if(v.readyState>=1)metadata()
+   else paint(start)
    playing(false)
    play()
   }
