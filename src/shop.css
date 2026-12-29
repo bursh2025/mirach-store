@@ -2,7 +2,7 @@
 :root{--ink:#590e24;--bloom:#ffc8c9;--cream:#fffaf4;--line:#6d351c2b;--muted:#715954;--pad:clamp(16px,4.7vw,34px);--serif:Cormorant,Georgia,serif;--safe:env(safe-area-inset-bottom,0px);background:var(--cream);scroll-behavior:smooth;scroll-padding-top:18px}
 body{margin:0;color:var(--ink);font:500 14px/1.5 Manrope,Arial,sans-serif;letter-spacing:-.018em;transition:color .35s}
 h1,h2,h3,p{margin:0}
-h1,h2,h3,.wordmark{font:520 clamp(38px,10.8vw,64px)/1.02 var(--serif);letter-spacing:-.046em}
+h1,h2,h3{font:520 clamp(38px,10.8vw,64px)/1.02 var(--serif);letter-spacing:-.046em}
 a,button{font:inherit;text-decoration:none;color:inherit;letter-spacing:inherit;cursor:pointer}
 a{display:inline-flex;align-items:center;gap:7px}
 button,input,textarea{border:0;background:transparent;padding:0;color:inherit;font-family:inherit}
@@ -20,7 +20,6 @@ button:active{scale:.98}
 .home .top a,.top button{pointer-events:auto}
 .home .top{background:linear-gradient(#1300026b,transparent)}
 .home .topInside{height:clamp(68px,10svh,97px);color:#fff3e5;justify-content:flex-start}
-.signature{width:clamp(98px,10vw,128px);filter:brightness(0) invert(1);opacity:.97}
 .srOnly{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .onStage .dock{color:#fff4e5;background:#3a1014ab;border:1px solid #ffe3c945}
 .onStage .menuBtn{background:#ffead71a}
@@ -53,7 +52,8 @@ button:active{scale:.98}
  .tone{animation:bloom .55s ease-out both}
  @keyframes bloom{from{opacity:.2}}
 }
-.wordmark{font-size:clamp(38px,11.3vw,52px);font-weight:550;letter-spacing:-.069em;line-height:1;white-space:nowrap;transform:scaleX(1.05);padding-right:.06em}
+.wordmark{width:clamp(150px,43vw,205px);min-height:44px}
+.wordmark svg{width:100%;height:auto}
 .return{position:absolute;left:var(--pad);width:40px;height:40px}
 .deskLinks{display:none}
 .eyebrow{font:700 10px/1.2 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.18em}
@@ -97,7 +97,7 @@ summary::-webkit-details-marker{display:none}
 details[open] svg:first-child{rotate:45deg}
 details p{max-width:720px;padding-bottom:20px;line-height:1.7;color:var(--muted)}
 footer{padding:42px var(--pad) calc(105px + var(--safe));background:#4f1020;color:#ffdddb;text-align:center}
-footer .wordmark{font-size:min(18vw,135px);margin:0 0 23px}
+footer .wordmark{width:min(100%,620px);margin:0 0 23px}
 footer small,.bottom,.footNav{max-width:720px;margin:auto}
 .footNav{flex-wrap:wrap;border-bottom:1px solid #fff4;padding-bottom:10px;gap:4px;font-size:12px}
 .footNav a,.bottom a{min-height:38px}

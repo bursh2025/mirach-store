@@ -31,18 +31,13 @@ import {questions} from '../data/discovery'
      </button>
    </div>
    <div id="hero">
-     <h2 aria-live="polite"><span data-heading>Коллекция</span><sup data-total>{products.length}</sup></h2>
-     <a class="closetLink" href="#wardrobe">В примерочную <Icon name="bag" size={16}/></a>
+     <h2 aria-live="polite">Коллекция<sup data-total>{products.length}</sup></h2>
      <div class="colors">
-       <p class="eyebrow" data-title aria-live="polite">Цвет дня</p>
+       <p class="eyebrow" data-title aria-live="polite">Цвет</p>
        <div class="swatches" role="group" aria-label="Выберите палитру">
          {fabrics.map((t,i)=><button data-tone={i} aria-label={t.name} title={t.name} aria-pressed="false"><span style={'background-color:'+t.ink}></span></button>)}
        </div>
      </div>
-   </div>
-   <div class="capsuleBand" hidden>
-    <a href="#colours"><span data-capsule-name></span><Icon name="up" size={15}/></a>
-    <button data-reset-capsule>Все модели <Icon name="x" size={14}/></button>
    </div>
    <Collection base="./"/>
  </section>

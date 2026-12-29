@@ -1,6 +1,7 @@
 ---
 import {products,brand,palettes,sizes,provisional,currency,fontCSS,frame,icons, type Product} from '../data/catalog'
 import Icon from './Icon.astro'
+import Wordmark from './Wordmark.astro'
 import premiereCSS from '../premiere.css?raw'
 import css from '../shop.css?raw'
 import logic from '../shop.js?raw'
@@ -110,11 +111,10 @@ const json=(data:unknown)=>JSON.stringify(data).replaceAll('<','\\u003c')
 {articleAnswers&&<script type="application/ld+json" is:inline set:html={json({'@context':'https://schema.org',...articleAnswers})}></script>}
 </head>
 <body class:list={[home?'home':'inner',p&&'productPage',isDemo&&'demo']}>
-{isDemo&&<aside class="demoNotice">Демо интерфейса · Цены условные · Заказы отключены</aside>}
 <header class="top">
   <div class="topInside">
     {!home&&<a href={group?'../../':p||article?'../':base} class="return" aria-label="Назад"><Icon name="prev"/></a>}
-    {home?<a class="signature" href={base}><img width="160" height="59" src="images/mi-ra-ch.webp" alt="MI.RA.CH. Couture"/></a>:<a class="wordmark" href={base} aria-label="MI.RA.CH. Главная">MI.RA.CH.</a>}
+    <Wordmark href={base}/>
     <div class="deskLinks"><a href={home?'#selection':base+'catalog/'}>Коллекция</a>
       <a href={base+'journal/'}>Журнал</a>
       <a href={home?'#boutique':base+'#boutique'}>Бутик</a>
@@ -128,7 +128,7 @@ const json=(data:unknown)=>JSON.stringify(data).replaceAll('<','\\u003c')
 </header>
 <main><slot/></main>
 <footer>
-  <a class="wordmark" href={base}>MI.RA.CH.</a>
+  <Wordmark href={base}/>
   <div class="footNav">
     <a href={base+'catalog/'}>Каталог</a><a href={base+'journal/'}>Журнал</a><a href={home?'#delivery':base+'#delivery'}>Доставка</a><a href={home?'#boutique':base+'#boutique'}>Бутик</a>
     {!isDemo&&<a href={brand.profile} rel="noreferrer" target="_blank">Instagram <Icon name="ne" size={14}/></a>}

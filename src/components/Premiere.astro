@@ -1,61 +1,25 @@
 ---
 import {fabrics} from '../data/atelier'
 import {byId} from '../data/catalog'
-import Icon from './Icon.astro'
-import show from '../premiere.js?raw'
-const look = byId('emerald-fringe')
+const initial=2
+const look=byId(fabrics[initial].look)
 ---
-<section id="colours" class="runway" aria-label="Показ коллекции" data-palette="petrol">
+<section id="colours" class="runway" aria-label="Показ коллекции" data-shade={initial}>
   <h1 class="srOnly">MI.RA.CH. Couture — женская одежда в Минске</h1>
   <div class="set" aria-hidden="true">
-    <div class="camera">
-      <div class="studio">
-        <img class="backdrop" src="studio/silk.webp" fetchpriority="high" alt=""/>
-        <div class="limelight"></div>
-        <div class="wordStage">
-          <!-- Фирменное начертание из показа бутика MI.RA.CH. в Galileo -->
-          <svg class="projection" viewBox="0 0 1430 224" preserveAspectRatio="none" fill-rule="evenodd" focusable="false">
-            <path style="--delay:0ms" d="M0 222V2h31l86 92 86-92h31v220h-46V77l-71 76-71-76v145Z"/>
-            <path style="--delay:65ms" d="M267 2h44v220h-44Z"/>
-            <circle style="--delay:130ms" cx="363" cy="199" r="23"/>
-            <path style="--delay:195ms" d="M412 2h74c55 0 83 26 83 68 0 34-18 55-48 65l64 87h-55l-60-81h-14v81h-44Zm44 41v58h31c23 0 37-11 37-29s-14-29-37-29Z"/>
-            <path style="--delay:260ms" d="M575 222 684 0h8l109 222h-49l-20-45h-88l-20 45Zm86-83h54l-27-61Z"/>
-            <circle style="--delay:325ms" cx="822" cy="199" r="23"/>
-            <path style="--delay:390ms" d="M1096 32l-29 34c-14-14-32-22-52-22-40 0-68 29-68 68s28 68 68 68c21 0 38-9 53-23l29 34c-23 23-51 33-84 33-66 0-113-47-113-112S947 0 1013 0c32 0 61 10 83 32Z"/>
-            <path style="--delay:455ms" d="M1139 2h45v89h95V2h45v220h-45v-89h-95v89h-45Z"/>
-            <circle style="--delay:520ms" cx="1390" cy="199" r="23"/>
-          </svg>
-        </div>
-        <div class="mannequin">
-          <div class="cast"></div>
-          <div class="figure"></div>
-        </div>
+    <div class="studio">
+      <img class="backdrop" src="studio/silk.webp" fetchpriority="high" alt=""/>
+      <div class="limelight"></div>
+      <div class="mannequin">
+        <div class="cast"></div>
+        <div class="figure"></div>
       </div>
     </div>
-    <div class="falloff"></div>
   </div>
   <button type="button" class="stage" data-quick={look.id} aria-label={'Выбрать размер · '+look.name}></button>
-  <button type="button" class="premiere-play" title="Повторить показ" aria-label="Повторить показ">
-    <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-      <path class="again" d="M3.5 10a8.6 8.6 0 1 1 1.1 6.7M3.5 5.2v5h5"/>
-      <path class="again" d="m10.5 8.9 5 3.1-5 3.1Z" stroke-width="1" fill="currentColor"/>
-      <path class="skip" d="M6 5.5V19l10-6.75L6 5.5Zm12 0V19"/>
-    </svg>
-  </button>
-  <h2 class="colourTitle">Цвет <i>дня</i></h2>
-  <div class="showbar">
-    <div class="silks" role="group" aria-label="Два оттенка для вашей капсулы">
-      <svg viewBox="0 0 400 72" preserveAspectRatio="none" aria-hidden="true"><path d="M-25 76 Q200 -8 425 76" fill="none" stroke="currentColor" stroke-width=".85"/></svg>
-      {fabrics.map((colour,i)=><button type="button" data-silk={i} style={'--swatch:'+colour.ink} aria-pressed={i===2} aria-label={colour.name} title={colour.name}><span></span></button>)}
-    </div>
-    <p data-pair aria-live="polite">Соедините два оттенка</p>
-    <button class="discover" type="button" data-capsule>Собрать капсулу <Icon name="next" size={24}/></button>
-    <div class="meet">
-     <a href="#wardrobe"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.8 7a2.35 2.35 0 1 1 2.3 2.4v2L2.5 17a1.2 1.2 0 0 0 .65 2.2h17.7a1.2 1.2 0 0 0 .65-2.2L12 11.4"/></svg>Бутик дома</a>
-     <button type="button" data-cinema="plum-fringe" data-first-film><Icon name="play" size={15}/>В движении</button>
-    </div>
-    <a href="#selection" class="allLooks">Вся коллекция <Icon name="down" size={16}/></a>
+  <div class="silks" role="group" aria-label="Выберите модель">
+    {fabrics.map((colour,i)=><button type="button" data-silk={i} style={'--swatch:'+colour.ink}
+      aria-pressed={i===initial} aria-label={colour.name+' · '+byId(colour.look).name} title={byId(colour.look).name}><span></span></button>)}
   </div>
 </section>
 <script type="application/json" id="fabrics" is:inline set:html={JSON.stringify(fabrics)}></script>
-<script is:inline set:html={'(()=>{\n'+show+'\n})()'}></script>

@@ -4,107 +4,27 @@
  if(!root||!rack)return
  const fabrics=colourGroups
  const dots=$$('[data-silk]',root)
- const hint=$('[data-pair]',root)
- const cloth=$('.silks',root)
  const preview=$('.stage',root)
- const capsule=$('.capsuleBand')
  const rail=$('.rail',rack)
  const hangers=$$('[data-hanger]',rail)
  const tray=$('.tray',rack)
  const n=hangers.length
- let focus=0, selected=[2], drag=null
- const names=()=>selected.map(i=>fabrics[i].name).join(' + ')
- function updateTones(){
-  const primary=selected.at(-1), secondary=selected[0]
-  const {look,ink}=fabrics[primary]
-  const product=find(look)
-  dots.forEach((b,i)=>b.setAttribute('aria-pressed',String(selected.includes(i))))
+ let focus=0
+ function choose(i){
+  if(root.dataset.shade===String(i))return
+  const {look,ink}=fabrics[i]
+  dots.forEach((b,index)=>b.setAttribute('aria-pressed',String(index===i)))
+  root.dataset.shade=i
   root.style.setProperty('--tone',ink)
-  root.style.setProperty('--echo',fabrics[secondary].ink)
-  root.dataset.shade=primary
   preview.dataset.quick=look
-  preview.setAttribute('aria-label','Выбрать размер · '+product.name)
-  const film=$('[data-first-film]')
-  film.dataset.cinema=product.clip?look:fabrics[primary].items.find(id=>find(id).clip)
-  hint.textContent=selected.length===2?names():'Добавьте второй оттенок'
+  preview.setAttribute('aria-label','Выбрать размер · '+find(look).name)
   document.body.style.setProperty('--show-colour',ink)
   if(document.body.classList.contains('onStage'))$('meta[name="theme-color"]').content=ink
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-   $('.mannequin',root).animate?.([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'})
  }
- function toggle(i){
-  if(selected.includes(i))selected=selected.length===2?selected.filter(j=>j!==i):selected
-  else selected=[selected.at(-1),i]
-  updateTones()
- }
- // A browser fling after a fast drag can consume the next tap on Android.
- for(const area of [cloth,rail])area.addEventListener('touchmove',e=>{
-  if(e.cancelable&&e.touches.length===1&&e.target.closest('[data-silk],[data-slot="0"]'))e.preventDefault()
+ dots.forEach((b,i)=>b.addEventListener('click',()=>choose(i)))
+ rail.addEventListener('touchmove',e=>{
+  if(e.cancelable&&e.touches.length===1&&e.target.closest('[data-slot="0"]'))e.preventDefault()
  },{passive:false})
- let ignoreClick=0
- cloth.addEventListener('pointerdown',e=>{
-  const b=e.target.closest('[data-silk]')
-  if(!b||!e.isPrimary||e.button!==0)return
-  ignoreClick=0
-  drag={b,id:e.pointerId,x:e.clientX,y:e.clientY}
-  b.setPointerCapture?.(e.pointerId)
- })
- cloth.addEventListener('pointermove',e=>{
-  if(!drag||drag.id!==e.pointerId)return
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
-  if(!drag.moved&&Math.hypot(dx,dy)<8)return
-  drag.moved=true
-  drag.b.classList.add('carried')
-  drag.b.style.transform='translate('+dx+'px,'+dy+'px)'
-  drag.over=dots.find(b=>{
-   const r=b.getBoundingClientRect()
-   return b!==drag.b&&e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top-24&&e.clientY<=r.bottom+24
-  })
-  for(const b of dots)b.classList.toggle('overSilk',drag.over===b)
- })
- function settle(e){
-  if(!drag||drag.id!==e.pointerId)return
-  const {b,over,moved}=drag
-  drag=null
-  b.style.transform=''
-  b.classList.remove('carried')
-  dots.forEach(d=>d.classList.remove('overSilk'))
-  if(moved){
-   ignoreClick=performance.now()+500
-   if(over&&e.type==='pointerup'){
-    selected=[+b.dataset.silk,+over.dataset.silk]
-    updateTones()
-   }
-  }
- }
- for(const type of ['pointerup','pointercancel','lostpointercapture'])cloth.addEventListener(type,settle)
- dots.forEach((b,i)=>b.addEventListener('click',e=>{
-  if(!e.detail||performance.now()>=ignoreClick)toggle(i)
- }))
- $('[data-reset-capsule]').onclick=()=>filterCollection()
- $('[data-capsule]').addEventListener('click',()=>{
-  if(selected.length===1){
-   selected=[selected[0]===1?2:1,selected[0]]
-   updateTones()
-  }
-  const ids=selected.flatMap(i=>fabrics[i].items)
-  const main=fabrics[selected.at(-1)]
-  filterCollection('Все',-1,ids)
-  const grid=$('[data-collection]')
-  for(const i of selected)grid.prepend($('[data-id="'+fabrics[i].look+'"]',grid))
-  document.body.style.setProperty('--ink',main.ink)
-  document.body.style.setProperty('--bloom',main.bloom)
-  $('[data-cat="Все"]').setAttribute('aria-pressed','false')
-  $('[data-heading]').textContent='Капсула'
-  $('[data-capsule-name]').textContent=names()
-  capsule.hidden=false
-  hero.classList.add('inCapsule')
-  const highlight=$('[data-first-film]').dataset.cinema
-  $('.motionGuide [data-cinema]').dataset.cinema=highlight
-  const nearby=hangers.findIndex(b=>main.items.includes(b.dataset.hanger))
-  if(nearby>=0)position(nearby)
-  hero.scrollIntoView({block:'start'})
- })
  function position(next){
   focus=(next+n)%n
   for(const [i,b] of hangers.entries()){

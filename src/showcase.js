@@ -1,7 +1,7 @@
 // A tap opens the product. Holding it lifts a preview out of any scrolling
 // gallery without changing the product link, the current slide or the page.
 function setupShowcase(){
- let active, gesture, suppressed, returning
+ let active, gesture, suppressed, returning, primed
  const holdMs=245
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const cancelHold=()=>{
@@ -63,7 +63,7 @@ function setupShowcase(){
   const film=r=>fit(r,video.videoWidth,video.videoHeight,filmFocus)
   const canvas=$('canvas',frame)
   const ctx=canvas.getContext('2d',{alpha:false})
-  // Extend the current colours softly into the margins. Only one video decodes.
+  // Tint once from the cover. Avoid a synchronous video frame readback on iOS.
   function tint(media){
    try{ctx?.drawImage(media,0,0,canvas.width,canvas.height)}catch{/* A missing tint should never block video. */}
   }
@@ -75,8 +75,6 @@ function setupShowcase(){
    poster.animate([{transform:original(origin)},{transform:'none'}],open)
   }
   state.reveal=()=>{
-   // A single colour sample avoids GPU readbacks during playback.
-   tint(video)
    const time=opening?.currentTime||0
    if(motion&&time<open.duration){
     const zoom=video.animate([{transform:film(origin)},{transform:'none'}],open)
@@ -122,7 +120,15 @@ function setupShowcase(){
   if(animate&&state.collapse)state.collapse()
   else dispose(state)
  }
+ function clearPrime(){
+  if(!primed)return
+  clearTimeout(primed.expiry)
+  primed.video.removeAttribute('src')
+  primed.video.load()
+  primed=null
+ }
  function dismiss(){
+  clearPrime()
   cancelHold()
   stop()
   dispose(returning)
@@ -210,10 +216,17 @@ function setupShowcase(){
    catch(err){failedPlay(err)}
   }
   video.addEventListener('error',()=>failedPlay(video.error))
-  video.addEventListener('waiting',()=>{if(alive())loading(true)})
+  video.addEventListener('waiting',()=>{
+   if(!alive())return
+   loading(true)
+   if(started){
+    clearTimeout(state.watch)
+    state.watch=setTimeout(()=>failedPlay(),8000)
+   }
+  })
   video.addEventListener('playing',()=>{
    if(!alive())return
-   if(started)return loading(false)
+   if(started){clearTimeout(state.watch);return loading(false)}
    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(showFrame)
    else showFrame()
   })
@@ -245,22 +258,22 @@ function setupShowcase(){
   if(video.error)failedPlay(video.error)
   else start()
  }
- function begin(picture,trigger,area,id,point,isTouch,downAt){
+ function begin(picture,trigger,id,point,isTouch,downAt){
   cancelHold()
-  if(area!==trigger||active?.picture!==picture)stop()
+  stop()
   suppressed=null
   const press=gesture={picture,id,x:point.clientX,y:point.clientY,isTouch,downAt}
   // Don't request a single MP4 on page load or while swiping the catalogue.
   if(!navigator.connection?.saveData){
    press.warm=setTimeout(()=>{
     if(gesture===press&&!press.held)press.video=makeVideo(picture)
-   },115)
+   },85)
   }
   press.timer=setTimeout(()=>{
    if(press!==gesture)return
    press.held=true
    suppressed=press
-   if(id!=null)try{area.setPointerCapture(id)}catch{}
+   if(id!=null)try{picture.setPointerCapture(id)}catch{}
    const prepared=press.video
    press.video=null
    play(picture,trigger,true,prepared)
@@ -284,41 +297,53 @@ function setupShowcase(){
  for(const picture of $$('.pic[data-clip],.motionFrame[data-clip]')){
   const trigger=picture.nextElementSibling
   if(!trigger?.matches('.detailPlay'))continue
-  for(const area of [picture,trigger]){
-   area.addEventListener('pointerdown',e=>{
-    if(e.button!==0||!e.isPrimary){dismiss();return}
-    begin(picture,trigger,area,e.pointerId,e,e.pointerType==='touch',e.timeStamp)
-   })
-   area.addEventListener('touchstart',e=>{
-    if(e.touches.length!==1){dismiss();return}
-    const finger=e.changedTouches[0]
-    if(!finger)return
-    if(gesture?.picture!==picture)begin(picture,trigger,area,null,finger,true,e.timeStamp)
-    gesture.touchId=finger.identifier
-   },{passive:true})
-   area.addEventListener('touchmove',e=>{
-    if(gesture?.picture!==picture)return
-    if(gesture.held){
-     if(e.cancelable)e.preventDefault()
-    }else if(e.touches[0])move(e.touches[0])
-   },{passive:false})
-   area.addEventListener('contextmenu',e=>{
-    if(gesture?.picture===picture||suppressed?.picture===picture)e.preventDefault()
-   })
-   area.addEventListener('click',e=>{
-    if(suppressed?.picture===picture&&(e.detail||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents)){
-     e.preventDefault()
-     e.stopPropagation()
-     suppressed=null
-    }else if(area===trigger){
-     if(active?.picture===picture)stop()
-     else play(picture,trigger,false)
-    }
-   })
-   area.addEventListener('pointerleave',e=>{
-    if(e.pointerType==='mouse'&&gesture?.picture===picture&&!gesture.held)cancelHold()
-   })
-  }
+  // A Play button is never a press-and-hold surface. Start fetching on
+  // contact, then use the same element in the trusted click (also keyboard).
+  trigger.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary||e.button!==0||active?.picture===picture||navigator.connection?.saveData)return
+   primed={picture,video:makeVideo(picture),expiry:setTimeout(clearPrime,3000)}
+  })
+  trigger.addEventListener('pointercancel',clearPrime)
+  trigger.addEventListener('contextmenu',e=>e.preventDefault())
+  trigger.addEventListener('click',()=>{
+   if(active?.picture===picture)return stop()
+   let prepared
+   if(primed?.picture===picture){
+    clearTimeout(primed.expiry)
+    prepared=primed.video
+    primed=null
+   }
+   play(picture,trigger,false,prepared)
+  })
+  picture.addEventListener('pointerdown',e=>{
+   if(e.button!==0||!e.isPrimary){dismiss();return}
+   begin(picture,trigger,e.pointerId,e,e.pointerType==='touch',e.timeStamp)
+  })
+  picture.addEventListener('touchstart',e=>{
+   if(e.touches.length!==1){dismiss();return}
+   const finger=e.changedTouches[0]
+   if(!finger)return
+   if(gesture?.picture!==picture)begin(picture,trigger,null,finger,true,e.timeStamp)
+   gesture.touchId=finger.identifier
+  },{passive:true})
+  picture.addEventListener('touchmove',e=>{
+   if(gesture?.picture!==picture)return
+   if(gesture.held){
+    if(e.cancelable)e.preventDefault()
+   }else if(e.touches[0])move(e.touches[0])
+  },{passive:false})
+  picture.addEventListener('contextmenu',e=>{
+   if(gesture?.picture===picture||suppressed?.picture===picture)e.preventDefault()
+  })
+  picture.addEventListener('click',e=>{
+   if(suppressed?.picture!==picture||!(e.detail||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents))return
+   e.preventDefault()
+   e.stopPropagation()
+   suppressed=null
+  })
+  picture.addEventListener('pointerleave',e=>{
+   if(e.pointerType==='mouse'&&gesture?.picture===picture&&!gesture.held)cancelHold()
+  })
  }
  document.addEventListener('pointermove',e=>{
   if(gesture?.id===e.pointerId)move(e)
@@ -339,6 +364,7 @@ function setupShowcase(){
  document.addEventListener('touchend',endTouch,true)
  document.addEventListener('touchcancel',endTouch,true)
  document.addEventListener('pointerdown',e=>{
+  clearPrime()
   dispose(returning)
   if(active&&!active.trigger.contains(e.target))dismiss()
  },true)

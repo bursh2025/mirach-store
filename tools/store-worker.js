@@ -11,7 +11,7 @@ self.addEventListener('install',event=>{
     async function fill(){
       while(queue.length)await cache.add(new Request(queue.shift(),{cache:'no-cache',priority:'low'}))
     }
-    await Promise.all([fill(),fill(),fill()])
+    await Promise.all([fill(),fill()])
     await self.skipWaiting()
   })())
 })
@@ -34,6 +34,26 @@ async function partialClip(response,range){
   if(!match||(!match[1]&&!match[2]))return response
   const length=Number(response.headers.get('Content-Length'))
   const stream=length>0&&!response.headers.has('Content-Encoding')
+  // WebKit checks the first two bytes before requesting playback. If a
+  // static host ignores Range, read just this prefix from the streamed 200.
+  if(stream&&length>=2&&range==='bytes=0-1'&&response.body){
+    const reader=response.body.getReader()
+    const probe=new Uint8Array(2)
+    let offset=0
+    try{
+      while(offset<2){
+        const {value,done}=await reader.read()
+        if(done)throw Error('Incomplete video')
+        const chunk=value.subarray(0,2-offset)
+        probe.set(chunk,offset)
+        offset+=chunk.length
+      }
+    }finally{reader.cancel().catch(()=>{})}
+    return new Response(probe,{status:206,headers:{
+      'Accept-Ranges':'bytes','Content-Type':'video/mp4',
+      'Content-Length':'2','Content-Range':'bytes 0-1/'+length
+    }})
+  }
   // An open-ended request at offset zero needs no copy or blob conversion.
   const body=stream && range==='bytes=0-' ? response.body : await response.blob()
   const size=body===response.body ? length : body.size

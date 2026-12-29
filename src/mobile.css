@@ -26,7 +26,7 @@
  .productPage .dock :is(.menuBtn,.styleNav,[data-go=saved]){display:none}
  .productPage .dock button{width:40px}
  .productPage .topInside{height:64px}
- .productPage .topInside .wordmark{font-size:clamp(29px,8.5vw,36px)}
+ .productPage .topInside .wordmark{width:clamp(120px,39vw,175px)}
  .productPage .return{left:10px}
  .productPage .buyBar{
   position:fixed;bottom:calc(10px + var(--safe));left:50%;translate:-50% 0;
@@ -107,7 +107,7 @@
 .pic>img{pointer-events:none}
 .clipHint{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:clamp(11px,3vw,13px);line-height:1.35;margin:-9px 0 15px}
 .clipHint svg{fill:currentColor}
-.detailPlay{position:absolute;top:4px;left:3px;width:40px;height:40px;color:#fff;isolation:isolate;border-radius:50%}
+.detailPlay{position:absolute;top:4px;left:3px;width:44px;height:44px;color:#fff;isolation:isolate;border-radius:50%}
 .detailPlay::before{content:'';position:absolute;inset:7px;background:#2815116b;backdrop-filter:blur(5px);border:1px solid #fff6;z-index:-1;border-radius:50%}
 .detailPlay svg{stroke-width:1.75}
 [data-clip]+.detailPlay svg{fill:currentColor;stroke-width:1}

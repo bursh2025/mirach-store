@@ -41,10 +41,6 @@ function feedback(text){
  notice=setTimeout(()=>{t.classList.remove('visible');t.textContent=''},1950)
 }
 function filterCollection(category='Все',i=-1,selection=null){
- if(hero?.classList.contains('inCapsule')){
-  const grid=$('[data-collection]')
-  for(const p of products)grid.append($('[data-id="'+p.id+'"]',grid))
- }
  const palette=colourGroups[i]
  tone=i
  const ids=palette?.items||selection
@@ -60,12 +56,9 @@ function filterCollection(category='Все',i=-1,selection=null){
  const strip=$('.motionGuide [data-cinema]')
  strip.hidden=!firstVideo
  if(firstVideo)strip.dataset.cinema=firstVideo.closest('.card').dataset.id
- $('[data-heading]',hero).textContent='Коллекция'
- $('.capsuleBand').hidden=true
- hero.classList.remove('inCapsule')
  document.body.style.setProperty('--ink',palette?.ink||'')
  document.body.style.setProperty('--bloom',palette?.bloom||'')
- $('[data-title]',hero).textContent=palette?.name||'Цвет дня'
+ $('[data-title]',hero).textContent=palette?.name||'Цвет'
  $('[data-total]',hero).textContent=count
  $$('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tone===tone)))
  if(palette||category==='Все')$('.filters').scrollLeft=0

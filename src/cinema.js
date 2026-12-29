@@ -70,6 +70,7 @@
    const live=()=>v===video&&stage.open
    v.muted=v.defaultMuted=v.playsInline=true
    v.setAttribute('webkit-playsinline','')
+   v.preload='auto'
    v.disablePictureInPicture=true
    v.setAttribute('aria-hidden','true')
    v.poster=base+'images/'+p.photo+'.webp'
@@ -82,20 +83,24 @@
    get('.filmStrip img').src=base+'film/'+p.id+'.webp'
    number.textContent=(films.indexOf(p)+1)+' / '+films.length
    screen.replaceChildren(v)
-   let target=start||null,lastPosition=-1
+   let target=start||null,lastPosition=-1,scrub
    function paint(fraction){
     const position=Math.round(clamp(fraction)*1000)
     if(position===lastPosition)return
     lastPosition=position
     slider.value=position
     strip.style.setProperty('--position',position/10+'%')
-    strip.style.setProperty('--frame',Math.min(6,Math.floor(position*7/1000)))
-    timing.textContent=v.duration?clock(fraction*v.duration)+' / '+clock(Math.round(v.duration)):'0:00'
-    slider.setAttribute('aria-valuetext',timing.textContent)
+    const frame=String(Math.min(6,Math.floor(position*7/1000)))
+    if(strip.style.getPropertyValue('--frame')!==frame)strip.style.setProperty('--frame',frame)
+    const label=v.duration?clock(fraction*v.duration)+' / '+clock(Math.round(v.duration)):'0:00'
+    if(timing.textContent!==label){
+     timing.textContent=label
+     slider.setAttribute('aria-valuetext',label)
+    }
    }
    function track(){
     if(!live()||v.paused)return
-    if(target===null&&v.duration)paint(v.currentTime/v.duration)
+    if(target===null&&!v.seeking&&v.duration)paint(v.currentTime/v.duration)
     anim=requestAnimationFrame(track)
    }
    function playing(on){
@@ -129,13 +134,36 @@
     target=null
     v.currentTime=time
    }
-   slider.oninput=()=>{
-    v.pause()
-    target=slider.valueAsNumber/1000
-    paint(target)
+   function moveTo(fraction){
+    const value=clamp(fraction)
+    if(Math.round(value*1000)===lastPosition)return
+    target=value
+    paint(value)
     seek()
    }
-   slider.onpointerdown=()=>v.pause()
+   // Keyboard and assistive controls keep native range input. Track pointer
+   // coordinates directly as WebKit can emit only the first input in a drag.
+   slider.oninput=()=>{if(!scrub)moveTo(slider.valueAsNumber/1000)}
+   function slide(e){
+    if(scrub?.id===e.pointerId)moveTo((e.clientX-scrub.left)/scrub.width)
+   }
+   slider.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return
+    e.preventDefault()
+    const {left,width}=slider.getBoundingClientRect()
+    scrub={id:e.pointerId,left,width,resume:!v.paused}
+    v.pause()
+    slider.setPointerCapture?.(e.pointerId)
+    slide(e)
+   }
+   slider.onpointermove=slide
+   slider.onpointerup=slider.onpointercancel=slider.onlostpointercapture=e=>{
+    if(scrub?.id!==e.pointerId)return
+    if(e.type==='pointerup')slide(e)
+    const {resume}=scrub
+    scrub=null
+    if(resume&&live()&&!document.hidden)play()
+   }
    control.onclick=()=>v.paused?play():v.pause()
    v.onloadedmetadata=()=>{
     if(!live())return
@@ -150,7 +178,7 @@
    }
    v.onplaying=()=>{if(live()){loading(false);playing(true)}}
    v.onwaiting=()=>{if(live()&&!v.paused)loading(true)}
-   v.onpause=()=>{if(live()){loading(false);playing(false)}}
+   v.onpause=()=>{if(live()&&v.paused){loading(false);playing(false)}}
    v.onended=()=>{if(live()&&!document.hidden){v.currentTime=0;play()}}
    v.onerror=error
    v.src=base+p.clip

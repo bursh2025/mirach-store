@@ -8,7 +8,7 @@ const {product:p,base='./',eager=false}=Astro.props
   <a class="pic" data-clip={p.clip?base+p.clip:undefined} style={p.clip?'--framing:'+p.alignment+'%':undefined} href={base+p.url} aria-label={p.name}>
     <img draggable="false" src={frame(base,p.photo)} width="480" height="640" alt={p.photos[0].alt} loading={eager?'eager':'lazy'}/>
   </a>
-  {p.clip&&<button class="detailPlay" type="button" aria-label={'Видео · '+p.name} aria-pressed="false" title="Удерживайте для видео во весь экран. Нажмите для просмотра в карточке."><Icon name="play" size={14}/></button>}
+  {p.clip&&<button class="detailPlay" type="button" aria-label={'Видео · '+p.name} aria-pressed="false" title="Нажмите для просмотра в карточке. Удерживайте фото для полного экрана."><Icon name="play" size={14}/></button>}
   <button class="heart" data-fav={p.id} aria-label={'Сохранить · '+p.name} aria-pressed="false"><Icon name="fav" size={18}/></button>
   <div class="cardCaption">
     <a href={base+p.url}>{p.name}</a>
