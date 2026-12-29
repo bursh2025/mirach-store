@@ -1,25 +1,29 @@
 ---
 import {fabrics} from '../data/atelier'
 import {byId} from '../data/catalog'
-const initial=2
+import Icon from './Icon.astro'
+const initial=0
 const look=byId(fabrics[initial].look)
 ---
-<section id="colours" class="runway" aria-label="Показ коллекции" data-shade={initial}>
-  <h1 class="srOnly">MI.RA.CH. Couture — женская одежда в Минске</h1>
-  <div class="set" aria-hidden="true">
-    <div class="studio">
-      <img class="backdrop" src="studio/silk.webp" fetchpriority="high" alt=""/>
-      <div class="limelight"></div>
-      <div class="mannequin">
-        <div class="cast"></div>
-        <div class="figure"></div>
-      </div>
-    </div>
+<section id="colours" class="runway" aria-labelledby="collectionTitle" data-shade={initial}>
+  <img class="backdrop" src="premiere/organza.webp" width="1672" height="941" fetchpriority="high" alt=""/>
+  <div class="coverCopy">
+    <p class="coverKicker">Лимитированные коллекции</p>
+    <h1 id="collectionTitle">Женская <span>одежда</span> <i>в Минске</i></h1>
+    <a class="collectionLink" href="#selection"><span class="longLabel">Смотреть коллекцию</span><span class="shortLabel">К коллекции</span> <Icon name="next" size={21}/></a>
   </div>
-  <button type="button" class="stage" data-quick={look.id} aria-label={'Выбрать размер · '+look.name}></button>
-  <div class="silks" role="group" aria-label="Выберите модель">
-    {fabrics.map((colour,i)=><button type="button" data-silk={i} style={'--swatch:'+colour.ink}
-      aria-pressed={i===initial} aria-label={colour.name+' · '+byId(colour.look).name} title={byId(colour.look).name}><span></span></button>)}
+  <button type="button" class="stage" data-quick={look.id} aria-label={'Выбрать размер · '+look.name}>
+    <span class="mannequin" aria-hidden="true">
+      <span class="cast"></span>
+      <span class="figure"></span>
+    </span>
+  </button>
+  <div class="lookPicker">
+    <p id="lookPrompt">Выберите образ</p>
+    <div class="silks" role="group" aria-labelledby="lookPrompt">
+      {fabrics.map((colour,i)=><button type="button" data-silk={i} style={'--swatch:'+colour.ink}
+        aria-pressed={i===initial} aria-label={colour.name+' · '+byId(colour.look).name} title={byId(colour.look).name}><span></span></button>)}
+    </div>
   </div>
 </section>
 <script type="application/json" id="fabrics" is:inline set:html={JSON.stringify(fabrics)}></script>

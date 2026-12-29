@@ -38,8 +38,8 @@ const current=site&&site+Astro.url.pathname
 const href=(path:string)=>(site?site+'/':base)+path
 const absolute=(key:string)=>frame(href(''),key)
 const coverStory=article||(journal?articles[0]:undefined)
-const cover=coverStory?journalCover(coverStory):p?.photo||group?.items[0]?.photo||'runway-light-wide'
-const coverAlt=coverStory?journalAlt(coverStory):p?.name||group?.items[0]?.name||brand.name
+const cover=home?'claret-arrival':coverStory?journalCover(coverStory):p?.photo||group?.items[0]?.photo||'runway-light-wide'
+const coverAlt=home?'Винный брючный костюм MI.RA.CH. Couture':coverStory?journalAlt(coverStory):p?.name||group?.items[0]?.name||brand.name
 const collection=group?.items||products
 const category=group||categories.find(c=>c.name===p?.category)
 const breadcrumb=[
@@ -92,7 +92,7 @@ const json=(data:unknown)=>JSON.stringify(data).replaceAll('<','\\u003c')
 {home&&<link rel="preload" as="image" href="premiere/stars.webp" fetchpriority="high"/>}
 <title>{title}</title>
 <meta name="description" content={summary}/>
-<meta name="theme-color" content={home?'#001c18':'#fffaf5'}/>
+<meta name="theme-color" content={home?'#f5e6d3':'#fffaf5'}/>
 {(isDemo||provisional||!site)&&<meta name="robots" content="noindex,follow"/>}
 {current&&<link rel="canonical" href={current}/>}
 <meta property="og:type" content={article?"article":"website"}/>

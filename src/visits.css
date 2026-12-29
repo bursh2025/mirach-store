@@ -72,42 +72,38 @@
  .deliveryAction p{margin-top:9px}
 }
 
-/* Matching entries to home fitting and the boutique below the runway. */
-#selection{padding-top:clamp(14px,3vw,26px)}
-.visitBanners{
- display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(8px,2.1vw,20px);
- margin:0 0 clamp(20px,4.5vw,36px);
+/* Keep the address and home fitting visible before opening the details. */
+#selection{padding-top:clamp(24px,4vw,62px)}
+.visitBanners{color:#501328;background:#fffaf4;border-bottom:1px solid #5b152424}
+.visitInner{display:grid;grid-template-columns:1fr 1fr;width:min(90%,1250px);margin:auto;padding:clamp(17px,2vw,30px) 0}
+.visitInner a{gap:clamp(13px,1.65vw,30px);min-height:60px}
+.visitInner a:first-child{padding-right:clamp(24px,5vw,78px)}
+.visitInner a+a{border-left:1px solid #5b152439;padding-left:clamp(24px,5vw,78px)}
+.visitInner strong,.visitInner small{display:block}
+.visitInner strong{font:600 clamp(21px,1.9vw,31px)/1.07 var(--serif);letter-spacing:-.025em}
+.visitInner small{font-size:clamp(13px,1.02vw,16px);line-height:1.45;color:#664444;margin-top:5px}
+.visitInner svg{stroke-width:1.4}
+.visitInner svg:last-child{margin-left:auto;transition:transform .2s}
+@media(hover:hover){.visitInner a:hover svg:last-child{transform:translate(3px,-3px)}}
+@media(max-width:1099px){.visitHours{display:none}}
+@media(max-width:849px){
+ .visitInner{grid-template-columns:1fr;width:auto;margin-inline:var(--cover-pad);padding:0}
+ .visitInner a{min-height:65px;gap:14px;padding-block:10px}
+ .visitInner a:first-child{padding-right:0}
+ .visitInner a+a{padding-left:0;border:0;border-top:1px solid #5b152424}
+ .visitInner strong{font-size:clamp(19px,4.9vw,23px)}
+ .visitInner small{font-size:clamp(12.5px,3.35vw,14px);margin-top:2px}
+ .visitInner svg:first-child{width:25px;height:25px}
 }
-.visitBanners button{
- --photo:clamp(34px,11vw,74px);
- position:relative;overflow:hidden;min-width:0;min-height:clamp(56px,15vw,68px);
- padding:8px clamp(6px,1.9vw,13px) 8px var(--photo);
- background:linear-gradient(110deg,#4b0d1d 30%,#691b2e);color:#fff8ee;border-radius:14px;
- font-size:clamp(12px,3.5vw,15px);font-weight:620;letter-spacing:-.02em;line-height:1.26;
- justify-content:flex-start;text-align:left;gap:3px;transition:scale .18s;
+@media(max-width:359px){
+ .visitInner a{gap:10px}
+ .visitInner small{font-size:11.5px}
+ .visitInner svg:first-child{width:22px}
 }
-.visitBanners img{
- position:absolute;left:0;top:0;width:var(--photo);height:100%;object-position:center 45%;
- mask-image:linear-gradient(to right,#000 54%,transparent);
-}
-.visitBanners span span{display:block}
-.visitBanners small{display:none}
-.visitBanners svg{
- margin-left:auto;border:1px solid #fff4e56b;border-radius:50%;width:clamp(21px,5.9vw,29px);height:auto;aspect-ratio:1;
- padding:clamp(3px,1vw,5px);transition:transform .25s,background .25s;
-}
-@media(hover:hover){
- .visitBanners button:hover svg{transform:translateY(-2px);background:#fff8ee21}
-}
-@media(min-width:650px){
- .visitBanners{grid-template-columns:1fr 1fr}
- .visitBanners button{--photo:clamp(70px,11vw,138px);font-size:clamp(14px,1.9vw,17px)}
- .visitBanners span span{display:inline}
-}
-@media(min-width:950px){
- .visitBanners button{min-height:76px;padding-right:18px}
- .visitBanners small{display:block;color:#f6ddd5;font-size:13px;font-weight:500;margin-top:5px}
- .visitBanners svg{width:32px;padding:6px}
+
+@media(max-width:679px) and (max-height:620px) and (orientation:portrait){
+ .visitInner a{padding-block:7px;min-height:58px}
+ .visitInner strong{font-size:18px}
 }
 
 /* Keep the actions in reach even when the map or the steps need to scroll. */

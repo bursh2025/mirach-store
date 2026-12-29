@@ -21,9 +21,6 @@ button:active{scale:.98}
 .home .top{background:linear-gradient(#1300026b,transparent)}
 .home .topInside{height:clamp(68px,10svh,97px);color:#fff3e5;justify-content:flex-start}
 .srOnly{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.onStage .dock{color:#fff4e5;background:#3a1014ab;border:1px solid #ffe3c945}
-.onStage .menuBtn{background:#ffead71a}
-.onStage [data-count]:not(:empty),.home .deskLinks [data-count]:not(:empty){background:#ffe5cb;color:#450c19}
 #hero{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;touch-action:pan-y}
 #hero h2{display:flex;align-items:flex-start;gap:8px;font-size:clamp(36px,10.2vw,70px)}
 #hero sup{font:600 13px/1 Manrope,sans-serif;letter-spacing:0;margin-top:.62em}

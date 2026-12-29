@@ -12,14 +12,11 @@
  let focus=0
  function choose(i){
   if(root.dataset.shade===String(i))return
-  const {look,ink}=fabrics[i]
+  const {look}=fabrics[i]
   dots.forEach((b,index)=>b.setAttribute('aria-pressed',String(index===i)))
   root.dataset.shade=i
-  root.style.setProperty('--tone',ink)
   preview.dataset.quick=look
   preview.setAttribute('aria-label','Выбрать размер · '+find(look).name)
-  document.body.style.setProperty('--show-colour',ink)
-  if(document.body.classList.contains('onStage'))$('meta[name="theme-color"]').content=ink
  }
  dots.forEach((b,i)=>b.addEventListener('click',()=>choose(i)))
  rail.addEventListener('touchmove',e=>{

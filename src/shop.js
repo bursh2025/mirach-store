@@ -64,16 +64,6 @@ function filterCollection(category='Все',i=-1,selection=null){
  if(palette||category==='Все')$('.filters').scrollLeft=0
 }
 if(hero){
- const runway=$('.runway')
- const updateDock=()=>{
-  const onStage=runway.getBoundingClientRect().bottom>=innerHeight-105
-  if(onStage===document.body.classList.contains('onStage'))return
-  document.body.classList.toggle('onStage',onStage)
-  $('meta[name="theme-color"]').content=onStage?document.body.style.getPropertyValue('--show-colour')||'#001c18':'#fffaf4'
- }
- updateDock()
- addEventListener('scroll',updateDock,{passive:true})
- addEventListener('resize',updateDock)
  hero.addEventListener('touchstart',e=>{slideX=e.touches[0].clientX;slideY=e.touches[0].clientY},{passive:true})
  hero.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-slideX,y=e.changedTouches[0].clientY-slideY;if(Math.abs(x)>46&&Math.abs(x)>Math.abs(y)*1.6)filterCollection('Все',(tone+1+(x<0?1:-1)+colourGroups.length+1)%(colourGroups.length+1)-1)},{passive:true})
 }
@@ -225,6 +215,7 @@ document.addEventListener('click',e=>{
   document.dispatchEvent(new CustomEvent('mirach:fitted',{detail:{id,size}}))
  }else basket()
  }
+ if(d.go==='boutiqueInfo'||d.go==='deliveryInfo')e.preventDefault()
  if(d.go)go(d.go)
 })
 })()

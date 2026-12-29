@@ -1,6 +1,6 @@
 # MI.RA.CH. Couture
 
-Адаптивная витрина на Astro с выбором модели на подиуме, видео по нажатию и удержанию, подбором образов, примерочной, картой и журналом.
+Адаптивная витрина на Astro с выбором образа на первом экране, видео по нажатию и удержанию, подбором образов, примерочной, картой и журналом.
 
 [Открыть демонстрацию интерфейса](https://bursh2025.github.io/mirach-store/)
 
@@ -23,7 +23,13 @@ npm run dev
 
 ## Проверки после сборки
 
-При доступном Playwright выполните `node tools/verify-premiere.cjs` для проверки подиума и `node tools/verify-mobile-video.cjs chromium webkit` для проверки просмотра роликов. Перемотку при воспроизведении и на паузе проверяет команда `node tools/verify-studio.cjs chromium webkit`. Установленные браузеры можно указать через CHROMIUM_PATH и WEBKIT_PATH. Для проверки видеокеша задайте VIDEO_TEST=ranges, для длинных удержаний и быстрых повторов используйте VIDEO_TEST=long.
+При доступном Playwright выполните `node tools/verify-premiere.cjs` для проверки обложки и `node tools/verify-mobile-video.cjs chromium webkit` для проверки просмотра роликов. Перемотку при воспроизведении и на паузе проверяет команда `node tools/verify-studio.cjs chromium webkit`. Установленные браузеры можно указать через CHROMIUM_PATH и WEBKIT_PATH. Для проверки видеокеша задайте VIDEO_TEST=ranges, для длинных удержаний и быстрых повторов используйте VIDEO_TEST=long.
+
+## Первый экран
+
+Заголовок H1 и стартовый образ находятся в [Premiere.astro](src/components/Premiere.astro), пять вариантов заданы в [atelier.ts](src/data/atelier.ts). Заголовок страницы, описание для поиска и блок под обложкой редактируются в [index.astro](src/pages/index.astro). Адрес и этаж берутся из [catalog.ts](src/data/catalog.ts). Сведения о фоне и источниках собраны в [docs/sources.md](docs/sources.md).
+
+После сборки команда `node tools/verify-premiere.cjs` проверяет 17 размеров экрана, метаданные, выбор всех пяти образов, карту, доставку и переход с клавиатуры в Chromium и WebKit. Браузеры задаются переменными CHROMIUM_PATH и WEBKIT_PATH. Действующий режим noindex сохранён для демонстрационной сборки.
 
 ## Повтор видео
 

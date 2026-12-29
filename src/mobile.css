@@ -2,7 +2,6 @@
 .deskLinks .styleNav{width:auto;padding-inline:9px;gap:6px}
 .styleRow{font-weight:700}
 .dock .styleNav{border-radius:50%;background:#8124440b}
-.onStage .dock .styleNav{background:#ffead710}
 @media(max-width:390px){
  .dock .menuBtn{padding-inline:13px;font-size:13px;gap:6px}
  .dock button{width:44px}
