@@ -824,6 +824,64 @@ const draft = {type:'fit'}
 function request(){ basket() }
 
 ;
+// WebKit can load media outside the service worker. Keep the actual decoder
+// and its buffered source for recent clips, even when the overlay goes away.
+const clipCache=(()=>{
+ const idle=new Map()
+ const limit=3
+ function discard(video){
+  video.removeAttribute('src')
+  video.load()
+ }
+ function acquire(src){
+  const key=new URL(src,document.baseURI).href
+  const previous=idle.get(key)
+  idle.delete(key)
+  const reused=!!previous&&!previous.error
+  if(previous&&!reused)discard(previous)
+  const video=reused?previous:document.createElement('video')
+  if(!reused){
+   video.muted=video.defaultMuted=video.playsInline=true
+   video.setAttribute('playsinline','')
+   video.setAttribute('webkit-playsinline','')
+   video.setAttribute('aria-hidden','true')
+   video.disablePictureInPicture=true
+   video.disableRemotePlayback=true
+   video.preload='auto'
+   video.src=src
+  }
+  // The card, long press and cinema each own their listeners only while
+  // they hold this player. No callbacks from a previous view survive reuse.
+  const events=new AbortController()
+  function on(type,fn){
+   video.addEventListener(type,fn,{signal:events.signal})
+  }
+  function release(keep=reused){
+   if(events.signal.aborted)return
+   events.abort()
+   video.pause()
+   video.getAnimations?.().forEach(animation=>animation.cancel())
+   video.remove()
+   video.classList.remove('reveal')
+   video.removeAttribute('poster')
+   video.loop=false
+   if(!keep||video.error)return discard(video)
+   // Rewind while idle, never reload the src on a cache hit.
+   if(video.currentTime>0||video.ended)video.currentTime=0
+   if(idle.has(key))discard(idle.get(key))
+   idle.set(key,video)
+   if(idle.size>limit){
+    const oldest=idle.keys().next().value
+    discard(idle.get(oldest))
+    idle.delete(oldest)
+   }
+  }
+  return {video,on,release}
+ }
+ return {acquire}
+})()
+
+;
 // A tap opens the product. Holding it lifts a preview out of any scrolling
 // gallery without changing the product link, the current slide or the page.
 function setupShowcase(){
@@ -834,23 +892,16 @@ function setupShowcase(){
   if(!gesture)return
   clearTimeout(gesture.warm)
   clearTimeout(gesture.timer)
-  if(gesture.video){
-   gesture.video.removeAttribute('src')
-   gesture.video.load()
-  }
+  gesture.player?.release()
   gesture=null
  }
  function dispose(state){
   if(!state||state.disposed)return
   if(returning===state)returning=null
-  const {video,stage}=state
   state.disposed=true
   clearTimeout(state.cleanup)
-  video.pause()
-  video.removeAttribute('src')
-  video.load()
-  video.remove()
-  stage?.remove()
+  state.player.release(!state.failed)
+  state.stage?.remove()
  }
  function expand(state){
   const {picture,video}=state
@@ -942,6 +993,7 @@ function setupShowcase(){
   if(state.status)state.status.textContent=''
   state.trigger.setAttribute('aria-pressed','false')
   state.picture.classList.remove('inspecting')
+  if(state.frame!=null)state.video.cancelVideoFrameCallback?.(state.frame)
   state.video.pause()
   if(animate&&state.collapse)state.collapse()
   else dispose(state)
@@ -949,8 +1001,7 @@ function setupShowcase(){
  function clearPrime(){
   if(!primed)return
   clearTimeout(primed.expiry)
-  primed.video.removeAttribute('src')
-  primed.video.load()
+  primed.player.release()
   primed=null
  }
  function dismiss(){
@@ -959,32 +1010,19 @@ function setupShowcase(){
   stop()
   dispose(returning)
  }
- function makeVideo(picture){
-  const video=document.createElement('video')
-  video.defaultMuted=true
-  video.muted=true
-  video.playsInline=true
-  video.disablePictureInPicture=true
-  video.disableRemotePlayback=true
-  video.setAttribute('playsinline','')
-  video.setAttribute('webkit-playsinline','')
-  video.setAttribute('aria-hidden','true')
-  video.preload='auto'
-  video.src=picture.dataset.clip
-  return video
- }
  function play(picture,trigger,held,prepared){
   stop()
   dispose(returning)
-  const video=prepared||makeVideo(picture)
-  const state=active={picture,video,trigger,held}
+  const player=prepared||clipCache.acquire(picture.dataset.clip)
+  const {video,on}=player
+  const state=active={picture,player,video,trigger,held}
   video.loop=held
   trigger.setAttribute('aria-pressed','true')
   picture.classList.add('inspecting')
   if(held)expand(state)
   else picture.append(video)
-  let started=false, attempt=0, failed=false
-  const alive=()=>active===state&&!failed
+  let started=false, attempt=0
+  const alive=()=>active===state&&!state.failed
   function loading(busy){
    clearTimeout(state.loader)
    if(busy){
@@ -1022,7 +1060,7 @@ function setupShowcase(){
     },240)
     return
    }
-   failed=true
+   state.failed=true
    loading(false)
    video.pause()
    if(held){
@@ -1041,8 +1079,8 @@ function setupShowcase(){
    try{video.play()?.catch(err=>{if(load===attempt)failedPlay(err)})}
    catch(err){failedPlay(err)}
   }
-  video.addEventListener('error',()=>failedPlay(video.error))
-  video.addEventListener('waiting',()=>{
+  on('error',()=>failedPlay(video.error))
+  on('waiting',()=>{
    if(!alive())return
    loading(true)
    if(started){
@@ -1050,15 +1088,15 @@ function setupShowcase(){
     state.watch=setTimeout(()=>failedPlay(),8000)
    }
   })
-  video.addEventListener('playing',()=>{
+  on('playing',()=>{
    if(!alive())return
    if(started){clearTimeout(state.watch);return loading(false)}
-   if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(showFrame)
+   if(video.requestVideoFrameCallback)state.frame=video.requestVideoFrameCallback(showFrame)
    else showFrame()
   })
   // Some embedded engines expose the frame API but do not deliver it until
   // the overlay is visible. Advancing playback time is also a decoded frame.
-  video.addEventListener('timeupdate',()=>{if(!started&&video.currentTime>0)showFrame()})
+  on('timeupdate',()=>{if(!started&&video.currentTime>0)showFrame()})
   // WebKit can pause at time zero while seeking back to the start of a
   // muted loop. Resume only this live press, never a released or hidden video.
   let resuming=false
@@ -1073,9 +1111,9 @@ function setupShowcase(){
     }).finally(()=>{resuming=false})
    }catch(err){resuming=false;failedPlay(err)}
   }
-  video.addEventListener('pause',resumeHold)
-  video.addEventListener('seeked',resumeHold)
-  video.addEventListener('ended',()=>{
+  on('pause',resumeHold)
+  on('seeked',resumeHold)
+  on('ended',()=>{
    if(!alive())return
    if(held)resumeHold()
    else stop()
@@ -1092,7 +1130,7 @@ function setupShowcase(){
   // Don't request a single MP4 on page load or while swiping the catalogue.
   if(!navigator.connection?.saveData){
    press.warm=setTimeout(()=>{
-    if(gesture===press&&!press.held)press.video=makeVideo(picture)
+    if(gesture===press&&!press.held)press.player=clipCache.acquire(picture.dataset.clip)
    },85)
   }
   press.timer=setTimeout(()=>{
@@ -1100,8 +1138,8 @@ function setupShowcase(){
    press.held=true
    suppressed=press
    if(id!=null)try{picture.setPointerCapture(id)}catch{}
-   const prepared=press.video
-   press.video=null
+   const prepared=press.player
+   press.player=null
    play(picture,trigger,true,prepared)
   },holdMs)
  }
@@ -1127,7 +1165,7 @@ function setupShowcase(){
   // contact, then use the same element in the trusted click (also keyboard).
   trigger.addEventListener('pointerdown',e=>{
    if(!e.isPrimary||e.button!==0||active?.picture===picture||navigator.connection?.saveData)return
-   primed={picture,video:makeVideo(picture),expiry:setTimeout(clearPrime,3000)}
+   primed={picture,player:clipCache.acquire(picture.dataset.clip),expiry:setTimeout(clearPrime,3000)}
   })
   trigger.addEventListener('pointercancel',clearPrime)
   trigger.addEventListener('contextmenu',e=>e.preventDefault())
@@ -1136,7 +1174,7 @@ function setupShowcase(){
    let prepared
    if(primed?.picture===picture){
     clearTimeout(primed.expiry)
-    prepared=primed.video
+    prepared=primed.player
     primed=null
    }
    play(picture,trigger,false,prepared)
@@ -1257,7 +1295,7 @@ setupShowcase()
   const screen=get('.filmScreen'),strip=get('.filmStrip'),slider=get('input')
   const status=get('.filmStatus'),control=get('.filmPlay')
   const timing=get('.filmTiming span'),number=get('.filmTiming span+span')
-  let video,item,anim,noticeTimer,drag,swiped
+  let player,item,anim,noticeTimer,drag,swiped
 
   function loading(busy){
    clearTimeout(noticeTimer)
@@ -1267,24 +1305,15 @@ setupShowcase()
   function dispose(){
    cancelAnimationFrame(anim)
    loading(false)
-   if(!video)return
-   const old=video
-   video=null
-   old.pause()
-   old.removeAttribute('src')
-   old.load()
-   old.remove()
+   player?.release(true)
+   player=null
   }
   function show(p,start=0){
    dispose()
    item=p
-   const v=video=document.createElement('video')
-   const live=()=>v===video&&stage.open
-   v.muted=v.defaultMuted=v.playsInline=true
-   v.setAttribute('webkit-playsinline','')
-   v.preload='auto'
-   v.disablePictureInPicture=true
-   v.setAttribute('aria-hidden','true')
+   const currentPlayer=player=clipCache.acquire(base+p.clip)
+   const {video:v,on}=currentPlayer
+   const live=()=>currentPlayer===player&&stage.open
    v.poster=base+'images/'+p.photo+'.webp'
    get('.filmLight').style.backgroundImage='url("'+v.poster+'")'
    get('.filmSave').dataset.fav=p.id
@@ -1377,24 +1406,25 @@ setupShowcase()
     if(resume&&live()&&!document.hidden)play()
    }
    control.onclick=()=>v.paused?play():v.pause()
-   v.onloadedmetadata=()=>{
+   function metadata(){
     if(!live())return
     lastPosition=-1
     paint(target??0)
     seek()
    }
-   v.onseeked=()=>{
+   on('loadedmetadata',metadata)
+   on('seeked',()=>{
     if(!live())return
     seek()
     if(v.paused)loading(false)
-   }
-   v.onplaying=()=>{if(live()){loading(false);playing(true)}}
-   v.onwaiting=()=>{if(live()&&!v.paused)loading(true)}
-   v.onpause=()=>{if(live()&&v.paused){loading(false);playing(false)}}
-   v.onended=()=>{if(live()&&!document.hidden){v.currentTime=0;play()}}
-   v.onerror=error
-   v.src=base+p.clip
-   paint(start)
+   })
+   on('playing',()=>{if(live()){loading(false);playing(true)}})
+   on('waiting',()=>{if(live()&&!v.paused)loading(true)})
+   on('pause',()=>{if(live()&&v.paused){loading(false);playing(false)}})
+   on('ended',()=>{if(live()&&!document.hidden){v.currentTime=0;play()}})
+   on('error',error)
+   if(v.readyState>=1)metadata()
+   else paint(start)
    playing(false)
    play()
   }
