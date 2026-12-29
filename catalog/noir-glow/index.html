@@ -2,7 +2,7 @@
 :root{--ink:#590e24;--bloom:#ffc8c9;--cream:#fffaf4;--line:#6d351c2b;--muted:#715954;--pad:clamp(16px,4.7vw,34px);--serif:Cormorant,Georgia,serif;--safe:env(safe-area-inset-bottom,0px);background:var(--cream);scroll-behavior:smooth;scroll-padding-top:18px}
 body{margin:0;color:var(--ink);font:500 14px/1.5 Manrope,Arial,sans-serif;letter-spacing:-.018em;transition:color .35s}
 h1,h2,h3,p{margin:0}
-h1,h2,h3,.wordmark{font:520 clamp(38px,10.8vw,64px)/1.02 var(--serif);letter-spacing:-.046em}
+h1,h2,h3{font:520 clamp(38px,10.8vw,64px)/1.02 var(--serif);letter-spacing:-.046em}
 a,button{font:inherit;text-decoration:none;color:inherit;letter-spacing:inherit;cursor:pointer}
 a{display:inline-flex;align-items:center;gap:7px}
 button,input,textarea{border:0;background:transparent;padding:0;color:inherit;font-family:inherit}
@@ -20,7 +20,6 @@ button:active{scale:.98}
 .home .top a,.top button{pointer-events:auto}
 .home .top{background:linear-gradient(#1300026b,transparent)}
 .home .topInside{height:clamp(68px,10svh,97px);color:#fff3e5;justify-content:flex-start}
-.signature{width:clamp(98px,10vw,128px);filter:brightness(0) invert(1);opacity:.97}
 .srOnly{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .onStage .dock{color:#fff4e5;background:#3a1014ab;border:1px solid #ffe3c945}
 .onStage .menuBtn{background:#ffead71a}
@@ -53,7 +52,8 @@ button:active{scale:.98}
  .tone{animation:bloom .55s ease-out both}
  @keyframes bloom{from{opacity:.2}}
 }
-.wordmark{font-size:clamp(38px,11.3vw,52px);font-weight:550;letter-spacing:-.069em;line-height:1;white-space:nowrap;transform:scaleX(1.05);padding-right:.06em}
+.wordmark{width:clamp(150px,43vw,205px);min-height:44px}
+.wordmark svg{width:100%;height:auto}
 .return{position:absolute;left:var(--pad);width:40px;height:40px}
 .deskLinks{display:none}
 .eyebrow{font:700 10px/1.2 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.18em}
@@ -97,7 +97,7 @@ summary::-webkit-details-marker{display:none}
 details[open] svg:first-child{rotate:45deg}
 details p{max-width:720px;padding-bottom:20px;line-height:1.7;color:var(--muted)}
 footer{padding:42px var(--pad) calc(105px + var(--safe));background:#4f1020;color:#ffdddb;text-align:center}
-footer .wordmark{font-size:min(18vw,135px);margin:0 0 23px}
+footer .wordmark{width:min(100%,620px);margin:0 0 23px}
 footer small,.bottom,.footNav{max-width:720px;margin:auto}
 .footNav{flex-wrap:wrap;border-bottom:1px solid #fff4;padding-bottom:10px;gap:4px;font-size:12px}
 .footNav a,.bottom a{min-height:38px}
@@ -215,7 +215,7 @@ textarea{margin-top:14px;font-size:14px;resize:vertical}
  .productPage .dock :is(.menuBtn,.styleNav,[data-go=saved]){display:none}
  .productPage .dock button{width:40px}
  .productPage .topInside{height:64px}
- .productPage .topInside .wordmark{font-size:clamp(29px,8.5vw,36px)}
+ .productPage .topInside .wordmark{width:clamp(120px,39vw,175px)}
  .productPage .return{left:10px}
  .productPage .buyBar{
   position:fixed;bottom:calc(10px + var(--safe));left:50%;translate:-50% 0;
@@ -296,7 +296,7 @@ textarea{margin-top:14px;font-size:14px;resize:vertical}
 .pic>img{pointer-events:none}
 .clipHint{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:clamp(11px,3vw,13px);line-height:1.35;margin:-9px 0 15px}
 .clipHint svg{fill:currentColor}
-.detailPlay{position:absolute;top:4px;left:3px;width:40px;height:40px;color:#fff;isolation:isolate;border-radius:50%}
+.detailPlay{position:absolute;top:4px;left:3px;width:44px;height:44px;color:#fff;isolation:isolate;border-radius:50%}
 .detailPlay::before{content:'';position:absolute;inset:7px;background:#2815116b;backdrop-filter:blur(5px);border:1px solid #fff6;z-index:-1;border-radius:50%}
 .detailPlay svg{stroke-width:1.75}
 [data-clip]+.detailPlay svg{fill:currentColor;stroke-width:1}
@@ -588,23 +588,8 @@ textarea{margin-top:14px;font-size:14px;resize:vertical}
 .viewInMotion img{aspect-ratio:5.2;object-fit:cover;opacity:.7}
 .viewInMotion span{position:absolute;display:flex;align-items:center;gap:8px;background:#231322b8;color:white;border:1px solid #ffffff83;padding:9px 18px;border-radius:24px;font-weight:600;font-size:14px}
 .viewInMotion svg,.filmLink svg{fill:currentColor}
-.demo .demoNotice {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  height:var(--demo-line);
-  padding-top:env(safe-area-inset-top,0px);
-  background:#f6eadf;
-  color:#641126;
-  font:500 clamp(10px,2.95vw,13px)/1.2 system-ui,sans-serif;
-  letter-spacing:.01em;
-  text-align:center;
-}
-body.demo { --demo-line:calc(26px + env(safe-area-inset-top,0px)) }
-.demo.home .top {top:var(--demo-line)}
-.demo .runway {height:calc(100svh - var(--demo-line))}
 .demo .demoCart {margin-top:20px;text-align:center;line-height:1.55}
-</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Мерцающее платье","description":"Двухслойное короткое платье с полупрозрачными длинными рукавами. На свету видно, как мерцает верхний слой. Бренд также упоминает золотой вариант.","brand":{"@type":"Brand","name":"MI.RA.CH. Couture"},"color":"Чёрный","category":"Платья","size":["44","46","48"],"image":["https://bursh2025.github.io/mirach-store/images/noir-glow-street.webp"],"url":"https://bursh2025.github.io/mirach-store/catalog/noir-glow/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bursh2025.github.io/mirach-store/"},{"@type":"ListItem","position":2,"name":"Коллекция","item":"https://bursh2025.github.io/mirach-store/catalog/"},{"@type":"ListItem","position":3,"name":"Платья","item":"https://bursh2025.github.io/mirach-store/catalog/category/platya/"},{"@type":"ListItem","position":4,"name":"Мерцающее платье","item":"https://bursh2025.github.io/mirach-store/catalog/noir-glow/"}]}</script></head><body class="inner productPage demo"><aside class="demoNotice">Демо интерфейса · Цены условные · Заказы отключены</aside><header class="top"><div class="topInside"><a href="../" class="return" aria-label="Назад"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"></path></svg></a><a class="wordmark" href="../../" aria-label="MI.RA.CH. Главная">MI.RA.CH.</a><div class="deskLinks"><a href="../../catalog/">Коллекция</a><a href="../../journal/">Журнал</a><a href="../../#boutique">Бутик</a><a href="../../#delivery">Доставка</a><button data-go="stylist" class="styleNav"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C11 9 10 10 4 11c6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8ZM19 2v5M16.5 4.5h5M5 16v5m-2.5-2.5h5"></path></svg>Стилист</button><button data-go="search" aria-label="Поиск"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5.5 5.5"></path></svg></button><button data-go="saved" aria-label="Избранное"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8.6C2 3 8.4 1 12 6c3.6-5 10-3 10 2.6C22 15 12 21 12 21Z"></path></svg><span data-count="saved"></span></button><button data-go="bag" aria-label="Корзина"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.6h16l1.2 13.6H2.8L4 7.6ZM8 9V6a4 4 0 0 1 8 0v3"></path></svg><span data-count="bag"></span></button></div></div></header><main><div class="wrap pdp"><section class="gallery" aria-label="Галерея · Мерцающее платье"><div class="motionFrame" data-clip="../../videos/noir-glow.mp4" style="--framing:40%"><div class="track"><img draggable="false" src="../../images/noir-glow-street.webp" alt="Мерцающее платье — MI.RA.CH. Couture на городской прогулке" width="600" height="800" loading="eager"></div></div><button class="detailPlay" aria-label="Видео · Мерцающее платье" type="button" title="Посмотреть в движении" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17L20 12Z"></path></svg></button><button class="portraitAction" data-go="tryon:noir-glow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"></path></svg>Фотопримерка</button><button class="heart" data-fav="noir-glow" aria-label="Сохранить в избранное" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8.6C2 3 8.4 1 12 6c3.6-5 10-3 10 2.6C22 15 12 21 12 21Z"></path></svg></button></section><div class="pdpInfo"><div class="productKicker"><span class="eyebrow">Чёрный</span><button class="measureAction" data-go="guide:noir-glow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h20v10H2zM6 7v5m4-5v3m4-3v5m4-5v3"></path></svg>Таблица размеров</button></div><h1>Мерцающее платье</h1><div class="pprice">389 BYN<span>Предварительная цена</span></div><div class="buyBar"><button class="buyMenu" aria-label="Меню бутика" data-go="catalog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h13"></path></svg></button><div class="sizes" role="group" aria-label="Размер"><button data-size="44" aria-pressed="false">44</button><button data-size="46" aria-pressed="false">46</button><button data-size="48" aria-pressed="false">48</button></div><button data-add="noir-glow" class="cta">В корзину <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.6h16l1.2 13.6H2.8L4 7.6ZM8 9V6a4 4 0 0 1 8 0v3"></path></svg></button></div><button type="button" class="viewInMotion" data-cinema="noir-glow"><img src="../../film/noir-glow.webp" loading="lazy" decoding="async" width="756" height="192" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17L20 12Z"></path></svg>В движении</span></button><p style="margin-top:20px">Двухслойное короткое платье с полупрозрачными длинными рукавами. На свету видно, как мерцает верхний слой. Бренд также упоминает золотой вариант.</p><div class="note">Наличие и комплектацию уточняйте в бутике. Аксессуары на фото дополняют образ. Изображение обработано с помощью ИИ. Детали изделия могут отличаться.</div><details><summary>Примерка и подгонка <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></summary><p>Бутик MI.RA.CH., ТРЦ Galileo, 3-й этаж.<br>Минск, ул. Бобруйская, 6 · 10:00–22:00.<br><a class="line" href="../../#boutique">Карта бутика <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"></path></svg></a></p></details><details><summary>Доставка с примеркой <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></summary><p>Добавьте в корзину несколько вещей или размеров и выберите «Примерка дома». Наш водитель привезёт их к вам. Примерьте всё и купите только то, что понравится.<br><a class="line" href="../../#delivery">Как заказать примерку <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a></p></details><button class="askStylist" data-go="stylist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C11 9 10 10 4 11c6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8ZM19 2v5M16.5 4.5h5M5 16v5m-2.5-2.5h5"></path></svg>Подобрать образ со стилистом<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></button><a class="readLook" href="../../journal/plate-na-vypusknoy/"><span><small class="eyebrow">Журнал MI.RA.CH.</small>Как выбрать удобное платье на выпускной в Минске</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a><a href="https://www.instagram.com/mi.ra.ch.couture/reel/DR6Oc6YDPZJ/" class="reelLink" target="_blank" rel="noreferrer">Полный ролик · Instagram <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div><section class="wrap block"><div class="heading"><h2>Ещё <i>модели</i></h2><a href="../">Каталог <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a></div><div class="grid pair"><article class="card" data-id="teal-scarf" data-category="Платья"><a class="pic" data-clip="../../videos/teal-scarf.mp4" style="--framing:19%" href="../../catalog/teal-scarf/" aria-label="Платье с шарфом"><img draggable="false" src="../../images/petrol-riverside.webp" width="480" height="640" alt="Женщина в платье цвета петроль с длинным шарфом и коричневых сапогах стоит у реки с кожаной сумкой в руке" loading="lazy"></a><button class="detailPlay" type="button" aria-label="Видео · Платье с шарфом" aria-pressed="false" title="Удерживайте для видео во весь экран. Нажмите для просмотра в карточке."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17L20 12Z"></path></svg></button><button class="heart" data-fav="teal-scarf" aria-label="Сохранить · Платье с шарфом" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8.6C2 3 8.4 1 12 6c3.6-5 10-3 10 2.6C22 15 12 21 12 21Z"></path></svg></button><div class="cardCaption"><a href="../../catalog/teal-scarf/">Платье с шарфом</a><div class="muted">44 · 46 · 48</div><div class="cost">369 BYN</div><button class="quick" data-quick="teal-scarf" aria-label="Выбрать размер · Платье с шарфом"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button></div></article><article class="card" data-id="white-dress" data-category="Платья"><a class="pic" data-clip="../../videos/white-dress.mp4" style="--framing:74%" href="../../catalog/white-dress/" aria-label="Фактурное платье"><img draggable="false" src="../../images/white-dress-daylight.webp" width="480" height="640" alt="Фактурное платье — MI.RA.CH. Couture на городской прогулке" loading="lazy"></a><button class="detailPlay" type="button" aria-label="Видео · Фактурное платье" aria-pressed="false" title="Удерживайте для видео во весь экран. Нажмите для просмотра в карточке."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17L20 12Z"></path></svg></button><button class="heart" data-fav="white-dress" aria-label="Сохранить · Фактурное платье" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8.6C2 3 8.4 1 12 6c3.6-5 10-3 10 2.6C22 15 12 21 12 21Z"></path></svg></button><div class="cardCaption"><a href="../../catalog/white-dress/">Фактурное платье</a><div class="muted">44 · 46 · 48</div><div class="cost">359 BYN</div><button class="quick" data-quick="white-dress" aria-label="Выбрать размер · Фактурное платье"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button></div></article></div></section></main><footer><a class="wordmark" href="../../">MI.RA.CH.</a><div class="footNav"><a href="../../catalog/">Каталог</a><a href="../../journal/">Журнал</a><a href="../../#delivery">Доставка</a><a href="../../#boutique">Бутик</a></div><div class="bottom"><span>© MI.RA.CH. Couture</span><a href="#top" data-top>Наверх <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"></path></svg></a></div><div id="storeInstall" data-root="../../" hidden><button type="button" aria-expanded="false" aria-controls="installHelp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>На главный экран</button><p id="installHelp" hidden>На iPhone откройте «Поделиться» в Safari и выберите «На экран Домой». На Android в меню браузера выберите «Установить приложение» или «Добавить на главный экран».</p></div><style>
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Мерцающее платье","description":"Двухслойное короткое платье с полупрозрачными длинными рукавами. На свету видно, как мерцает верхний слой. Бренд также упоминает золотой вариант.","brand":{"@type":"Brand","name":"MI.RA.CH. Couture"},"color":"Чёрный","category":"Платья","size":["44","46","48"],"image":["https://bursh2025.github.io/mirach-store/images/noir-glow-street.webp"],"url":"https://bursh2025.github.io/mirach-store/catalog/noir-glow/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bursh2025.github.io/mirach-store/"},{"@type":"ListItem","position":2,"name":"Коллекция","item":"https://bursh2025.github.io/mirach-store/catalog/"},{"@type":"ListItem","position":3,"name":"Платья","item":"https://bursh2025.github.io/mirach-store/catalog/category/platya/"},{"@type":"ListItem","position":4,"name":"Мерцающее платье","item":"https://bursh2025.github.io/mirach-store/catalog/noir-glow/"}]}</script></head><body class="inner productPage demo"><header class="top"><div class="topInside"><a href="../" class="return" aria-label="Назад"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"></path></svg></a><a class="wordmark" href="../../" aria-label="MI.RA.CH. Couture — главная"><svg width="562" height="82" viewBox="0 0 562 82" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="M1 3h23l25 58L73 3h22v2H85v72h10v2H62v-2h10V12L44 80h-2L14 12v54c0 9 2 11 11 11v2H1v-2c8 0 10-2 10-11V12C11 6 9 5 1 5Z"></path><path transform="translate(5)" d="M105 3h34v2h-10v72h10v2h-34v-2h10V5h-10Z"></path><path transform="translate(10)" d="M152 64q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9Z"></path><path transform="translate(15)" d="M170 3h33c19 0 30 7 30 19 0 11-9 18-24 19 13 2 18 7 21 21 3 12 4 16 13 15v2c-20 4-24-2-27-19-2-12-5-18-17-18h-6v35h10v2h-33v-2h10V5h-10Zm23 2v35h7c12 0 18-5 18-18S213 5 201 5Z"></path><path transform="translate(23)" d="M245 79v-2c6 0 8-3 11-11l26-65h2l30 76h8v2h-32v-2h10l-9-23h-28l-5 13c-3 8-1 10 7 10v2Zm19-28h26l-13-33Z"></path><path transform="translate(29)" d="M333 64q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9Z"></path><path transform="translate(34)" d="M405 27h-2c-3-15-10-24-22-24-17 0-23 15-23 39 0 25 7 37 23 37 14 0 22-12 24-26h2l-1 26h-2c-1-4-3-5-6-4-6 3-10 6-18 6-21 0-37-16-37-40 0-23 17-40 38-40 9 0 13 3 17 5 3 1 5 0 6-4h2Z"></path><path transform="translate(40)" d="M416 3h33v2h-10v34h33V5h-10V3h33v2h-10v72h10v2h-33v-2h10V42h-33v35h10v2h-33v-2h10V5h-10Z"></path><path transform="translate(45)" d="M508 64q2 7 8 9-6 2-8 9-2-7-8-9 6-2 8-9Z"></path></svg></a><div class="deskLinks"><a href="../../catalog/">Коллекция</a><a href="../../journal/">Журнал</a><a href="../../#boutique">Бутик</a><a href="../../#delivery">Доставка</a><button data-go="stylist" class="styleNav"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C11 9 10 10 4 11c6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8ZM19 2v5M16.5 4.5h5M5 16v5m-2.5-2.5h5"></path></svg>Стилист</button><button data-go="search" aria-label="Поиск"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5.5 5.5"></path></svg></button><button data-go="saved" aria-label="Избранное"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8.6C2 3 8.4 1 12 6c3.6-5 10-3 10 2.6C22 15 12 21 12 21Z"></path></svg><span data-count="saved"></span></button><button data-go="bag" aria-label="Корзина"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.6h16l1.2 13.6H2.8L4 7.6ZM8 9V6a4 4 0 0 1 8 0v3"></path></svg><span data-count="bag"></span></button></div></div></header><main><div class="wrap pdp"><section class="gallery" aria-label="Галерея · Мерцающее платье"><div class="motionFrame" data-clip="../../videos/noir-glow.mp4" style="--framing:40%"><div class="track"><img draggable="false" src="../../images/noir-glow-street.webp" alt="Мерцающее платье — MI.RA.CH. Couture на городской прогулке" width="600" height="800" loading="eager"></div></div><button class="detailPlay" aria-label="Видео · Мерцающее платье" type="button" title="Посмотреть в движении" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17L20 12Z"></path></svg></button><button class="portraitAction" data-go="tryon:noir-glow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"></path></svg>Фотопримерка</button><button class="heart" data-fav="noir-glow" aria-label="Сохранить в избранное" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8.6C2 3 8.4 1 12 6c3.6-5 10-3 10 2.6C22 15 12 21 12 21Z"></path></svg></button></section><div class="pdpInfo"><div class="productKicker"><span class="eyebrow">Чёрный</span><button class="measureAction" data-go="guide:noir-glow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h20v10H2zM6 7v5m4-5v3m4-3v5m4-5v3"></path></svg>Таблица размеров</button></div><h1>Мерцающее платье</h1><div class="pprice">389 BYN<span>Предварительная цена</span></div><div class="buyBar"><button class="buyMenu" aria-label="Меню бутика" data-go="catalog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h13"></path></svg></button><div class="sizes" role="group" aria-label="Размер"><button data-size="44" aria-pressed="false">44</button><button data-size="46" aria-pressed="false">46</button><button data-size="48" aria-pressed="false">48</button></div><button data-add="noir-glow" class="cta">В корзину <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.6h16l1.2 13.6H2.8L4 7.6ZM8 9V6a4 4 0 0 1 8 0v3"></path></svg></button></div><button type="button" class="viewInMotion" data-cinema="noir-glow"><img src="../../film/noir-glow.webp" loading="lazy" decoding="async" width="756" height="192" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17L20 12Z"></path></svg>В движении</span></button><p style="margin-top:20px">Двухслойное короткое платье с полупрозрачными длинными рукавами. На свету видно, как мерцает верхний слой. Бренд также упоминает золотой вариант.</p><div class="note">Наличие и комплектацию уточняйте в бутике. Аксессуары на фото дополняют образ. Изображение обработано с помощью ИИ. Детали изделия могут отличаться.</div><details><summary>Примерка и подгонка <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></summary><p>Бутик MI.RA.CH., ТРЦ Galileo, 3-й этаж.<br>Минск, ул. Бобруйская, 6 · 10:00–22:00.<br><a class="line" href="../../#boutique">Карта бутика <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"></path></svg></a></p></details><details><summary>Доставка с примеркой <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></summary><p>Добавьте в корзину несколько вещей или размеров и выберите «Примерка дома». Наш водитель привезёт их к вам. Примерьте всё и купите только то, что понравится.<br><a class="line" href="../../#delivery">Как заказать примерку <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a></p></details><button class="askStylist" data-go="stylist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C11 9 10 10 4 11c6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8ZM19 2v5M16.5 4.5h5M5 16v5m-2.5-2.5h5"></path></svg>Подобрать образ со стилистом<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></button><a class="readLook" href="../../journal/plate-na-vypusknoy/"><span><small class="eyebrow">Журнал MI.RA.CH.</small>Как выбрать удобное платье на выпускной в Минске</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a><a href="https://www.instagram.com/mi.ra.ch.couture/reel/DR6Oc6YDPZJ/" class="reelLink" target="_blank" rel="noreferrer">Полный ролик · Instagram <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div><section class="wrap block"><div class="heading"><h2>Ещё <i>модели</i></h2><a href="../">Каталог <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a></div><div class="grid pair"><article class="card" data-id="teal-scarf" data-category="Платья"><a class="pic" data-clip="../../videos/teal-scarf.mp4" style="--framing:19%" href="../../catalog/teal-scarf/" aria-label="Платье с шарфом"><img draggable="false" src="../../images/petrol-riverside.webp" width="480" height="640" alt="Женщина в платье цвета петроль с длинным шарфом и коричневых сапогах стоит у реки с кожаной сумкой в руке" loading="lazy"></a><button class="detailPlay" type="button" aria-label="Видео · Платье с шарфом" aria-pressed="false" title="Нажмите для просмотра в карточке. Удерживайте фото для полного экрана."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17L20 12Z"></path></svg></button><button class="heart" data-fav="teal-scarf" aria-label="Сохранить · Платье с шарфом" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8.6C2 3 8.4 1 12 6c3.6-5 10-3 10 2.6C22 15 12 21 12 21Z"></path></svg></button><div class="cardCaption"><a href="../../catalog/teal-scarf/">Платье с шарфом</a><div class="muted">44 · 46 · 48</div><div class="cost">369 BYN</div><button class="quick" data-quick="teal-scarf" aria-label="Выбрать размер · Платье с шарфом"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button></div></article><article class="card" data-id="white-dress" data-category="Платья"><a class="pic" data-clip="../../videos/white-dress.mp4" style="--framing:74%" href="../../catalog/white-dress/" aria-label="Фактурное платье"><img draggable="false" src="../../images/white-dress-daylight.webp" width="480" height="640" alt="Фактурное платье — MI.RA.CH. Couture на городской прогулке" loading="lazy"></a><button class="detailPlay" type="button" aria-label="Видео · Фактурное платье" aria-pressed="false" title="Нажмите для просмотра в карточке. Удерживайте фото для полного экрана."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17L20 12Z"></path></svg></button><button class="heart" data-fav="white-dress" aria-label="Сохранить · Фактурное платье" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21S2 15 2 8.6C2 3 8.4 1 12 6c3.6-5 10-3 10 2.6C22 15 12 21 12 21Z"></path></svg></button><div class="cardCaption"><a href="../../catalog/white-dress/">Фактурное платье</a><div class="muted">44 · 46 · 48</div><div class="cost">359 BYN</div><button class="quick" data-quick="white-dress" aria-label="Выбрать размер · Фактурное платье"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button></div></article></div></section></main><footer><a class="wordmark" href="../../" aria-label="MI.RA.CH. Couture — главная"><svg width="562" height="82" viewBox="0 0 562 82" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="M1 3h23l25 58L73 3h22v2H85v72h10v2H62v-2h10V12L44 80h-2L14 12v54c0 9 2 11 11 11v2H1v-2c8 0 10-2 10-11V12C11 6 9 5 1 5Z"></path><path transform="translate(5)" d="M105 3h34v2h-10v72h10v2h-34v-2h10V5h-10Z"></path><path transform="translate(10)" d="M152 64q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9Z"></path><path transform="translate(15)" d="M170 3h33c19 0 30 7 30 19 0 11-9 18-24 19 13 2 18 7 21 21 3 12 4 16 13 15v2c-20 4-24-2-27-19-2-12-5-18-17-18h-6v35h10v2h-33v-2h10V5h-10Zm23 2v35h7c12 0 18-5 18-18S213 5 201 5Z"></path><path transform="translate(23)" d="M245 79v-2c6 0 8-3 11-11l26-65h2l30 76h8v2h-32v-2h10l-9-23h-28l-5 13c-3 8-1 10 7 10v2Zm19-28h26l-13-33Z"></path><path transform="translate(29)" d="M333 64q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9Z"></path><path transform="translate(34)" d="M405 27h-2c-3-15-10-24-22-24-17 0-23 15-23 39 0 25 7 37 23 37 14 0 22-12 24-26h2l-1 26h-2c-1-4-3-5-6-4-6 3-10 6-18 6-21 0-37-16-37-40 0-23 17-40 38-40 9 0 13 3 17 5 3 1 5 0 6-4h2Z"></path><path transform="translate(40)" d="M416 3h33v2h-10v34h33V5h-10V3h33v2h-10v72h10v2h-33v-2h10V42h-33v35h10v2h-33v-2h10V5h-10Z"></path><path transform="translate(45)" d="M508 64q2 7 8 9-6 2-8 9-2-7-8-9 6-2 8-9Z"></path></svg></a><div class="footNav"><a href="../../catalog/">Каталог</a><a href="../../journal/">Журнал</a><a href="../../#delivery">Доставка</a><a href="../../#boutique">Бутик</a></div><div class="bottom"><span>© MI.RA.CH. Couture</span><a href="#top" data-top>Наверх <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"></path></svg></a></div><div id="storeInstall" data-root="../../" hidden><button type="button" aria-expanded="false" aria-controls="installHelp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>На главный экран</button><p id="installHelp" hidden>На iPhone откройте «Поделиться» в Safari и выберите «На экран Домой». На Android в меню браузера выберите «Установить приложение» или «Добавить на главный экран».</p></div><style>
  #storeInstall{max-width:720px;margin:0 auto 13px;text-align:left;font-size:13px}
  #storeInstall button{min-height:44px;border:1px solid #fff4;border-radius:33px;padding:0 16px}
  #installHelp{margin-top:11px;line-height:1.55}
@@ -691,10 +676,6 @@ function feedback(text){
  notice=setTimeout(()=>{t.classList.remove('visible');t.textContent=''},1950)
 }
 function filterCollection(category='Все',i=-1,selection=null){
- if(hero?.classList.contains('inCapsule')){
-  const grid=$('[data-collection]')
-  for(const p of products)grid.append($('[data-id="'+p.id+'"]',grid))
- }
  const palette=colourGroups[i]
  tone=i
  const ids=palette?.items||selection
@@ -710,12 +691,9 @@ function filterCollection(category='Все',i=-1,selection=null){
  const strip=$('.motionGuide [data-cinema]')
  strip.hidden=!firstVideo
  if(firstVideo)strip.dataset.cinema=firstVideo.closest('.card').dataset.id
- $('[data-heading]',hero).textContent='Коллекция'
- $('.capsuleBand').hidden=true
- hero.classList.remove('inCapsule')
  document.body.style.setProperty('--ink',palette?.ink||'')
  document.body.style.setProperty('--bloom',palette?.bloom||'')
- $('[data-title]',hero).textContent=palette?.name||'Цвет дня'
+ $('[data-title]',hero).textContent=palette?.name||'Цвет'
  $('[data-total]',hero).textContent=count
  $$('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tone===tone)))
  if(palette||category==='Все')$('.filters').scrollLeft=0
@@ -843,7 +821,7 @@ function request(){ basket() }
 // A tap opens the product. Holding it lifts a preview out of any scrolling
 // gallery without changing the product link, the current slide or the page.
 function setupShowcase(){
- let active, gesture, suppressed, returning
+ let active, gesture, suppressed, returning, primed
  const holdMs=245
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const cancelHold=()=>{
@@ -905,7 +883,7 @@ function setupShowcase(){
   const film=r=>fit(r,video.videoWidth,video.videoHeight,filmFocus)
   const canvas=$('canvas',frame)
   const ctx=canvas.getContext('2d',{alpha:false})
-  // Extend the current colours softly into the margins. Only one video decodes.
+  // Tint once from the cover. Avoid a synchronous video frame readback on iOS.
   function tint(media){
    try{ctx?.drawImage(media,0,0,canvas.width,canvas.height)}catch{/* A missing tint should never block video. */}
   }
@@ -917,8 +895,6 @@ function setupShowcase(){
    poster.animate([{transform:original(origin)},{transform:'none'}],open)
   }
   state.reveal=()=>{
-   // A single colour sample avoids GPU readbacks during playback.
-   tint(video)
    const time=opening?.currentTime||0
    if(motion&&time<open.duration){
     const zoom=video.animate([{transform:film(origin)},{transform:'none'}],open)
@@ -964,7 +940,15 @@ function setupShowcase(){
   if(animate&&state.collapse)state.collapse()
   else dispose(state)
  }
+ function clearPrime(){
+  if(!primed)return
+  clearTimeout(primed.expiry)
+  primed.video.removeAttribute('src')
+  primed.video.load()
+  primed=null
+ }
  function dismiss(){
+  clearPrime()
   cancelHold()
   stop()
   dispose(returning)
@@ -1052,10 +1036,17 @@ function setupShowcase(){
    catch(err){failedPlay(err)}
   }
   video.addEventListener('error',()=>failedPlay(video.error))
-  video.addEventListener('waiting',()=>{if(alive())loading(true)})
+  video.addEventListener('waiting',()=>{
+   if(!alive())return
+   loading(true)
+   if(started){
+    clearTimeout(state.watch)
+    state.watch=setTimeout(()=>failedPlay(),8000)
+   }
+  })
   video.addEventListener('playing',()=>{
    if(!alive())return
-   if(started)return loading(false)
+   if(started){clearTimeout(state.watch);return loading(false)}
    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(showFrame)
    else showFrame()
   })
@@ -1087,22 +1078,22 @@ function setupShowcase(){
   if(video.error)failedPlay(video.error)
   else start()
  }
- function begin(picture,trigger,area,id,point,isTouch,downAt){
+ function begin(picture,trigger,id,point,isTouch,downAt){
   cancelHold()
-  if(area!==trigger||active?.picture!==picture)stop()
+  stop()
   suppressed=null
   const press=gesture={picture,id,x:point.clientX,y:point.clientY,isTouch,downAt}
   // Don't request a single MP4 on page load or while swiping the catalogue.
   if(!navigator.connection?.saveData){
    press.warm=setTimeout(()=>{
     if(gesture===press&&!press.held)press.video=makeVideo(picture)
-   },115)
+   },85)
   }
   press.timer=setTimeout(()=>{
    if(press!==gesture)return
    press.held=true
    suppressed=press
-   if(id!=null)try{area.setPointerCapture(id)}catch{}
+   if(id!=null)try{picture.setPointerCapture(id)}catch{}
    const prepared=press.video
    press.video=null
    play(picture,trigger,true,prepared)
@@ -1126,41 +1117,53 @@ function setupShowcase(){
  for(const picture of $$('.pic[data-clip],.motionFrame[data-clip]')){
   const trigger=picture.nextElementSibling
   if(!trigger?.matches('.detailPlay'))continue
-  for(const area of [picture,trigger]){
-   area.addEventListener('pointerdown',e=>{
-    if(e.button!==0||!e.isPrimary){dismiss();return}
-    begin(picture,trigger,area,e.pointerId,e,e.pointerType==='touch',e.timeStamp)
-   })
-   area.addEventListener('touchstart',e=>{
-    if(e.touches.length!==1){dismiss();return}
-    const finger=e.changedTouches[0]
-    if(!finger)return
-    if(gesture?.picture!==picture)begin(picture,trigger,area,null,finger,true,e.timeStamp)
-    gesture.touchId=finger.identifier
-   },{passive:true})
-   area.addEventListener('touchmove',e=>{
-    if(gesture?.picture!==picture)return
-    if(gesture.held){
-     if(e.cancelable)e.preventDefault()
-    }else if(e.touches[0])move(e.touches[0])
-   },{passive:false})
-   area.addEventListener('contextmenu',e=>{
-    if(gesture?.picture===picture||suppressed?.picture===picture)e.preventDefault()
-   })
-   area.addEventListener('click',e=>{
-    if(suppressed?.picture===picture&&(e.detail||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents)){
-     e.preventDefault()
-     e.stopPropagation()
-     suppressed=null
-    }else if(area===trigger){
-     if(active?.picture===picture)stop()
-     else play(picture,trigger,false)
-    }
-   })
-   area.addEventListener('pointerleave',e=>{
-    if(e.pointerType==='mouse'&&gesture?.picture===picture&&!gesture.held)cancelHold()
-   })
-  }
+  // A Play button is never a press-and-hold surface. Start fetching on
+  // contact, then use the same element in the trusted click (also keyboard).
+  trigger.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary||e.button!==0||active?.picture===picture||navigator.connection?.saveData)return
+   primed={picture,video:makeVideo(picture),expiry:setTimeout(clearPrime,3000)}
+  })
+  trigger.addEventListener('pointercancel',clearPrime)
+  trigger.addEventListener('contextmenu',e=>e.preventDefault())
+  trigger.addEventListener('click',()=>{
+   if(active?.picture===picture)return stop()
+   let prepared
+   if(primed?.picture===picture){
+    clearTimeout(primed.expiry)
+    prepared=primed.video
+    primed=null
+   }
+   play(picture,trigger,false,prepared)
+  })
+  picture.addEventListener('pointerdown',e=>{
+   if(e.button!==0||!e.isPrimary){dismiss();return}
+   begin(picture,trigger,e.pointerId,e,e.pointerType==='touch',e.timeStamp)
+  })
+  picture.addEventListener('touchstart',e=>{
+   if(e.touches.length!==1){dismiss();return}
+   const finger=e.changedTouches[0]
+   if(!finger)return
+   if(gesture?.picture!==picture)begin(picture,trigger,null,finger,true,e.timeStamp)
+   gesture.touchId=finger.identifier
+  },{passive:true})
+  picture.addEventListener('touchmove',e=>{
+   if(gesture?.picture!==picture)return
+   if(gesture.held){
+    if(e.cancelable)e.preventDefault()
+   }else if(e.touches[0])move(e.touches[0])
+  },{passive:false})
+  picture.addEventListener('contextmenu',e=>{
+   if(gesture?.picture===picture||suppressed?.picture===picture)e.preventDefault()
+  })
+  picture.addEventListener('click',e=>{
+   if(suppressed?.picture!==picture||!(e.detail||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents))return
+   e.preventDefault()
+   e.stopPropagation()
+   suppressed=null
+  })
+  picture.addEventListener('pointerleave',e=>{
+   if(e.pointerType==='mouse'&&gesture?.picture===picture&&!gesture.held)cancelHold()
+  })
  }
  document.addEventListener('pointermove',e=>{
   if(gesture?.id===e.pointerId)move(e)
@@ -1181,6 +1184,7 @@ function setupShowcase(){
  document.addEventListener('touchend',endTouch,true)
  document.addEventListener('touchcancel',endTouch,true)
  document.addEventListener('pointerdown',e=>{
+  clearPrime()
   dispose(returning)
   if(active&&!active.trigger.contains(e.target))dismiss()
  },true)
@@ -1272,6 +1276,7 @@ setupShowcase()
    const live=()=>v===video&&stage.open
    v.muted=v.defaultMuted=v.playsInline=true
    v.setAttribute('webkit-playsinline','')
+   v.preload='auto'
    v.disablePictureInPicture=true
    v.setAttribute('aria-hidden','true')
    v.poster=base+'images/'+p.photo+'.webp'
@@ -1284,20 +1289,24 @@ setupShowcase()
    get('.filmStrip img').src=base+'film/'+p.id+'.webp'
    number.textContent=(films.indexOf(p)+1)+' / '+films.length
    screen.replaceChildren(v)
-   let target=start||null,lastPosition=-1
+   let target=start||null,lastPosition=-1,scrub
    function paint(fraction){
     const position=Math.round(clamp(fraction)*1000)
     if(position===lastPosition)return
     lastPosition=position
     slider.value=position
     strip.style.setProperty('--position',position/10+'%')
-    strip.style.setProperty('--frame',Math.min(6,Math.floor(position*7/1000)))
-    timing.textContent=v.duration?clock(fraction*v.duration)+' / '+clock(Math.round(v.duration)):'0:00'
-    slider.setAttribute('aria-valuetext',timing.textContent)
+    const frame=String(Math.min(6,Math.floor(position*7/1000)))
+    if(strip.style.getPropertyValue('--frame')!==frame)strip.style.setProperty('--frame',frame)
+    const label=v.duration?clock(fraction*v.duration)+' / '+clock(Math.round(v.duration)):'0:00'
+    if(timing.textContent!==label){
+     timing.textContent=label
+     slider.setAttribute('aria-valuetext',label)
+    }
    }
    function track(){
     if(!live()||v.paused)return
-    if(target===null&&v.duration)paint(v.currentTime/v.duration)
+    if(target===null&&!v.seeking&&v.duration)paint(v.currentTime/v.duration)
     anim=requestAnimationFrame(track)
    }
    function playing(on){
@@ -1331,13 +1340,36 @@ setupShowcase()
     target=null
     v.currentTime=time
    }
-   slider.oninput=()=>{
-    v.pause()
-    target=slider.valueAsNumber/1000
-    paint(target)
+   function moveTo(fraction){
+    const value=clamp(fraction)
+    if(Math.round(value*1000)===lastPosition)return
+    target=value
+    paint(value)
     seek()
    }
-   slider.onpointerdown=()=>v.pause()
+   // Keyboard and assistive controls keep native range input. Track pointer
+   // coordinates directly as WebKit can emit only the first input in a drag.
+   slider.oninput=()=>{if(!scrub)moveTo(slider.valueAsNumber/1000)}
+   function slide(e){
+    if(scrub?.id===e.pointerId)moveTo((e.clientX-scrub.left)/scrub.width)
+   }
+   slider.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return
+    e.preventDefault()
+    const {left,width}=slider.getBoundingClientRect()
+    scrub={id:e.pointerId,left,width,resume:!v.paused}
+    v.pause()
+    slider.setPointerCapture?.(e.pointerId)
+    slide(e)
+   }
+   slider.onpointermove=slide
+   slider.onpointerup=slider.onpointercancel=slider.onlostpointercapture=e=>{
+    if(scrub?.id!==e.pointerId)return
+    if(e.type==='pointerup')slide(e)
+    const {resume}=scrub
+    scrub=null
+    if(resume&&live()&&!document.hidden)play()
+   }
    control.onclick=()=>v.paused?play():v.pause()
    v.onloadedmetadata=()=>{
     if(!live())return
@@ -1352,7 +1384,7 @@ setupShowcase()
    }
    v.onplaying=()=>{if(live()){loading(false);playing(true)}}
    v.onwaiting=()=>{if(live()&&!v.paused)loading(true)}
-   v.onpause=()=>{if(live()){loading(false);playing(false)}}
+   v.onpause=()=>{if(live()&&v.paused){loading(false);playing(false)}}
    v.onended=()=>{if(live()&&!document.hidden){v.currentTime=0;play()}}
    v.onerror=error
    v.src=base+p.clip
