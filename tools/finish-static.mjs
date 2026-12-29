@@ -11,14 +11,15 @@ const names=(await readdir(output,{recursive:true,withFileTypes:true}))
  .filter(name=>name!=='sw.js' && /\.(?:html|woff2?|js|css|webmanifest|svg|png|webp|avif|jpe?g|mp4)$/.test(name))
  .sort()
 
-const worker=await readFile(new URL('./store-worker.js',import.meta.url),'utf8')
+const store=await readFile(new URL('../src/clip-store.js',import.meta.url),'utf8')
+const worker=store+'\n'+await readFile(new URL('./store-worker.js',import.meta.url),'utf8')
 const digest=createHash('sha256').update(worker)
 const pages=new Set()
-const paths=[], clips=[]
+const paths=[], clips={}
 for(const name of names){
   const contents=await readFile(join(output,name))
   digest.update(name).update(contents)
-  if(name.endsWith('.mp4')){clips.push('./'+name);continue}
+  if(name.endsWith('.mp4')){clips[name]=createHash('sha256').update(contents).digest('hex');continue}
   paths.push('./'+name.replace(/index\.html$/,''))
   if(!name.endsWith('.html'))continue
   const html=contents.toString('utf8')

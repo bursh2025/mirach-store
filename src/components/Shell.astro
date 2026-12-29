@@ -17,6 +17,7 @@ import cinema from '../cinema.js?raw'
 import cinemaCSS from '../cinema.css?raw'
 import atelier from '../atelier.js?raw'
 import atelierCSS from '../atelier.css?raw'
+import clipStore from '../clip-store.js?raw'
 import clipCache from '../clip-cache.js?raw'
 import showcase from '../showcase.js?raw'
 import deliveryCSS from '../delivery-form.css?raw'
@@ -26,7 +27,7 @@ import {articles,journalCover,journalAlt,type Article} from '../data/journal'
 import {categories, questions, type Category} from '../data/discovery'
 import Install from './Install.astro'
 const isDemo = import.meta.env.PUBLIC_DEMO === '1'
-const script = logic.replace('/*EXTENSIONS*/',()=>[purchase,isDemo?demo:order,clipCache,showcase,cinema,styleTools,fittingTools,Astro.props.base==='./'?atelier:''].join('\n;\n'))
+const script = logic.replace('/*EXTENSIONS*/',()=>[purchase,isDemo?demo:order,clipStore,clipCache,showcase,cinema,styleTools,fittingTools,Astro.props.base==='./'?atelier:''].join('\n;\n'))
 interface Props {base:string; title:string; summary:string; product?:Product; group?:Category;article?:Article;journal?:boolean}
 const {base,title:pageTitle,summary,product:p,group,article,journal}=Astro.props
 const title=article&&!pageTitle.includes('MI.RA.CH.')?pageTitle+' · MI.RA.CH.':pageTitle
@@ -147,6 +148,6 @@ const json=(data:unknown)=>JSON.stringify(data).replaceAll('<','\\u003c')
 </nav>
 <dialog id="drawer" aria-labelledby="sheetTitle"></dialog>
 <div id="toast" role="status"></div>
-<script id="data" is:inline type="application/json" set:html={json({isDemo,sizeGuide,products:products.map(({id,name,color,category,photo,url,price,description,fit,clip})=>({id,name,color,category,photo,url,price,description,fit,clip})),sizes,currency,provisional,base,icons,brand,palettes})}></script>
+<script id="data" is:inline type="application/json" set:html={json({isDemo,sizeGuide,products:products.map(({id,name,color,category,photo,url,price,description,fit,clip,clipHash})=>({id,name,color,category,photo,url,price,description,fit,clip,clipHash})),sizes,currency,provisional,base,icons,brand,palettes})}></script>
 <script is:inline set:html={script}></script>
 </body></html>

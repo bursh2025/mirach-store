@@ -7,6 +7,8 @@ const opts={log:[]}, server=serve(process.argv[2]||'dist',opts)
 async function run(engine){
  const b=await engine.launch({executablePath:engine===webkit?process.env.WEBKIT_PATH:process.env.CHROMIUM_PATH})
  const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'})
+ // Exercise the in-memory fallback even when persistent storage is denied.
+ await p.addInitScript(()=>Object.defineProperty(window,'caches',{get(){throw new DOMException('disabled','SecurityError')}}))
  const errors=[]
  p.on('pageerror',err=>errors.push(err.message))
  // Allow the two 8 s cold-start attempts and the retry delay.
@@ -137,7 +139,7 @@ async function run(engine){
     assert.equal(opts.log.length,requests,'network hit for #'+i)
     console.log(engine.name(),i+1,await clips.nth(i).getAttribute('data-clip'),'OK')
    }
-   console.log(engine.name(),'bounded cache, 19/19 repeats without network requests')
+   console.log(engine.name(),'bounded player pool, 19/19 repeats without network requests')
   }
   assert.deepEqual(errors,[])
  }catch(err){

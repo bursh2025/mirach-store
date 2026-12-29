@@ -12,7 +12,7 @@ const executables={
 const assert=require('node:assert/strict')
 const serve=require('./range-server.cjs')
 const isLive=process.env.MIRACH_HOME
-const opts={log:[]}, server=serve('dist',opts)
+const opts={log:[]}, server=serve(process.env.MIRACH_DIST||'dist',opts)
 async function run(name) {
  const wk=name==='webkit', engine=wk?webkit:chromium
  const executablePath=executables[name]
@@ -190,13 +190,16 @@ async function run(name) {
    const pt=await center(el)
    await hold(el,pt)
    await starts()
-   const actual=await p.locator('video').evaluate(v=>[v.currentSrc,v.loop,v.muted,v.playsInline])
+   const actual=await p.locator('video').evaluate(v=>[v.currentSrc.startsWith('blob:')?v.dataset.clip:v.currentSrc,v.loop,v.muted,v.playsInline])
    assert(actual[0].endsWith((await el.getAttribute('data-clip')).split('/').at(-1)))
    assert(actual.slice(1).every(Boolean))
    await release()
   }
   console.log(count,'video holds OK')
   if(!isLive){
+   // Faults must reach the origin, not a local clip from the previous loop.
+   await p.evaluate(async()=>{for(const key of await caches.keys())if(key.startsWith('mirach-video:'))await caches.delete(key)})
+   await p.reload({waitUntil:'domcontentloaded'})
    const el=clips.nth(6)
    const pt=await center(el)
    opts.delay=1150;opts.slow=4

@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs'
+import { existsSync,readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import cutList from '../../source-data/reels.json'
 import fitting from "./fitting.json"
 import base from "./products.json";
@@ -34,11 +35,12 @@ export const products=base.items.map(item=>{
  if(!photos.length || !photos.some(p=>p.key===item.photo))throw new Error('Нет фото '+item.name);
  const motion='videos/'+item.id+'.mp4'
  const clip=existsSync('public/'+motion)?motion:null
+ const clipHash=clip?createHash('sha256').update(readFileSync('public/'+clip)).digest('hex'):null
  const cut=cuts[item.id]
  if(cut && (!clip||cut.post!==item.post))throw Error('Проверьте видео '+item.id)
  const alignment=cut?.align??50
  const additional=(cut?.extra||[]).filter((part,index,parts)=>parts.findIndex(p=>p.post===part.post)===index).flatMap(part=>part.post?[{url:reel(part.post,part.credit),author:part.credit||'mi.ra.ch.couture'}]:[])
- return {...item,fit:fitById[item.id]||{},clip,alignment,edited,photos,tips:tips.map(t=>({name:t.name,image:key(t.image),alt:t.alt})),url:'catalog/'+item.id+'/',additional,instagram:item.post?reel(item.post,cut?.credit):null}
+ return {...item,fit:fitById[item.id]||{},clip,clipHash,alignment,edited,photos,tips:tips.map(t=>({name:t.name,image:key(t.image),alt:t.alt})),url:'catalog/'+item.id+'/',additional,instagram:item.post?reel(item.post,cut?.credit):null}
 });
 export type Product=typeof products[number];
 export const palettes=[
