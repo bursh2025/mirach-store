@@ -1,0 +1,56 @@
+---
+import {products,fontCSS} from '../../data/catalog'
+import Wordmark from '../../components/Wordmark.astro'
+import {zones,personas,sources,rivals,partners,weeks} from '../../marketing/research'
+import geo from '../../marketing/minsk.json'
+import css from '../../marketing/marketing.css?raw'
+import dashboard from '../../marketing/dashboard.js?raw'
+import sections from '../../marketing/sections.js?raw'
+import advisor from '../../marketing/advisor.js?raw'
+import controls from '../../marketing/controls.js?raw'
+const inventory=Object.fromEntries(products.map(p=>[p.id,{name:p.name,photo:p.photo,category:p.category}]))
+const payload=JSON.stringify({zones,personas,sources,rivals,partners,weeks,geo,inventory}).replaceAll('<','\\u003c')
+---
+<!DOCTYPE html>
+<html lang="ru">
+ <head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="robots" content="noindex,nofollow,noarchive"/>
+  <meta name="referrer" content="no-referrer"/>
+  <meta name="theme-color" content="#391822"/>
+  <title>Маркетинг в Минске · MI.RA.CH.</title>
+  <link rel="icon" href="../icons/mirach.svg"/>
+  <style is:inline set:html={fontCSS('../')+css}></style>
+ </head>
+ <body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header id="mobile">
+    <button id="menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="side"></button>
+    <Wordmark href="../"/>
+    <button class="aiButton" data-ask="" aria-label="AI-маркетолог"></button>
+  </header>
+  <div id="shade" hidden></div>
+  <aside id="side">
+   <div class="brand"><Wordmark href="../"/><span>Маркетинг</span></div>
+   <nav id="nav" aria-label="Разделы маркетинга"></nav>
+   <div class="sidebarBottom">
+    <a href="../" target="_blank" rel="noopener" id="store">Открыть витрину</a>
+    <div class="storage"><span></span><div id="storage">Данные в браузере</div></div>
+   </div>
+  </aside>
+  <main id="content" tabindex="-1">
+   <div class="topline">
+    <div class="location" id="where"></div>
+    <div class="tools"><button id="export" data-action="export" class="outline"></button><button class="aiButton" data-ask=""></button></div>
+   </div>
+   <div id="view"></div>
+   <footer>MI.RA.CH. · Сценарий планирования. Реклама и сбор заявок отключены. <a href="#sources">Данные и методика</a></footer>
+   <noscript>Для работы интерактивной карты и расчётов включите JavaScript.</noscript>
+  </main>
+  <dialog id="panel" aria-labelledby="dialogTitle"></dialog>
+  <div class="toast" role="status" id="toast"></div>
+  <script type="application/json" id="data" is:inline set:html={payload}></script>
+  <script is:inline set:html={[';(()=>{',dashboard,sections,advisor,controls,'})()'].join('\n')}></script>
+ </body>
+</html>

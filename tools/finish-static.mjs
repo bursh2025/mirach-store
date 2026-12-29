@@ -8,7 +8,8 @@ const output='dist'
 const names=(await readdir(output,{recursive:true,withFileTypes:true}))
  .filter(entry=>entry.isFile())
  .map(entry=>join(entry.parentPath,entry.name).split(sep).join('/').slice(output.length+1))
- .filter(name=>name!=='sw.js' && /\.(?:html|woff2?|js|css|webmanifest|svg|png|webp|avif|jpe?g|mp4)$/.test(name))
+ // Keep the separate marketing workspace out of the storefront's offline download.
+ .filter(name=>!name.startsWith('admin/') && name!=='sw.js' && /\.(?:html|woff2?|js|css|webmanifest|svg|png|webp|avif|jpe?g|mp4)$/.test(name))
  .sort()
 
 const store=await readFile(new URL('../src/clip-store.js',import.meta.url),'utf8')
