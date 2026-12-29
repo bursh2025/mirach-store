@@ -1,12 +1,43 @@
 // WebKit can load media outside the service worker. Keep the actual decoder
 // and its buffered source for recent clips, even when the overlay goes away.
 const clipCache=(()=>{
- const store=createClipStore(new URL(base,document.baseURI).href,
+ const scope=new URL(base,document.baseURI).href
+ const store=createClipStore(scope,
   Object.fromEntries(products.filter(p=>p.clip).map(p=>[p.clip,p.clipHash])))
  const local=new Map(),saving=new Map()
  const available=!file&&window.isSecureContext&&'caches' in window
  function remember(url,body){
   if(body?.size&&!local.has(url))local.set(url,URL.createObjectURL(body))
+ }
+ // Without an active worker WebKit can reset Cache Storage on reload.
+ // Stage page downloads in IndexedDB until the worker owns the page.
+ async function staging(action){
+  const db=await new Promise((resolve,reject)=>{
+   const request=indexedDB.open('mirach-pending:'+scope,1)
+   request.onupgradeneeded=()=>request.result.createObjectStore('clips',{keyPath:'url'})
+   request.onerror=()=>reject(request.error)
+   request.onsuccess=()=>resolve(request.result)
+  })
+  try{
+   return await new Promise((resolve,reject)=>{
+    const tx=db.transaction('clips','readwrite')
+    const request=action(tx.objectStore('clips'))
+    tx.oncomplete=()=>resolve(request.result)
+    tx.onabort=()=>reject(tx.error)
+   })
+  }finally{db.close()}
+ }
+ async function restorePending(){
+  const pending=await staging(table=>table.getAll())
+  for(const {url,hash,data} of pending){
+   if(store.versions.get(url)===hash){
+    const hit=await store.match(url)
+    const body=hit?await hit.blob():await store.save(url,new Response(data,{headers:{'Content-Type':'video/mp4'}}))
+    if(body)remember(url,body)
+    if(!navigator.serviceWorker?.controller)continue
+   }
+   await staging(table=>table.delete(url))
+  }
  }
  // Prepare handles only for already saved files, without an HTTP request.
  // A tap can then call play() synchronously, including on an uncontrolled page.
@@ -17,7 +48,12 @@ const clipCache=(()=>{
    if(hit)remember(url,await hit.blob())
   }))
  }
- if(available)restore().catch(()=>{})
+ if(available){
+  restore().catch(()=>{})
+  const recover=()=>restorePending().catch(()=>{})
+  recover()
+  navigator.serviceWorker?.addEventListener('controllerchange',recover)
+ }
  async function persist(url){
   const hit=await store.match(url)
   if(hit)return remember(url,await hit.blob())
@@ -27,7 +63,8 @@ const clipCache=(()=>{
   if(response.headers.get('X-Mirach-Clip')===store.versions.get(url)){
    remember(url,await response.blob())
   }else{
-   remember(url,await store.save(url,response))
+   const stage=(data,hash)=>staging(table=>table.put({url,hash,data})).catch(()=>{})
+   remember(url,await store.save(url,response,navigator.serviceWorker?.controller?null:stage))
   }
  }
  function viewed(url){

@@ -10,7 +10,7 @@ async function run(engine){
  const browser=await engine.launch({executablePath:engine===webkit?process.env.WEBKIT_PATH:process.env.CHROMIUM_PATH})
  const settings={isMobile:true,hasTouch:true,viewport:{width:390,height:844}}
  const ctx=await browser.newContext(settings)
- const p=await ctx.newPage()
+ let p=await ctx.newPage()
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  p.setDefaultTimeout(15000)
@@ -121,6 +121,64 @@ async function run(engine){
    assert.equal(opts.log.length,0)
    console.log(name,'offline playback without worker OK')
   }
+  // Simulate the first visit before the worker activates. On Windows
+  // WebKit an uncontrolled reload can discard all of Cache Storage.
+  await ctx.close()
+  const fresh=await browser.newContext(settings)
+  p=await fresh.newPage()
+  p.on('pageerror',e=>errors.push(e.message))
+  p.setDefaultTimeout(15000)
+  await p.addInitScript(()=>{
+   const sw=navigator.serviceWorker
+   window.enableWorker=sw.register.bind(sw,'/sw.js',{scope:'/'})
+   sw.register=()=>Promise.reject(Error('not yet available'))
+  })
+  opts.fail=opts.log.length=0
+  await p.goto(home)
+  const staged=()=>p.evaluate(()=>new Promise((resolve,reject)=>{
+   const open=indexedDB.open('mirach-pending:'+location.origin+'/')
+   open.onsuccess=()=>{
+    const db=open.result
+    const count=db.transaction('clips').objectStore('clips').count()
+    count.onsuccess=()=>{db.close();resolve(count.result)}
+    count.onerror=()=>reject(count.error)
+   }
+   open.onerror=()=>reject(open.error)
+  }))
+  const waitFor=async condition=>{
+   const deadline=Date.now()+15000
+   while(!await condition()){
+    if(Date.now()>deadline)throw Error('offline storage timeout')
+    await p.waitForTimeout(100)
+   }
+  }
+  for(let i=0;i<5;i++){
+   await watch(i)
+   await waitFor(async()=>await staged()===i+1)
+  }
+  // Also force the loss on browsers that would retain the cache.
+  await p.evaluate(async()=>{
+   for(const name of await caches.keys())if(name.startsWith('mirach-video:'))await caches.delete(name)
+  })
+  opts.log.length=0
+  opts.fail=500
+  await p.reload({waitUntil:'domcontentloaded'})
+  await fresh.setOffline(true)
+  await waitFor(()=>p.evaluate(async urls=>{
+   for(const url of urls){
+    const r=await caches.match(url)
+    if(!r?.headers.has('X-Mirach-Clip'))return false
+   }
+   return true
+  },urls.slice(0,5)))
+  if(blobPlayback)assert.match(await watch(0),/^blob:/)
+  await fresh.setOffline(false)
+  await p.evaluate(async()=>{await window.enableWorker()})
+  await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000})
+  await waitFor(async()=>await staged()===0)
+  assert.equal(opts.log.length,0,'worker startup downloaded a staged film')
+  for(const url of urls.slice(0,5))assert(await p.evaluate(async url=>!!await caches.match(url),url))
+  console.log(name,'5/5 restored from IndexedDB without a worker, migrated without network')
   assert.deepEqual(errors,[])
  }catch(error){
   console.error(name,errors,opts.log.slice(-4),await p.evaluate(()=>{
