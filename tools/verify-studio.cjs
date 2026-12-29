@@ -38,7 +38,7 @@ async function verify(engine){
   for(const [i,id] of ['claret-vest','ivory-set','emerald-fringe','plum-fringe','cappuccino-jumpsuit'].entries()){
    const button='[data-silk="'+i+'"]'
    await tap(button)
-   assert.equal(await $(button).getAttribute('aria-pressed'),'true')
+   await p.locator(button+'[aria-pressed=true]').waitFor()
    assert.equal(await p.locator('[data-silk][aria-pressed=true]').count(),1)
    assert.equal(await $('.stage').getAttribute('data-quick'),id)
   }

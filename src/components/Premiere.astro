@@ -2,24 +2,58 @@
 import {fabrics} from '../data/atelier'
 import {byId} from '../data/catalog'
 import Icon from './Icon.astro'
+const lines=[['Какой','образ'],['сегодня','ваш?']]
+const question=lines.flat().join(' ')
+let letter=0
 const initial=0
 const look=byId(fabrics[initial].look)
 ---
 <section id="colours" class="runway" aria-labelledby="collectionTitle" data-shade={initial}>
   <img class="backdrop" src="premiere/organza.webp" width="1672" height="941" fetchpriority="high" alt=""/>
   <div class="coverCopy">
-    <p class="coverKicker">Лимитированные коллекции</p>
-    <h1 id="collectionTitle">Женская <span>одежда</span> <i>в Минске</i></h1>
+    <h1 id="collectionTitle" class="coverKicker">Женская одежда <span>в Минске</span></h1>
+    <h2 class="coverQuestion" aria-label={question}>
+      {lines.map(line=><span class="questionLine" aria-hidden="true">
+        {line.map(word=><><span class="questionWord">{[...word].map(char=><span style={'--delay:'+letter++*17+'ms'}>{char}</span>)}</span>{' '}</>)}
+      </span>)}
+    </h2>
     <a class="collectionLink" href="#selection"><span class="longLabel">Смотреть коллекцию</span><span class="shortLabel">К коллекции</span> <Icon name="next" size={21}/></a>
   </div>
   <button type="button" class="stage" data-quick={look.id} aria-label={'Выбрать размер · '+look.name}>
     <span class="mannequin" aria-hidden="true">
       <span class="cast"></span>
-      <span class="figure"></span>
+      <span class="drape previous"><span class="figure"></span></span>
+      <span class="drape current"><img class="figure" data-look={initial} src="premiere/stars.webp" fetchpriority="high" alt=""/></span>
+      <span class="silkWave">
+        <svg viewBox="0 0 500 260" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="silkFold" x1="0" x2="1" y1=".75" y2=".25">
+              <stop stop-color="#f8d7a2" stop-opacity="0"/>
+              <stop offset=".24" stop-color="#fff5da" stop-opacity=".85"/>
+              <stop offset=".48" stop-color="#fffdfa"/>
+              <stop offset=".75" stop-color="#ffdfa1" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#fff7eb" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="silkLight">
+              <stop stop-color="#fff"/>
+              <stop offset=".27" stop-color="#fff4ba" stop-opacity=".67"/>
+              <stop offset="1" stop-color="#ffd6a2" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g fill="url(#silkFold)">
+            <path opacity=".52" d="M0 204C175 250 280 -48 500 54C288 24 233 266 0 204"/>
+            <path opacity=".64" d="M0 210C187 220 315 0 500 55C311 42 261 277 0 210"/>
+            <path d="M0 205C240 238 260 22 500 55C278 34 214 252 0 205"/>
+            <path d="M0 227C234 247 334 -5 495 36C343 6 238 254 0 227"/>
+          </g>
+          <ellipse cx="273" cy="117" rx="136" ry="48" transform="rotate(-32 273 117)" fill="url(#silkLight)"/>
+          <path fill="#fffdf3" d="M273 70Q275 115 308 117Q275 119 273 164Q271 119 238 117Q271 115 273 70"/>
+        </svg>
+      </span>
     </span>
   </button>
   <div class="lookPicker">
-    <p id="lookPrompt">Выберите образ</p>
+    <p id="lookPrompt">Коснитесь цвета</p>
     <div class="silks" role="group" aria-labelledby="lookPrompt">
       {fabrics.map((colour,i)=><button type="button" data-silk={i} style={'--swatch:'+colour.ink}
         aria-pressed={i===initial} aria-label={colour.name+' · '+byId(colour.look).name} title={byId(colour.look).name}><span></span></button>)}

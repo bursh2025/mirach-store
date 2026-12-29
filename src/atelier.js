@@ -10,15 +10,104 @@
  const tray=$('.tray',rack)
  const n=hangers.length
  let focus=0
- function choose(i){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const figure=$('.current .figure',preview)
+ const previous=$('.previous .figure',preview)
+ const wave=$('.silkWave',preview)
+ const canAnimate=!!preview.animate&&CSS.supports('clip-path','polygon(0 0,100% 0,0 100%)')
+ const sprite=figure.getAttribute('src')
+ const pictures=new Map()
+ async function decode(url){
+  const img=figure.getAttribute('src')===url?figure:new Image()
+  if(img!==figure)img.src=url
+  if(img.decode)await img.decode()
+  else if(!img.complete)await new Promise((resolve,reject)=>{
+   img.onload=resolve
+   img.onerror=reject
+  })
+  if(!img.naturalWidth)throw Error('Missing outfit')
+  return url
+ }
+ function ready(i){
+  // The first three looks share the preloaded sprite. Keep showing the
+  // current look while one of the separate photographs loads.
+  const url=i===3?'studio/plum.webp':i===4?'studio/coffee.webp':sprite
+  if(!pictures.has(url)){
+   pictures.set(url,decode(url).catch(()=>{pictures.delete(url);return null}))
+  }
+  return pictures.get(url)
+ }
+ let animations=[]
+ function settle(){
+  preview.classList.remove('changing')
+  for(const a of animations)a.cancel()
+  animations=[]
+ }
+ function reveal(i,auto){
+  const duration=auto?960:560
+  const timing={duration,easing:'cubic-bezier(.30,.20,.38,.94)',fill:'both'}
+  const slide=distance=>[-distance,distance].map(y=>({transform:'translate3d(0,'+y+'%,0)'}))
+  preview.classList.add('changing')
+  // Each mask is 2.5 times the height of its figure. Match translations
+  // in the compositor, without reading layout or running a JS frame loop.
+  for(const mask of $$('.drape',preview)){
+   animations.push(mask.animate(slide(25),timing),mask.firstElementChild.animate(slide(-62.5),timing))
+  }
+  const sweep=wave.animate(slide(62.5),timing)
+  animations.push(sweep,wave.animate([
+   {opacity:0},{opacity:0,offset:.17},{opacity:1,offset:.28},
+   {opacity:1,offset:.78},{opacity:0,offset:.91},{opacity:0}
+  ],timing),dots[i].animate([{scale:'1'},{scale:'1.13',offset:.45},{scale:'1'}],{duration,easing:'ease-out'}))
+  sweep.onfinish=()=>{if(animations.includes(sweep))settle()}
+ }
+ let requestId=0
+ async function choose(i,auto=false){
+  const id=++requestId
   if(root.dataset.shade===String(i))return
-  const {look}=fabrics[i]
-  dots.forEach((b,index)=>b.setAttribute('aria-pressed',String(index===i)))
+  const photo=await ready(i)
+  if(id!==requestId||!photo||(auto&&!introPending))return
+  settle()
+  previous.dataset.look=figure.dataset.look
+  if(figure.getAttribute('src')!==photo)figure.src=photo
+  figure.dataset.look=i
   root.dataset.shade=i
+  root.style.setProperty('--accent',fabrics[i].ink)
+  dots.forEach((b,index)=>b.setAttribute('aria-pressed',String(index===i)))
+  const {look}=fabrics[i]
   preview.dataset.quick=look
   preview.setAttribute('aria-label','Выбрать размер · '+find(look).name)
+  if(canAnimate&&!reduced.matches&&!document.hidden)reveal(i,auto)
  }
- dots.forEach((b,i)=>b.addEventListener('click',()=>choose(i)))
+ // Only one opening cue. User input takes priority, including during decode.
+ let introPending=true
+ const interrupts=['pointerdown','keydown','click','scroll']
+ function stopIntro(){
+  introPending=false
+  for(const event of interrupts)window.removeEventListener(event,stopIntro,true)
+ }
+ function interrupt(){
+  requestId++
+  stopIntro()
+  settle()
+ }
+ if(canAnimate&&!reduced.matches&&!location.hash&&!document.hidden&&!scrollY){
+  for(const event of interrupts)window.addEventListener(event,stopIntro,{capture:true,passive:true})
+  ready(0).then(photo=>{
+   if(!photo||!introPending)return stopIntro()
+   setTimeout(async()=>{
+    if(introPending&&!scrollY)await choose(2,true)
+    stopIntro()
+   },410)
+  })
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()})
+ window.addEventListener('pagehide',interrupt)
+ reduced.addEventListener?.('change',interrupt)
+ preview.addEventListener('click',interrupt)
+ dots.forEach((b,i)=>{
+  b.addEventListener('pointerdown',()=>ready(i),{passive:true})
+  b.addEventListener('click',()=>choose(i))
+ })
  rail.addEventListener('touchmove',e=>{
   if(e.cancelable&&e.touches.length===1&&e.target.closest('[data-slot="0"]'))e.preventDefault()
  },{passive:false})

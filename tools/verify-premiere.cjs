@@ -6,7 +6,7 @@ const looks=['claret-vest','ivory-set','emerald-fringe','plum-fringe','cappuccin
 async function run(engine,dir){
  const b=await engine.launch({executablePath:engine===webkit?process.env.WEBKIT_PATH:process.env.CHROMIUM_PATH})
  try{
-  const p=await b.newPage({viewport:{width:375,height:667},isMobile:true,hasTouch:true,locale:'ru-RU',serviceWorkers:'block'})
+  const p=await b.newPage({viewport:{width:375,height:667},isMobile:true,hasTouch:true,locale:'ru-RU',reducedMotion:'reduce',serviceWorkers:'block'})
   const errors=[]
   p.on('pageerror',err=>errors.push(err.message))
   p.on('requestfailed',r=>errors.push(r.url()))
@@ -22,6 +22,7 @@ async function run(engine,dir){
   assert.equal(await scene.locator('.stage').getAttribute('data-quick'),looks[0])
   assert.equal(await p.locator('h1').count(),1)
   assert.equal((await scene.locator('h1').textContent()).replace(/\s+/g,' ').trim(),'Женская одежда в Минске')
+  assert.equal(await scene.getByRole('heading',{name:'Какой образ сегодня ваш?'}).count(),1)
   assert.match(await p.title(),/Женская одежда в Минске.*платья и костюмы.*MI\.RA\.CH\./)
   assert.match(await p.locator('meta[name=description]').getAttribute('content'),/Galileo.*Доставка с примеркой/)
   assert.match(await p.locator('#boutique-banner').innerText(),/Galileo, 3-й этаж[\s\S]*Бобруйская, 6/)
@@ -35,11 +36,12 @@ async function run(engine,dir){
     const buttons=[...document.querySelectorAll('[data-silk]')]
     const hit=el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}
     const overlap=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top
-    const heading=rect('.coverCopy h1'),cta=rect('.collectionLink'),picker=rect('.lookPicker'),backdrop=rect('.backdrop')
+    const heading=rect('.coverQuestion'),seo=rect('.coverCopy h1'),cta=rect('.collectionLink'),picker=rect('.lookPicker'),backdrop=rect('.backdrop')
     const info=rect('.visitBanners')
     const mobilePortrait=innerWidth<600&&innerWidth<innerHeight
     return {
-     title:heading.width>90&&heading.height>65&&!overlap(heading,cta)&&heading.top>logo.bottom&&!overlap(model,heading),
+     seo:seo.height>=12&&seo.width>90&&seo.top>logo.bottom&&!overlap(seo,heading)&&!overlap(seo,model),
+     title:heading.width>90&&heading.height>55&&!overlap(heading,cta)&&heading.top>logo.bottom&&!overlap(model,heading),
      action:hit(document.querySelector('.collectionLink'))&&!overlap(cta,picker)&&!overlap(cta,model),
      details:Math.abs(info.top-rect('.runway').bottom)<2&&(!mobilePortrait||info.bottom<=dock.top+2),
      fits:document.documentElement.scrollWidth<=innerWidth&&rect('.runway').bottom<=innerHeight+1,
@@ -54,6 +56,7 @@ async function run(engine,dir){
   await p.setViewportSize({width:375,height:667})
   for(const [i,id] of looks.entries()){
    await scene.locator('[data-silk="'+i+'"]').tap()
+   await scene.locator('[data-silk="'+i+'"][aria-pressed=true]').waitFor()
    assert.equal(await scene.locator('[aria-pressed=true]').count(),1)
    assert.equal(await scene.locator('.stage').getAttribute('data-quick'),id)
    await scene.locator('.stage').tap()
